@@ -1,5 +1,8 @@
 # 🏡 Website Resmi Desa Gunungwangi
 
+> **🌐 Live Website (Full-Stack Node.js + MySQL):** https://desa-gunungwangi-production.up.railway.app
+> **🔗 Akses via GitHub Pages:** https://adin07-code.github.io/desa_gunungwangi/ *(otomatis mengarah ke website live)*
+
 Sistem Informasi dan Website Profil Desa Terintegrasi untuk Desa Gunungwangi. Proyek ini dibangun untuk mendigitalisasi layanan administrasi desa, transparansi informasi, serta memfasilitasi pemberdayaan masyarakat seperti pengelolaan Bank Sampah dan pameran produk UMKM (Lapak Desa).
 
 ---
