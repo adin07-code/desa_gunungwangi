@@ -40,8 +40,9 @@ function sanitizeDumpSql(sql, tableName, isSchema) {
   // MySQL 8 menolak insert string dengan CHARACTER SET 'binary' ke kolom JSON
   let out = sql.replace(/\/\*!40101 SET NAMES binary\*\//gi, 'SET NAMES utf8mb4');
   // Normalisasi nama kolom siak_gunungwangi (col_1..col_35 -> COL 1..COL 35) agar cocok dengan routes/api.js
+  // serta perkecil varchar(512) -> varchar(255) agar 35 kolom utf8mb4 tidak melebihi batas 65.535 byte MySQL 8
   if (isSchema && tableName === 'siak_gunungwangi') {
-    out = out.replace(/`col_(\d+)`/g, '`COL $1`');
+    out = out.replace(/`col_(\d+)`/g, '`COL $1`').replace(/varchar\(512\)/gi, 'varchar(255)');
   }
   return out;
 }
