@@ -10,6 +10,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const mysql = require('mysql2/promise');
 require('dotenv').config();
+const { ensurePortalSchema } = require('./portal-schema');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -138,6 +139,8 @@ async function main() {
   runScript('init_db.js');
   runScript('seed_bansos.js');
   runScript('seed_musdes.js');
+  console.log('🔧 Menjalankan migrasi & seed Portal Mobile Multi-Role...');
+  await ensurePortalSchema();
   console.log('✅ Setup database selesai!');
 }
 

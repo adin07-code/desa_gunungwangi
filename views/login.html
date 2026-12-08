@@ -2,73 +2,341 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login Admin - Desa Gunungwangi</title>
+  <title>Portal Login Multi-Role - Desa Digital Gunungwangi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css?v=3">
   <style>
-    *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 30%,#155e75 60%,#0891b2 100%);overflow:hidden;position:relative}
-    body::before{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(8,145,178,.3),transparent);top:-100px;right:-100px}
-    body::after{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(14,74,94,.4),transparent);bottom:-50px;left:-50px}
-    .login-card{background:rgba(255,255,255,.95);backdrop-filter:blur(20px);border-radius:1rem;box-shadow:0 25px 50px rgba(0,0,0,.25);width:100%;max-width:420px;overflow:hidden;position:relative;z-index:1;animation:slideUp .6s ease}
-    @keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-    .login-header{background:linear-gradient(135deg,#155e75,#0891b2);padding:2rem;text-align:center;color:#fff}
-    .login-header .logo{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:2rem;backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,.3)}
-    .login-header h1{font-family:'Poppins',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:.25rem}.login-header p{font-size:.85rem;opacity:.85}
-    .login-body{padding:2rem}
-    .form-group{margin-bottom:1.25rem;position:relative}.form-group label{display:block;font-size:.8rem;font-weight:600;color:#64748b;margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.05em}
-    .input-wrap{position:relative}.input-wrap i{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:1.1rem}
-    .input-wrap input{width:100%;padding:.75rem .75rem .75rem 2.5rem;border:2px solid #e2e8f0;border-radius:.5rem;font-size:.95rem;transition:all .3s;font-family:'Inter',sans-serif}.input-wrap input:focus{outline:none;border-color:#0891b2;box-shadow:0 0 0 3px rgba(8,145,178,.15)}
-    .btn-login{width:100%;padding:.85rem;background:linear-gradient(135deg,#155e75,#0891b2);color:#fff;border:none;border-radius:.5rem;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:.5rem}.btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(8,145,178,.4)}.btn-login:active{transform:translateY(0)}
-    .login-footer{text-align:center;margin-top:1.25rem;font-size:.8rem;color:#94a3b8}
-    .login-footer a{color:#0891b2;text-decoration:none;font-weight:600}.login-footer a:hover{text-decoration:underline}
-    .error-msg{background:#fef2f2;color:#dc2626;padding:.6rem .75rem;border-radius:.375rem;font-size:.85rem;margin-bottom:1rem;display:none;align-items:center;gap:.5rem;border:1px solid #fecaca}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.25rem;background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 35%,#155e75 75%,#0d9488 100%);position:relative}
+    .login-card{background:rgba(255,255,255,.97);border-radius:1.25rem;box-shadow:0 25px 60px rgba(0,0,0,.32);width:100%;max-width:460px;overflow:hidden;position:relative;z-index:1;animation:slideUp .45s ease}
+    @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .login-header{background:linear-gradient(135deg,#0f172a,#155e75,#0891b2);padding:1.65rem 1.5rem 1.35rem;text-align:center;color:#fff}
+    .login-header .logo{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;margin:0 auto .75rem;border:2px solid rgba(255,255,255,.3);overflow:hidden}
+    .login-header .logo img{width:46px;height:46px;object-fit:contain}
+    .login-header h1{font-family:'Poppins',sans-serif;font-size:1.22rem;font-weight:800;margin-bottom:.2rem}
+    .login-header p{font-size:.8rem;opacity:.88}
+    .tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#f1f5f9;border-bottom:1px solid #e2e8f0}
+    .tab-btn{padding:.75rem .4rem;border:none;background:transparent;font-family:'Inter',sans-serif;font-size:.76rem;font-weight:700;color:#64748b;cursor:pointer;border-bottom:2.5px solid transparent;display:flex;flex-direction:column;align-items:center;gap:.2rem;transition:all .2s}
+    .tab-btn i{font-size:1.1rem}
+    .tab-btn.active{background:#fff;color:#0e7490;border-bottom-color:#0891b2}
+    .login-body{padding:1.45rem 1.5rem 1.6rem}
+    .role-note{background:#f0f9ff;border:1px solid #bae6fd;color:#0c4a6e;padding:.65rem .8rem;border-radius:.6rem;font-size:.78rem;line-height:1.45;margin-bottom:1rem}
+    .role-note.amber{background:#fffbeb;border-color:#fde68a;color:#92400e}
+    .role-note.dark{background:#f8fafc;border-color:#cbd5e1;color:#334155}
+    .form-group{margin-bottom:.95rem}
+    .form-group label{display:block;font-size:.75rem;font-weight:700;color:#475569;margin-bottom:.32rem;text-transform:uppercase;letter-spacing:.03em}
+    .input-wrap{position:relative}
+    .input-wrap i{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:1.05rem}
+    .input-wrap input,.input-wrap select{width:100%;padding:.7rem .75rem .7rem 2.4rem;border:1.5px solid #cbd5e1;border-radius:.6rem;font-size:.9rem;font-family:'Inter',sans-serif;background:#fff;color:#0f172a;transition:border-color .2s}
+    .input-wrap input:focus,.input-wrap select:focus{outline:none;border-color:#0891b2;box-shadow:0 0 0 3px rgba(8,145,178,.15)}
+    .helper-text{font-size:.72rem;color:#64748b;margin-top:.25rem}
+    .btn-login{width:100%;padding:.82rem;background:linear-gradient(135deg,#155e75,#0891b2);color:#fff;border:none;border-radius:.65rem;font-family:'Poppins',sans-serif;font-weight:700;font-size:.94rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.45rem;margin-top:.35rem;transition:transform .2s,box-shadow .2s}
+    .btn-login:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(8,145,178,.35)}
+    .btn-login.amber{background:linear-gradient(135deg,#d97706,#ea580c)}
+    .btn-login.dark{background:linear-gradient(135deg,#0f172a,#1e3a5f)}
+    .msg-box{padding:.65rem .8rem;border-radius:.55rem;font-size:.82rem;margin-bottom:.9rem;display:none;align-items:center;gap:.45rem}
+    .msg-err{background:#fef2f2;color:#dc2626;border:1px solid #fecaca}
+    .msg-ok{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+    .demo-box{margin-top:1.1rem;padding:.75rem;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:.65rem;font-size:.74rem;color:#475569}
+    .demo-title{font-weight:700;margin-bottom:.4rem;color:#0f172a;display:flex;align-items:center;gap:.3rem}
+    .demo-chips{display:flex;flex-wrap:wrap;gap:.35rem}
+    .demo-chip{padding:.26rem .55rem;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-size:.71rem;font-weight:600;cursor:pointer}
+    .demo-chip:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+    .sub-toggle{display:flex;gap:.4rem;margin-bottom:.85rem}
+    .sub-toggle button{flex:1;padding:.5rem;border:1px solid #cbd5e1;background:#f8fafc;border-radius:.5rem;font-size:.78rem;font-weight:700;color:#475569;cursor:pointer}
+    .sub-toggle button.active{background:#fff7ed;border-color:#f59e0b;color:#b45309}
+    .login-footer{text-align:center;margin-top:1rem;font-size:.8rem;color:#64748b;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+    .login-footer a{color:#0891b2;text-decoration:none;font-weight:600}
+    @keyframes spin{to{transform:rotate(360deg)}}
   </style>
 </head>
 <body>
   <div class="login-card">
     <div class="login-header">
-      <div class="logo"><i class="ti ti-lock"></i></div>
-      <h1>Login Administrator</h1>
-      <p>Desa Gunungwangi</p>
+      <div class="logo"><img src="/images/lambang.png?v=1.1" alt="Logo Desa Gunungwangi"></div>
+      <h1>Portal Desa Digital Gunungwangi</h1>
+      <p>Login Multi-Role · Warga · RT · RW · Perangkat · Admin Master · Pendatang</p>
     </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabWarga" onclick="switchTab('warga')">
+        <i class="ti ti-id"></i> Warga / RT / RW
+      </button>
+      <button type="button" class="tab-btn" id="tabStaff" onclick="switchTab('staff')">
+        <i class="ti ti-shield-check"></i> Admin / Perangkat
+      </button>
+      <button type="button" class="tab-btn" id="tabLuar" onclick="switchTab('luar')">
+        <i class="ti ti-user-plus"></i> Warga Luar
+      </button>
+    </div>
+
     <div class="login-body">
-      <div class="error-msg" id="errorMsg"><i class="ti ti-alert-circle"></i> <span id="errorText"></span></div>
-      <form onsubmit="doLogin(event)">
-        <div class="form-group"><label>Username / NIK Warga</label><div class="input-wrap"><i class="ti ti-user"></i><input type="text" id="username" placeholder="Username Admin atau NIK Warga" required autocomplete="username"></div></div>
-        <div class="form-group"><label>Password (Khusus Admin)</label><div class="input-wrap"><i class="ti ti-lock"></i><input type="password" id="password" placeholder="Kosongkan jika Anda Warga" autocomplete="current-password"></div></div>
-        <button type="submit" class="btn-login" id="btnLogin"><i class="ti ti-login"></i> Masuk</button>
-      </form>
-      <div class="login-footer"><a href="/">← Kembali ke Beranda</a></div>
+      <div class="msg-box msg-err" id="errorMsg"><i class="ti ti-alert-circle"></i> <span id="errorText"></span></div>
+      <div class="msg-box msg-ok" id="okMsg"><i class="ti ti-circle-check"></i> <span id="okText"></span></div>
+
+      <!-- TAB 1: WARGA BIASA / RT / RW (NIK + TANGGAL LAHIR) -->
+      <div id="paneWarga">
+        <div class="role-note">
+          <strong>Warga Desa, Ketua RT, &amp; Ketua RW:</strong> Masuk menggunakan <strong>NIK (16 digit)</strong> dan <strong>Tanggal Lahir</strong> sesuai data kependudukan desa (format <code>DD/MM/YYYY</code> atau pilih kalender).
+        </div>
+        <form onsubmit="submitLogin(event, 'warga')">
+          <div class="form-group">
+            <label>NIK (16 Digit) / Kode RT-RW</label>
+            <div class="input-wrap">
+              <i class="ti ti-id"></i>
+              <input type="text" id="wargaNik" placeholder="Contoh: 3210041507890061 atau rt010 / rw005" required autocomplete="username">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Password (Tanggal Lahir)</label>
+            <div class="input-wrap">
+              <i class="ti ti-calendar"></i>
+              <input type="text" id="wargaDob" placeholder="DD/MM/YYYY (contoh: 15/07/1989)" required>
+            </div>
+            <div class="helper-text">Atau pilih cepat dari kalender: <input type="date" id="wargaDobPicker" onchange="syncDate('wargaDobPicker','wargaDob')" style="border:1px solid #cbd5e1;border-radius:4px;padding:1px 4px;font-size:.74rem"></div>
+          </div>
+          <button type="submit" class="btn-login" id="btnWarga"><i class="ti ti-login"></i> Masuk Portal Mobile</button>
+        </form>
+
+        <div class="demo-box">
+          <div class="demo-title"><i class="ti ti-key"></i> Coba Cepat Akun Uji (Klik untuk isi):</div>
+          <div class="demo-chips">
+            <button type="button" class="demo-chip" onclick="fillWarga('3210041507890061','15/07/1989')">Warga Biasa</button>
+            <button type="button" class="demo-chip" onclick="fillWarga('rt010','01/01/1980')">Ketua RT 010</button>
+            <button type="button" class="demo-chip" onclick="fillWarga('rw005','01/01/1975')">Ketua RW 005</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MASTER ADMIN & PERANGKAT DESA -->
+      <div id="paneStaff" style="display:none">
+        <div class="role-note dark">
+          <strong>Akun Master (Admin) &amp; Perangkat Desa:</strong> Masuk untuk mengelola layanan surat, pengaduan, data penduduk, berita, verifikasi pendatang, dan manajemen akun RT/RW.
+        </div>
+        <form onsubmit="submitLogin(event, 'staff')">
+          <div class="form-group">
+            <label>Username / NIK Perangkat</label>
+            <div class="input-wrap">
+              <i class="ti ti-user"></i>
+              <input type="text" id="staffUser" placeholder="Username (admin / perangkat / operator)" required autocomplete="username">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrap">
+              <i class="ti ti-lock"></i>
+              <input type="password" id="staffPass" placeholder="Masukkan password akun" required autocomplete="current-password">
+            </div>
+          </div>
+          <button type="submit" class="btn-login dark" id="btnStaff"><i class="ti ti-shield-check"></i> Masuk Dashboard Staff</button>
+        </form>
+
+        <div class="demo-box">
+          <div class="demo-title"><i class="ti ti-key"></i> Akun Uji Staff (Klik untuk isi):</div>
+          <div class="demo-chips">
+            <button type="button" class="demo-chip" onclick="fillStaff('admin','admin123')">Master Admin</button>
+            <button type="button" class="demo-chip" onclick="fillStaff('perangkat','perangkat123')">Perangkat Desa</button>
+            <button type="button" class="demo-chip" onclick="fillStaff('operator','operator123')">Operator</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: WARGA LUAR DESA (PINDAH MASUK) -->
+      <div id="paneLuar" style="display:none">
+        <div class="role-note amber">
+          <strong>Warga Luar Desa Gunungwangi:</strong> Ingin mengajukan <strong>Pindah Masuk / Domisili</strong> ke Desa Gunungwangi? Daftar akun pendatang dengan NIK &amp; Tanggal Lahir Anda.
+        </div>
+
+        <div class="sub-toggle">
+          <button type="button" id="subRegBtn" class="active" onclick="switchLuarMode('reg')">Daftar Baru</button>
+          <button type="button" id="subLoginBtn" onclick="switchLuarMode('login')">Sudah Punya Akun</button>
+        </div>
+
+        <form id="formLuarReg" onsubmit="submitRegisterPendatang(event)">
+          <div class="form-group">
+            <label>NIK KTP Asal (16 Digit) *</label>
+            <div class="input-wrap"><i class="ti ti-id"></i><input type="text" id="regNik" maxlength="16" placeholder="16 digit NIK sesuai KTP asal" required></div>
+          </div>
+          <div class="form-group">
+            <label>Nama Lengkap *</label>
+            <div class="input-wrap"><i class="ti ti-user"></i><input type="text" id="regNama" placeholder="Nama lengkap sesuai KTP" required></div>
+          </div>
+          <div class="form-group">
+            <label>Tanggal Lahir (Jadi Password Login) *</label>
+            <div class="input-wrap"><i class="ti ti-calendar"></i><input type="date" id="regDob" required></div>
+          </div>
+          <div class="form-group">
+            <label>Daerah Asal (Kota/Kab &amp; Provinsi) *</label>
+            <div class="input-wrap"><i class="ti ti-map-pin"></i><input type="text" id="regAsal" placeholder="Contoh: Kec. Kesambi, Kota Cirebon" required></div>
+          </div>
+          <div class="form-group">
+            <label>Nomor WhatsApp / HP</label>
+            <div class="input-wrap"><i class="ti ti-phone"></i><input type="text" id="regHp" placeholder="Contoh: 0812xxxxxxxx"></div>
+          </div>
+          <button type="submit" class="btn-login amber" id="btnRegLuar"><i class="ti ti-user-plus"></i> Daftar &amp; Masuk Portal Pindah Masuk</button>
+        </form>
+
+        <form id="formLuarLogin" style="display:none" onsubmit="submitLogin(event, 'luar')">
+          <div class="form-group">
+            <label>NIK Pendatang (16 Digit)</label>
+            <div class="input-wrap"><i class="ti ti-id"></i><input type="text" id="luarNik" maxlength="16" placeholder="16 digit NIK yang didaftarkan" required></div>
+          </div>
+          <div class="form-group">
+            <label>Password (Tanggal Lahir)</label>
+            <div class="input-wrap"><i class="ti ti-calendar"></i><input type="text" id="luarDob" placeholder="DD/MM/YYYY (contoh: 01/01/1995)" required></div>
+          </div>
+          <button type="submit" class="btn-login amber" id="btnLoginLuar"><i class="ti ti-login"></i> Masuk Portal Pendatang</button>
+          <div class="demo-box">
+            <div class="demo-title"><i class="ti ti-key"></i> Coba Akun Uji Warga Luar:</div>
+            <div class="demo-chips">
+              <button type="button" class="demo-chip" onclick="fillLuar('3209010101950001','01/01/1995')">Akun Demo Pendatang</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="login-footer">
+        <a href="/"><i class="ti ti-arrow-left"></i> Kembali ke Beranda</a>
+        <a href="/potensi"><i class="ti ti-leaf"></i> Potensi Desa</a>
+      </div>
     </div>
   </div>
+
   <script>
-    // Check if already logged in
-      fetch('/api/auth/status').then(r=>r.json()).then(d=>{
-        if(d.loggedIn){
-          if (d.user && d.user.role === 'admin') window.location.href='/admin-berita';
-          else if (d.user && d.user.role === 'operator') window.location.href='/admin-penduduk';
-          else window.location.href='/';
-        }
+    fetch('/api/auth/status').then(r => r.json()).then(d => {
+      if (d.loggedIn && d.user) {
+        window.location.href = '/mobile';
+      }
+    }).catch(() => {});
+
+    function showErr(msg) {
+      document.getElementById('okMsg').style.display = 'none';
+      document.getElementById('errorText').textContent = msg;
+      document.getElementById('errorMsg').style.display = 'flex';
+    }
+    function showOk(msg) {
+      document.getElementById('errorMsg').style.display = 'none';
+      document.getElementById('okText').textContent = msg;
+      document.getElementById('okMsg').style.display = 'flex';
+    }
+    function clearMsgs() {
+      document.getElementById('errorMsg').style.display = 'none';
+      document.getElementById('okMsg').style.display = 'none';
+    }
+
+    function switchTab(tab) {
+      clearMsgs();
+      ['Warga', 'Staff', 'Luar'].forEach(t => {
+        document.getElementById('tab' + t).classList.toggle('active', t.toLowerCase() === tab);
+        document.getElementById('pane' + t).style.display = t.toLowerCase() === tab ? 'block' : 'none';
       });
-  
-      async function doLogin(e){
-        e.preventDefault();
-        const btn=document.getElementById('btnLogin');btn.innerHTML='<i class="ti ti-loader-2" style="animation:spin 1s linear infinite"></i> Memproses...';btn.disabled=true;
-        const errEl=document.getElementById('errorMsg');errEl.style.display='none';
-        try{
-          const res=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('username').value,password:document.getElementById('password').value})});
-          const d=await res.json();
-          if(d.status==='success'){
-            if (d.user && d.user.role === 'admin') window.location.href='/admin-berita';
-            else if (d.user && d.user.role === 'operator') window.location.href='/admin-penduduk';
-            else window.location.href='/';
-          }
-        else{document.getElementById('errorText').textContent=d.message;errEl.style.display='flex';}
-      }catch(err){document.getElementById('errorText').textContent='Gagal menghubungi server.';errEl.style.display='flex';}
-      btn.innerHTML='<i class="ti ti-login"></i> Masuk';btn.disabled=false;
+    }
+
+    function switchLuarMode(mode) {
+      clearMsgs();
+      document.getElementById('subRegBtn').classList.toggle('active', mode === 'reg');
+      document.getElementById('subLoginBtn').classList.toggle('active', mode === 'login');
+      document.getElementById('formLuarReg').style.display = mode === 'reg' ? 'block' : 'none';
+      document.getElementById('formLuarLogin').style.display = mode === 'login' ? 'block' : 'none';
+    }
+
+    function syncDate(pickerId, textId) {
+      const val = document.getElementById(pickerId).value;
+      if (!val) return;
+      const [y, m, d] = val.split('-');
+      document.getElementById(textId).value = `${d}/${m}/${y}`;
+    }
+
+    function fillWarga(nik, dob) {
+      document.getElementById('wargaNik').value = nik;
+      document.getElementById('wargaDob').value = dob;
+    }
+    function fillStaff(u, p) {
+      document.getElementById('staffUser').value = u;
+      document.getElementById('staffPass').value = p;
+    }
+    function fillLuar(nik, dob) {
+      document.getElementById('luarNik').value = nik;
+      document.getElementById('luarDob').value = dob;
+    }
+
+    async function submitLogin(e, mode) {
+      e.preventDefault();
+      clearMsgs();
+      let username = '', password = '', btnId = 'btnWarga';
+      if (mode === 'warga') {
+        username = document.getElementById('wargaNik').value.trim();
+        password = document.getElementById('wargaDob').value.trim();
+        btnId = 'btnWarga';
+      } else if (mode === 'staff') {
+        username = document.getElementById('staffUser').value.trim();
+        password = document.getElementById('staffPass').value.trim();
+        btnId = 'btnStaff';
+      } else {
+        username = document.getElementById('luarNik').value.trim();
+        password = document.getElementById('luarDob').value.trim();
+        btnId = 'btnLoginLuar';
+      }
+
+      const btn = document.getElementById(btnId);
+      const origHtml = btn.innerHTML;
+      btn.innerHTML = '<i class="ti ti-loader-2" style="animation:spin 1s linear infinite"></i> Memverifikasi...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const d = await res.json();
+        if (d.status === 'success') {
+          showOk(d.message || 'Login berhasil! Mengalihkan ke Portal Mobile...');
+          setTimeout(() => { window.location.href = '/mobile'; }, 350);
+          return;
+        }
+        showErr(d.message || 'Login gagal.');
+      } catch {
+        showErr('Gagal menghubungi server.');
+      }
+      btn.innerHTML = origHtml;
+      btn.disabled = false;
+    }
+
+    async function submitRegisterPendatang(e) {
+      e.preventDefault();
+      clearMsgs();
+      const btn = document.getElementById('btnRegLuar');
+      const origHtml = btn.innerHTML;
+      btn.innerHTML = '<i class="ti ti-loader-2" style="animation:spin 1s linear infinite"></i> Mendaftarkan...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/register-pendatang', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nik: document.getElementById('regNik').value.trim(),
+            nama: document.getElementById('regNama').value.trim(),
+            tgl_lahir: document.getElementById('regDob').value.trim(),
+            asal_daerah: document.getElementById('regAsal').value.trim(),
+            no_hp: document.getElementById('regHp').value.trim()
+          })
+        });
+        const d = await res.json();
+        if (d.status === 'success') {
+          showOk(d.message);
+          setTimeout(() => { window.location.href = '/mobile'; }, 400);
+          return;
+        }
+        showErr(d.message || 'Registrasi gagal.');
+      } catch {
+        showErr('Gagal menghubungi server.');
+      }
+      btn.innerHTML = origHtml;
+      btn.disabled = false;
     }
   </script>
-  <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
 </body>
 </html>

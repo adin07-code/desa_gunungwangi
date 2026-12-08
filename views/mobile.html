@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <title>Portal Mobile - Desa Digital Gunungwangi</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css?v=3">
+  <style>
+    :root{--role-g1:#0f766e;--role-g2:#0891b2;--role-accent:#0891b2;--bg:#f1f5f9;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:#e2e8f0;color:var(--text);min-height:100vh;display:flex;justify-content:center}
+    .app-shell{width:100%;max-width:520px;min-height:100vh;background:var(--bg);position:relative;padding-bottom:78px;box-shadow:0 0 40px rgba(15,23,42,.18)}
+    /* Role Themes */
+    body.role-warga{--role-g1:#0f766e;--role-g2:#0891b2;--role-accent:#0891b2}
+    body.role-rt{--role-g1:#065f46;--role-g2:#10b981;--role-accent:#059669}
+    body.role-rw{--role-g1:#3730a3;--role-g2:#7c3aed;--role-accent:#6d28d9}
+    body.role-perangkat{--role-g1:#1e3a8a;--role-g2:#2563eb;--role-accent:#2563eb}
+    body.role-admin{--role-g1:#0f172a;--role-g2:#b45309;--role-accent:#d97706}
+    body.role-warga_luar{--role-g1:#b45309;--role-g2:#ea580c;--role-accent:#ea580c}
+
+    .app-header{background:linear-gradient(135deg,var(--role-g1),var(--role-g2));color:#fff;padding:1.15rem 1.1rem 2.35rem;border-radius:0 0 1.5rem 1.5rem;position:relative}
+    .header-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.9rem}
+    .brand-mini{display:flex;align-items:center;gap:.55rem}
+    .brand-mini img{width:34px;height:34px;background:rgba(255,255,255,.18);padding:3px;border-radius:50%;object-fit:contain}
+    .brand-mini span{font-family:'Poppins',sans-serif;font-weight:700;font-size:.9rem}
+    .header-actions{display:flex;gap:.45rem}
+    .icon-pill{background:rgba(255,255,255,.18);color:#fff;border:none;border-radius:999px;padding:.38rem .7rem;font-size:.74rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;cursor:pointer}
+    .user-banner{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+    .role-badge{display:inline-flex;align-items:center;gap:.3rem;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);padding:.22rem .65rem;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;margin-bottom:.35rem}
+    .user-name{font-family:'Poppins',sans-serif;font-size:1.18rem;font-weight:800;line-height:1.25}
+    .user-sub{font-size:.78rem;opacity:.9;margin-top:.2rem}
+
+    .content{padding:0 1rem;margin-top:-1.45rem;position:relative;z-index:2}
+    .card{background:var(--card);border-radius:1rem;padding:1rem;box-shadow:0 4px 16px rgba(15,23,42,.06);border:1px solid var(--border);margin-bottom:.9rem}
+    .card-title{font-family:'Poppins',sans-serif;font-size:.92rem;font-weight:700;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:.45rem;margin-bottom:.75rem}
+    .card-title span{display:inline-flex;align-items:center;gap:.4rem}
+    .card-title i{color:var(--role-accent)}
+
+    .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem;margin-bottom:.9rem}
+    .stat-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .stat-tile{background:var(--card);border-radius:.9rem;padding:.85rem .7rem;text-align:center;box-shadow:0 4px 14px rgba(15,23,42,.05);border:1px solid var(--border)}
+    .stat-tile .num{font-family:'Poppins',sans-serif;font-size:1.25rem;font-weight:800;color:var(--role-accent)}
+    .stat-tile .lbl{font-size:.7rem;color:var(--muted);margin-top:.15rem}
+
+    .quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem}
+    .quick-item{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--text);padding:.55rem .25rem;border-radius:.75rem;background:#f8fafc;border:1px solid var(--border);cursor:pointer;transition:transform .15s}
+    .quick-item:active{transform:scale(.96)}
+    .quick-ico{width:38px;height:38px;border-radius:.65rem;background:linear-gradient(135deg,var(--role-g1),var(--role-g2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:.35rem}
+    .quick-lbl{font-size:.68rem;font-weight:600;line-height:1.2}
+
+    .list-item{padding:.75rem;border:1px solid var(--border);border-radius:.75rem;background:#f8fafc;margin-bottom:.55rem}
+    .list-item:last-child{margin-bottom:0}
+    .list-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.3rem}
+    .list-title{font-weight:700;font-size:.84rem;color:var(--text)}
+    .list-sub{font-size:.75rem;color:var(--muted);line-height:1.4}
+    .badge{display:inline-block;padding:.18rem .5rem;border-radius:999px;font-size:.68rem;font-weight:700;white-space:nowrap}
+    .b-green{background:#dcfce7;color:#15803d}
+    .b-amber{background:#fef3c7;color:#b45309}
+    .b-blue{background:#dbeafe;color:#1d4ed8}
+    .b-red{background:#fee2e2;color:#dc2626}
+    .b-purple{background:#ede9fe;color:#6d28d9}
+
+    .form-field{margin-bottom:.7rem}
+    .form-field label{display:block;font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:.25rem;text-transform:uppercase}
+    .form-field input,.form-field select,.form-field textarea{width:100%;padding:.62rem .75rem;border:1.5px solid #cbd5e1;border-radius:.55rem;font-family:'Inter',sans-serif;font-size:.86rem;background:#fff}
+    .btn-primary{width:100%;padding:.72rem;border:none;border-radius:.65rem;background:linear-gradient(135deg,var(--role-g1),var(--role-g2));color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
+    .btn-sm{padding:.38rem .65rem;border-radius:.45rem;border:none;font-size:.74rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:.25rem;text-decoration:none}
+    .btn-ok{background:#16a34a;color:#fff}
+    .btn-info{background:#0284c7;color:#fff}
+    .btn-warn{background:#d97706;color:#fff}
+    .btn-danger{background:#dc2626;color:#fff}
+    .btn-wa{background:#25D366;color:#fff}
+    .action-row{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.55rem}
+
+    .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;margin-top:.6rem}
+    .tl-step{text-align:center;font-size:.66rem;padding:.35rem .2rem;border-radius:.45rem;background:#e2e8f0;color:#64748b;font-weight:600}
+    .tl-step.done{background:#dcfce7;color:#15803d}
+    .tl-step.active{background:var(--role-accent);color:#fff}
+
+    /* Chatbot Mobile Tab */
+    .chat-box{height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:.55rem;padding:.65rem;background:#f8fafc;border:1px solid var(--border);border-radius:.75rem;margin-bottom:.65rem;font-size:.82rem}
+    .bubble{max-width:88%;padding:.58rem .78rem;line-height:1.45;border-radius:.8rem}
+    .bubble.bot{align-self:flex-start;background:#fff;border:1px solid var(--border)}
+    .bubble.usr{align-self:flex-end;background:var(--role-accent);color:#fff}
+    .chip-row{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.55rem}
+    .chip{padding:.26rem .58rem;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:.72rem;font-weight:600;cursor:pointer}
+    .chat-input-row{display:flex;gap:.45rem}
+    .chat-input-row input{flex:1;padding:.6rem .75rem;border:1.5px solid #cbd5e1;border-radius:.6rem;font-size:.85rem}
+    .chat-input-row button{padding:0 1rem;border:none;border-radius:.6rem;background:var(--role-accent);color:#fff;cursor:pointer}
+
+    /* Bottom Navigation */
+    .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#fff;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:.45rem .25rem .55rem;z-index:50;box-shadow:0 -4px 16px rgba(15,23,42,.08)}
+    .nav-tab{border:none;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:.18rem;font-size:.68rem;font-weight:700;cursor:pointer;padding:.2rem}
+    .nav-tab i{font-size:1.25rem}
+    .nav-tab.active{color:var(--role-accent)}
+
+    .tab-pane{display:none}
+    .tab-pane.active{display:block}
+    .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:.65rem 1.1rem;border-radius:999px;font-size:.82rem;font-weight:600;z-index:100;display:none;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+  </style>
+</head>
+<body class="role-warga">
+  <div class="toast" id="toast"></div>
+
+  <div class="app-shell">
+    <!-- App Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-mini">
+          <img src="/images/lambang.png?v=1.1" alt="Logo">
+          <span>Desa Gunungwangi</span>
+        </div>
+        <div class="header-actions">
+          <a href="/" class="icon-pill"><i class="ti ti-device-desktop"></i> Web</a>
+          <button type="button" class="icon-pill" onclick="doLogout()"><i class="ti ti-logout"></i> Keluar</button>
+        </div>
+      </div>
+      <div class="user-banner">
+        <div>
+          <div class="role-badge" id="roleBadge"><i class="ti ti-user"></i> Memuat...</div>
+          <div class="user-name" id="userName">Memuat Akun...</div>
+          <div class="user-sub" id="userSub">Desa Digital Gunungwangi</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Tabs -->
+    <main class="content">
+      <!-- TAB 1: BERANDA ROLE -->
+      <section class="tab-pane active" id="paneHome">
+        <div id="roleHomeContainer">
+          <div class="card" style="text-align:center;padding:2rem;color:var(--muted)">Memuat tampilan sesuai peran akun Anda...</div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LAYANAN / TUGAS SESUAI ROLE -->
+      <section class="tab-pane" id="paneWork">
+        <div id="roleWorkContainer"></div>
+      </section>
+
+      <!-- TAB 3: CHATBOT & WA CENTER 24/7 -->
+      <section class="tab-pane" id="paneChat">
+        <div class="card">
+          <div class="card-title">
+            <span><i class="ti ti-brand-whatsapp"></i> Chatbot &amp; WA Center Desa 24/7</span>
+            <a class="btn-sm btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285294544063?text=Halo%20WA%20Center%20Desa%20Gunungwangi"><i class="ti ti-brand-whatsapp"></i> Petugas WA</a>
+          </div>
+          <div class="chat-box" id="mChatBox">
+            <div class="bubble bot">Halo! Saya <strong>Asisten Virtual Desa Digital Gunungwangi</strong>. Ketik pertanyaan, kode resi (<code>SRT--1</code>), atau 16 digit NIK untuk cek Bansos.</div>
+          </div>
+          <div class="chip-row" id="mChatChips">
+            <button type="button" class="chip" onclick="sendMobileChat('Syarat buat surat')">Syarat Surat</button>
+            <button type="button" class="chip" onclick="sendMobileChat('Info Bansos')">Info Bansos</button>
+            <button type="button" class="chip" onclick="sendMobileChat('Potensi Desa')">Potensi Desa</button>
+            <button type="button" class="chip" onclick="sendMobileChat('Statistik Penduduk')">Penduduk</button>
+            <button type="button" class="chip" onclick="sendMobileChat('Jam layanan kantor')">Jam Kantor</button>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="mChatInput" placeholder="Ketik pesan / SRT--1 / NIK..." onkeydown="if(event.key==='Enter')sendMobileChat()">
+            <button type="button" onclick="sendMobileChat()"><i class="ti ti-send"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PROFIL AKUN & AKSES -->
+      <section class="tab-pane" id="paneAccount">
+        <div class="card" id="accountCard"></div>
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-external-link"></i> Akses Halaman Desa Digital</span></div>
+          <div class="quick-grid">
+            <a href="/" class="quick-item"><div class="quick-ico"><i class="ti ti-home"></i></div><div class="quick-lbl">Beranda Web</div></a>
+            <a href="/profil" class="quick-item"><div class="quick-ico"><i class="ti ti-building-community"></i></div><div class="quick-lbl">Profil Desa</div></a>
+            <a href="/potensi" class="quick-item"><div class="quick-ico"><i class="ti ti-leaf"></i></div><div class="quick-lbl">Potensi Desa</div></a>
+            <a href="/berita" class="quick-item"><div class="quick-ico"><i class="ti ti-news"></i></div><div class="quick-lbl">Berita</div></a>
+          </div>
+        </div>
+        <button type="button" class="btn-primary" style="background:#dc2626" onclick="doLogout()"><i class="ti ti-logout"></i> Keluar / Ganti Akun</button>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-tab active" id="navHome" onclick="switchBottomTab('Home')">
+        <i class="ti ti-home"></i><span>Beranda</span>
+      </button>
+      <button type="button" class="nav-tab" id="navWork" onclick="switchBottomTab('Work')">
+        <i class="ti ti-clipboard-list"></i><span id="navWorkLabel">Layanan</span>
+      </button>
+      <button type="button" class="nav-tab" id="navChat" onclick="switchBottomTab('Chat')">
+        <i class="ti ti-message-dots"></i><span>Chatbot WA</span>
+      </button>
+      <button type="button" class="nav-tab" id="navAccount" onclick="switchBottomTab('Account')">
+        <i class="ti ti-user"></i><span>Akun</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    let portalData = null;
+
+    const ROLE_META = {
+      warga: { label: 'Warga Desa Gunungwangi', icon: 'ti-user', workTab: 'e-Surat & Aduan' },
+      rt: { label: 'Ketua RT', icon: 'ti-users', workTab: 'Warga & Surat RT' },
+      rw: { label: 'Ketua RW', icon: 'ti-users-group', workTab: 'Monitoring RW' },
+      perangkat: { label: 'Perangkat Desa', icon: 'ti-briefcase', workTab: 'Proses Layanan' },
+      admin: { label: 'Master Admin Desa', icon: 'ti-shield-check', workTab: 'Kelola & Akun' },
+      warga_luar: { label: 'Warga Luar (Pindah Masuk)', icon: 'ti-user-plus', workTab: 'Ajukan Pindah' }
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2800);
+    }
+
+    function switchBottomTab(name) {
+      ['Home', 'Work', 'Chat', 'Account'].forEach(k => {
+        document.getElementById('pane' + k).classList.toggle('active', k === name);
+        document.getElementById('nav' + k).classList.toggle('active', k === name);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function badgeClass(status) {
+      const s = String(status || '').toLowerCase();
+      if (s.includes('selesai') || s.includes('terdaftar') || s.includes('disetujui') || s.includes('sudah')) return 'b-green';
+      if (s.includes('ditolak')) return 'b-red';
+      if (s.includes('proses')) return 'b-amber';
+      return 'b-blue';
+    }
+
+    async function loadPortal() {
+      try {
+        const res = await fetch('/api/portal/me');
+        if (res.status === 401 || res.status === 403) {
+          window.location.href = '/login';
+          return;
+        }
+        const json = await res.json();
+        if (json.status !== 'success') {
+          window.location.href = '/login';
+          return;
+        }
+        portalData = json.data;
+        renderPortal(portalData);
+      } catch (e) {
+        document.getElementById('roleHomeContainer').innerHTML = '<div class="card" style="color:#dc2626">Gagal memuat portal. <a href="/login">Login ulang</a></div>';
+      }
+    }
+
+    function renderPortal(data) {
+      const role = data.effective_role;
+      const u = data.user;
+      const meta = ROLE_META[role] || ROLE_META.warga;
+
+      document.body.className = 'role-' + role;
+      document.getElementById('roleBadge').innerHTML = `<i class="ti ${meta.icon}"></i> ${meta.label}`;
+      document.getElementById('userName').textContent = u.nama || u.username;
+      document.getElementById('navWorkLabel').textContent = meta.workTab;
+
+      let subText = 'Desa Gunungwangi · Kec. Argapura';
+      if (role === 'warga') subText = `NIK: ${u.nik || u.username} · RT ${u.rt || '-'} / RW ${u.rw || '-'}`;
+      else if (role === 'rt') subText = `Wilayah RT ${u.rt || '010'} / RW ${u.rw || '005'} · ${u.dusun || 'Gunungwangi'}`;
+      else if (role === 'rw') subText = `Koordinator Wilayah RW ${u.rw || '005'} · ${u.dusun || 'Gunungwangi'}`;
+      else if (role === 'perangkat') subText = `Pelayanan & Administrasi Kantor Desa Gunungwangi`;
+      else if (role === 'admin') subText = `Kontrol Penuh Sistem & Manajemen Role Desa Digital`;
+      else if (role === 'warga_luar') subText = `Asal: ${u.asal_daerah || 'Luar Desa'} · NIK: ${u.nik || u.username}`;
+      document.getElementById('userSub').textContent = subText;
+
+      renderAccountCard(u, meta);
+
+      if (role === 'warga') renderWarga(data);
+      else if (role === 'rt') renderRT(data);
+      else if (role === 'rw') renderRW(data);
+      else if (role === 'perangkat') renderPerangkat(data);
+      else if (role === 'admin') renderAdmin(data);
+      else if (role === 'warga_luar') renderWargaLuar(data);
+    }
+
+    function renderAccountCard(u, meta) {
+      document.getElementById('accountCard').innerHTML = `
+        <div class="card-title"><span><i class="ti ti-id"></i> Kartu Akun Digital</span><span class="badge b-blue">${meta.label}</span></div>
+        <div class="list-item"><div class="list-sub">Nama Lengkap</div><div class="list-title">${u.nama || '-'}</div></div>
+        <div class="list-item"><div class="list-sub">Username / NIK</div><div class="list-title">${u.nik || u.username}</div></div>
+        ${u.tgl_lahir ? `<div class="list-item"><div class="list-sub">Tanggal Lahir</div><div class="list-title">${u.tgl_lahir}</div></div>` : ''}
+        ${u.rt || u.rw ? `<div class="list-item"><div class="list-sub">Wilayah RT / RW</div><div class="list-title">RT ${u.rt || '-'} / RW ${u.rw || '-'} ${u.dusun ? '· ' + u.dusun : ''}</div></div>` : ''}
+        ${u.asal_daerah ? `<div class="list-item"><div class="list-sub">Daerah Asal</div><div class="list-title">${u.asal_daerah}</div></div>` : ''}
+      `;
+    }
+
+    // ==================== 1. TAMPILAN WARGA BIASA ====================
+    function renderWarga(data) {
+      const u = data.user;
+      const w = data.warga || { surat_saya: [], bansos_saya: [], bank_sampah: null };
+      const saldoSampah = w.bank_sampah ? Number(w.bank_sampah.saldo_rp ?? w.bank_sampah.saldo ?? 0).toLocaleString('id-ID') : '0';
+
+      document.getElementById('roleHomeContainer').innerHTML = `
+        <div class="stat-grid cols-3">
+          <div class="stat-tile"><div class="num">${w.surat_saya.length}</div><div class="lbl">Surat Saya</div></div>
+          <div class="stat-tile"><div class="num">${w.bansos_saya.length}</div><div class="lbl">Program Bansos</div></div>
+          <div class="stat-tile"><div class="num" style="font-size:1rem">Rp ${saldoSampah}</div><div class="lbl">Saldo Sampah</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-device-desktop"></i> Menu Cepat Warga</span></div>
+          <div class="quick-grid">
+            <button type="button" class="quick-item" onclick="switchBottomTab('Work')"><div class="quick-ico"><i class="ti ti-file-plus"></i></div><div class="quick-lbl">Buat Surat</div></button>
+            <a href="/bansos" class="quick-item"><div class="quick-ico"><i class="ti ti-heart-handshake"></i></div><div class="quick-lbl">Cek Bansos</div></a>
+            <a href="/bank-sampah" class="quick-item"><div class="quick-ico"><i class="ti ti-recycle"></i></div><div class="quick-lbl">Bank Sampah</div></a>
+            <a href="/pengaduan" class="quick-item"><div class="quick-ico"><i class="ti ti-message-report"></i></div><div class="quick-lbl">Pengaduan</div></a>
+            <a href="/musdes" class="quick-item"><div class="quick-ico"><i class="ti ti-messages"></i></div><div class="quick-lbl">Musdes</div></a>
+            <a href="/potensi" class="quick-item"><div class="quick-ico"><i class="ti ti-leaf"></i></div><div class="quick-lbl">Potensi</div></a>
+            <a href="/lapak" class="quick-item"><div class="quick-ico"><i class="ti ti-shopping-bag"></i></div><div class="quick-lbl">Lapak UMKM</div></a>
+            <button type="button" class="quick-item" onclick="switchBottomTab('Chat')"><div class="quick-ico"><i class="ti ti-brand-whatsapp"></i></div><div class="quick-lbl">Chatbot WA</div></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-heart-handshake"></i> Status Bansos Saya</span></div>
+          ${w.bansos_saya.length
+            ? w.bansos_saya.map(b => `<div class="list-item"><div class="list-head"><div class="list-title">${b.singkatan} — ${b.nama_program}</div><span class="badge ${badgeClass(b.status_penyaluran)}">${b.status_penyaluran}</span></div><div class="list-sub">${b.besaran} · ${b.periode || 'Periode aktif'}</div></div>`).join('')
+            : '<div class="list-sub">NIK Anda tidak tercatat sebagai penerima bansos aktif saat ini.</div>'}
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-file-text"></i> Riwayat Surat Saya</span></div>
+          ${w.surat_saya.length
+            ? w.surat_saya.map(s => `<div class="list-item"><div class="list-head"><div class="list-title">${s.id} · ${s.jenis}</div><span class="badge ${badgeClass(s.status)}">${s.status}</span></div><div class="list-sub">Tanggal: ${s.tanggal} · ${s.keperluan || 'Keperluan umum'}</div></div>`).join('')
+            : '<div class="list-sub">Belum ada pengajuan surat. Buka tab <strong>e-Surat &amp; Aduan</strong> untuk mengajukan surat gratis.</div>'}
+        </div>
+      `;
+
+      document.getElementById('roleWorkContainer').innerHTML = `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-file-plus"></i> Ajukan e-Surat Cepat (Gratis Rp 0)</span></div>
+          <form onsubmit="submitWargaSurat(event)">
+            <div class="form-field"><label>Jenis Surat</label>
+              <select id="mwJenis" required>
+                <option value="">-- Pilih Jenis Surat --</option>
+                <option>SK Domisili</option><option>SK Tidak Mampu</option><option>SK Usaha</option>
+                <option>Surat Pengantar</option><option>SK Kelahiran</option><option>SK Kematian</option><option>Surat Pindah</option>
+              </select>
+            </div>
+            <div class="form-field"><label>Keperluan</label><textarea id="mwKeperluan" rows="2" placeholder="Tuliskan keperluan surat Anda..." required></textarea></div>
+            <button type="submit" class="btn-primary"><i class="ti ti-send"></i> Kirim Pengajuan Surat</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-message-report"></i> Kirim Pengaduan / Aspirasi Warga</span></div>
+          <form onsubmit="submitWargaAduan(event)">
+            <div class="form-field"><label>Kategori</label>
+              <select id="maKat"><option>Infrastruktur</option><option>Fasilitas Umum</option><option>Pelayanan</option><option>Lingkungan</option><option>Keamanan</option></select>
+            </div>
+            <div class="form-field"><label>Judul Laporan</label><input type="text" id="maSubjek" placeholder="Ringkasan laporan Anda" required></div>
+            <div class="form-field"><label>Detail Laporan</label><textarea id="maIsi" rows="3" placeholder="Jelaskan lokasi dan detail laporan..." required></textarea></div>
+            <button type="submit" class="btn-primary"><i class="ti ti-send"></i> Kirim Pengaduan</button>
+          </form>
+        </div>
+      `;
+    }
+
+    // ==================== 2. TAMPILAN KETUA RT ====================
+    function renderRT(data) {
+      const r = data.rt;
+      const st = r.statistik;
+      document.getElementById('roleHomeContainer').innerHTML = `
+        <div class="stat-grid">
+          <div class="stat-tile"><div class="num">${Number(st.total_jiwa || 0).toLocaleString('id-ID')}</div><div class="lbl">Warga RT ${r.wilayah.rt}</div></div>
+          <div class="stat-tile"><div class="num">${Number(st.total_kk || 0).toLocaleString('id-ID')}</div><div class="lbl">Kepala Keluarga</div></div>
+          <div class="stat-tile"><div class="num">${st.laki || 0} / ${st.perempuan || 0}</div><div class="lbl">Laki-laki / Perempuan</div></div>
+          <div class="stat-tile"><div class="num">${r.pindah_masuk.length}</div><div class="lbl">Pendatang ke RT Ini</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-file-text"></i> Rekomendasi Surat Pengantar RT</span></div>
+          ${r.surat_antrean.slice(0, 6).map(s => `
+            <div class="list-item">
+              <div class="list-head"><div class="list-title">${s.id} · ${s.jenis}</div><span class="badge ${badgeClass(s.status)}">${s.status}</span></div>
+              <div class="list-sub">Pemohon: <strong>${s.pemohon}</strong> · ${s.tanggal}</div>
+              <div class="action-row">
+                <button class="btn-sm btn-ok" onclick="updateSuratStatus('${s.id}','Disetujui RT')"><i class="ti ti-check"></i> Setujui Pengantar RT</button>
+              </div>
+            </div>
+          `).join('') || '<div class="list-sub">Belum ada antrean surat.</div>'}
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-user-plus"></i> Verifikasi Pendatang RT ${r.wilayah.rt}</span></div>
+          ${r.pindah_masuk.length ? r.pindah_masuk.map(p => `
+            <div class="list-item">
+              <div class="list-head"><div class="list-title">${p.kode} · ${p.nama}</div><span class="badge ${badgeClass(p.status)}">${p.status}</span></div>
+              <div class="list-sub">Asal: ${p.asal_daerah} · Tujuan RT ${p.tujuan_rt}/RW ${p.tujuan_rw}</div>
+              <div class="action-row">
+                <button class="btn-sm btn-ok" onclick="updatePindahStatus(${p.id},'Disetujui RT/RW','Disetujui Ketua RT ${r.wilayah.rt}')"><i class="ti ti-check"></i> Setujui RT</button>
+              </div>
+            </div>
+          `).join('') : '<div class="list-sub">Belum ada pengajuan pindah masuk ke RT Anda.</div>'}
+        </div>
+      `;
+
+      document.getElementById('roleWorkContainer').innerHTML = `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-users"></i> Daftar Warga RT ${r.wilayah.rt} / RW ${r.wilayah.rw}</span></div>
+          <div class="form-field"><input type="text" placeholder="Cari nama warga RT..." oninput="filterRtWarga(this.value)"></div>
+          <div id="rtWargaList">
+            ${r.warga_sample.map(w => `
+              <div class="list-item rt-warga-item" data-name="${(w.nama || '').toLowerCase()}">
+                <div class="list-head"><div class="list-title">${w.nama}</div><span class="badge b-blue">${w.jk || '-'} · ${w.shdk || 'Warga'}</span></div>
+                <div class="list-sub">NIK: ${w.nik} · Pekerjaan: ${w.pekerjaan || '-'}</div>
+              </div>
+            `).join('') || '<div class="list-sub">Data warga wilayah ini kosong.</div>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function filterRtWarga(q) {
+      const term = q.toLowerCase();
+      document.querySelectorAll('.rt-warga-item').forEach(el => {
+        el.style.display = el.dataset.name.includes(term) ? 'block' : 'none';
+      });
+    }
+
+    // ==================== 3. TAMPILAN KETUA RW ====================
+    function renderRW(data) {
+      const rw = data.rw;
+      document.getElementById('roleHomeContainer').innerHTML = `
+        <div class="stat-grid cols-3">
+          <div class="stat-tile"><div class="num">${rw.rekap_rt.length}</div><div class="lbl">Jumlah RT</div></div>
+          <div class="stat-tile"><div class="num">${rw.total_jiwa.toLocaleString('id-ID')}</div><div class="lbl">Total Jiwa RW</div></div>
+          <div class="stat-tile"><div class="num">${rw.total_kk.toLocaleString('id-ID')}</div><div class="lbl">Total KK RW</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-users-group"></i> Rekap Penduduk per RT (RW ${rw.wilayah.rw})</span></div>
+          ${rw.rekap_rt.map(x => `
+            <div class="list-item">
+              <div class="list-head"><div class="list-title">RT ${x.rt || '-'} / RW ${rw.wilayah.rw}</div><span class="badge b-purple">${x.total_jiwa} Jiwa</span></div>
+              <div class="list-sub">Jumlah Kepala Keluarga: <strong>${x.total_kk} KK</strong></div>
+            </div>
+          `).join('') || '<div class="list-sub">Belum ada data RT pada RW ini.</div>'}
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-user-plus"></i> Verifikasi Pendatang Wilayah RW ${rw.wilayah.rw}</span></div>
+          ${rw.pindah_masuk.length ? rw.pindah_masuk.map(p => `
+            <div class="list-item">
+              <div class="list-head"><div class="list-title">${p.kode} · ${p.nama}</div><span class="badge ${badgeClass(p.status)}">${p.status}</span></div>
+              <div class="list-sub">Asal: ${p.asal_daerah} → Tujuan RT ${p.tujuan_rt}/RW ${p.tujuan_rw}</div>
+              <div class="action-row">
+                <button class="btn-sm btn-ok" onclick="updatePindahStatus(${p.id},'Disetujui RT/RW','Validasi selesai tingkat RW ${rw.wilayah.rw}')"><i class="ti ti-check"></i> Validasi RW</button>
+              </div>
+            </div>
+          `).join('') : '<div class="list-sub">Belum ada pengajuan pindah masuk ke RW Anda.</div>'}
+        </div>
+      `;
+
+      document.getElementById('roleWorkContainer').innerHTML = `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-file-text"></i> Validasi Surat Tingkat RW</span></div>
+          ${rw.surat_antrean.slice(0, 10).map(s => `
+            <div class="list-item">
+              <div class="list-head"><div class="list-title">${s.id} · ${s.jenis}</div><span class="badge ${badgeClass(s.status)}">${s.status}</span></div>
+              <div class="list-sub">Pemohon: ${s.pemohon} · ${s.tanggal}</div>
+              <div class="action-row">
+                <button class="btn-sm btn-ok" onclick="updateSuratStatus('${s.id}','Disetujui RW')"><i class="ti ti-check"></i> Setujui RW</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-message-report"></i> Monitoring Pengaduan Warga</span></div>
+          ${rw.pengaduan.slice(0, 6).map(a => `
+            <div class="list-item">
+              <div class="list-head"><div class="list-title">${a.id} · ${a.subjek}</div><span class="badge ${badgeClass(a.status)}">${a.status}</span></div>
+              <div class="list-sub">${a.nama} (${a.kategori}) — ${a.isi}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // ==================== 4. TAMPILAN PERANGKAT DESA ====================
+    function renderPerangkat(data) {
+      const s = data.staff;
+      document.getElementById('roleHomeContainer').innerHTML = `
+        <div class="stat-grid">
+          <div class="stat-tile"><div class="num">${s.statistik.penduduk.toLocaleString('id-ID')}</div><div class="lbl">Total Penduduk</div></div>
+          <div class="stat-tile"><div class="num">${s.statistik.surat}</div><div class="lbl">Antrean e-Surat</div></div>
+          <div class="stat-tile"><div class="num">${s.statistik.pengaduan}</div><div class="lbl">Pengaduan Masuk</div></div>
+          <div class="stat-tile"><div class="num">${s.statistik.pindah_masuk}</div><div class="lbl">Berkas Pindah Masuk</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-briefcase"></i> Pintasan Kerja Perangkat Desa</span></div>
+          <div class="quick-grid">
+            <a href="/admin-penduduk" class="quick-item"><div class="quick-ico"><i class="ti ti-users"></i></div><div class="quick-lbl">Admin SIAK</div></a>
+            <a href="/surat" class="quick-item"><div class="quick-ico"><i class="ti ti-file-text"></i></div><div class="quick-lbl">Kelola Surat</div></a>
+            <a href="/bansos" class="quick-item"><div class="quick-ico"><i class="ti ti-heart-handshake"></i></div><div class="quick-lbl">Bansos</div></a>
+            <a href="/bank-sampah" class="quick-item"><div class="quick-ico"><i class="ti ti-recycle"></i></div><div class="quick-lbl">Bank Sampah</div></a>
+          </div>
+        </div>
+
+        ${renderStaffSuratCard(s.surat_antrean)}
+      `;
+
+      document.getElementById('roleWorkContainer').innerHTML = `
+        ${renderStaffPindahCard(s.pindah_masuk)}
+        ${renderStaffAduanCard(s.pengaduan)}
+      `;
+    }
+
+    // ==================== 5. TAMPILAN MASTER ADMIN ====================
+    function renderAdmin(data) {
+      const s = data.staff;
+      document.getElementById('roleHomeContainer').innerHTML = `
+        <div class="stat-grid cols-3">
+          <div class="stat-tile"><div class="num">${s.statistik.penduduk.toLocaleString('id-ID')}</div><div class="lbl">Penduduk</div></div>
+          <div class="stat-tile"><div class="num">${s.statistik.kk.toLocaleString('id-ID')}</div><div class="lbl">Total KK</div></div>
+          <div class="stat-tile"><div class="num">${s.users.length}</div><div class="lbl">Akun Terdaftar</div></div>
+          <div class="stat-tile"><div class="num">${s.statistik.surat}</div><div class="lbl">e-Surat</div></div>
+          <div class="stat-tile"><div class="num">${s.statistik.pindah_masuk}</div><div class="lbl">Pindah Masuk</div></div>
+          <div class="stat-tile"><div class="num">${s.statistik.umkm}</div><div class="lbl">UMKM</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-shield-check"></i> Kontrol Eksekutif Master Admin</span></div>
+          <div class="quick-grid">
+            <a href="/admin-berita" class="quick-item"><div class="quick-ico"><i class="ti ti-news"></i></div><div class="quick-lbl">Admin Berita</div></a>
+            <a href="/admin-penduduk" class="quick-item"><div class="quick-ico"><i class="ti ti-users"></i></div><div class="quick-lbl">Admin SIAK</div></a>
+            <a href="/dashboard" class="quick-item"><div class="quick-ico"><i class="ti ti-chart-bar"></i></div><div class="quick-lbl">Statistik</div></a>
+            <a href="/apbdes" class="quick-item"><div class="quick-ico"><i class="ti ti-report-money"></i></div><div class="quick-lbl">APBDes</div></a>
+          </div>
+        </div>
+
+        ${renderStaffSuratCard(s.surat_antrean.slice(0, 6))}
+        ${renderStaffPindahCard(s.pindah_masuk)}
+      `;
+
+      document.getElementById('roleWorkContainer').innerHTML = `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-user-plus"></i> Buat Akun RT / RW / Perangkat / Admin</span></div>
+          <form onsubmit="submitCreateAccount(event)">
+            <div class="form-field"><label>Role Akun</label>
+              <select id="nuRole" required>
+                <option value="rt">Ketua RT</option>
+                <option value="rw">Ketua RW</option>
+                <option value="perangkat">Perangkat Desa</option>
+                <option value="admin">Master Admin</option>
+              </select>
+            </div>
+            <div class="form-field"><label>Nama Lengkap</label><input type="text" id="nuNama" placeholder="Nama lengkap & jabatan" required></div>
+            <div class="form-field"><label>Username / NIK Login</label><input type="text" id="nuUser" placeholder="Contoh: rt001 atau 16 digit NIK" required></div>
+            <div class="form-field"><label>NIK (Opsional 16 Digit)</label><input type="text" id="nuNik" maxlength="16" placeholder="16 digit NIK"></div>
+            <div class="form-field"><label>Password / Tanggal Lahir (DD/MM/YYYY)</label><input type="text" id="nuPass" placeholder="Contoh: 01/01/1982 atau password" required></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem">
+              <div class="form-field"><label>RW (Untuk RT/RW)</label><input type="text" id="nuRw" placeholder="005"></div>
+              <div class="form-field"><label>RT (Untuk RT)</label><input type="text" id="nuRt" placeholder="010"></div>
+            </div>
+            <button type="submit" class="btn-primary"><i class="ti ti-plus"></i> Simpan Akun Baru</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-users-group"></i> Daftar Semua Akun Sistem (${s.users.length})</span></div>
+          ${s.users.map(u => `
+            <div class="list-item">
+              <div class="list-head"><div class="list-title">${u.nama}</div><span class="badge b-purple">${u.role.toUpperCase()}</span></div>
+              <div class="list-sub">Login: <strong>${u.username}</strong> ${u.rw ? `· RW ${u.rw}` : ''} ${u.rt ? `/ RT ${u.rt}` : ''} ${u.tgl_lahir ? `· Tgl Lahir: ${u.tgl_lahir}` : ''}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        ${renderStaffAduanCard(s.pengaduan)}
+      `;
+    }
+
+    function renderStaffSuratCard(list) {
+      return `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-file-text"></i> Antrean Transaksi e-Surat</span></div>
+          ${list.length ? list.map(s => `
+            <div class="list-item">
+              <div class="list-head"><div class="list-title">${s.id} · ${s.jenis}</div><span class="badge ${badgeClass(s.status)}">${s.status}</span></div>
+              <div class="list-sub">Pemohon: <strong>${s.pemohon}</strong> · ${s.tanggal}</div>
+              <div class="action-row">
+                <button class="btn-sm btn-warn" onclick="updateSuratStatus('${s.id}','Diproses')">Proses</button>
+                <button class="btn-sm btn-ok" onclick="updateSuratStatus('${s.id}','Selesai')">Selesai</button>
+                <button class="btn-sm btn-danger" onclick="updateSuratStatus('${s.id}','Ditolak')">Tolak</button>
+              </div>
+            </div>
+          `).join('') : '<div class="list-sub">Belum ada permohonan surat.</div>'}
+        </div>
+      `;
+    }
+
+    function renderStaffPindahCard(list) {
+      return `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-user-plus"></i> Verifikasi Pindah Masuk Warga Luar</span></div>
+          ${list.length ? list.map(p => `
+            <div class="list-item">
+              <div class="list-head"><div class="list-title">${p.kode} · ${p.nama}</div><span class="badge ${badgeClass(p.status)}">${p.status}</span></div>
+              <div class="list-sub">NIK: ${p.nik} · Asal: ${p.asal_daerah}<br>Tujuan: ${p.tujuan_dusun || '-'} (RT ${p.tujuan_rt}/RW ${p.tujuan_rw}) · SKPWNI: ${p.no_skpwni || '-'}</div>
+              <div class="action-row">
+                <button class="btn-sm btn-info" onclick="updatePindahStatus(${p.id},'Diproses Desa','Sedang diverifikasi Perangkat Desa')">Proses Desa</button>
+                <button class="btn-sm btn-ok" onclick="updatePindahStatus(${p.id},'Disetujui & Terdaftar','Selamat datang di Desa Gunungwangi! Berkas disetujui.')">Setujui &amp; Daftar</button>
+                <button class="btn-sm btn-danger" onclick="updatePindahStatus(${p.id},'Ditolak','Berkas belum lengkap, mohon hubungi WA Center.')">Tolak</button>
+              </div>
+            </div>
+          `).join('') : '<div class="list-sub">Belum ada permohonan pindah masuk.</div>'}
+        </div>
+      `;
+    }
+
+    function renderStaffAduanCard(list) {
+      return `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-message-report"></i> Pengaduan Warga</span></div>
+          ${list.slice(0, 8).map(a => `
+            <div class="list-item">
+              <div class="list-head"><div class="list-title">${a.id} · ${a.subjek}</div><span class="badge ${badgeClass(a.status)}">${a.status}</span></div>
+              <div class="list-sub">${a.nama} · ${a.isi}</div>
+              ${a.balasan ? `<div class="list-sub" style="color:#15803d;margin-top:.3rem"><strong>Balasan:</strong> ${a.balasan}</div>` : ''}
+              <div class="action-row">
+                <button class="btn-sm btn-warn" onclick="balasAduan('${a.id}','Diproses')">Tandai Diproses</button>
+                <button class="btn-sm btn-ok" onclick="balasAduan('${a.id}','Selesai')">Selesaikan &amp; Balas</button>
+              </div>
+            </div>
+          `).join('') || '<div class="list-sub">Belum ada pengaduan.</div>'}
+        </div>
+      `;
+    }
+
+    // ==================== 6. TAMPILAN WARGA LUAR DESA (PINDAH MASUK) ====================
+    function renderWargaLuar(data) {
+      const list = data.warga_luar?.permohonan_saya || [];
+      const latest = list[0];
+      const stepIdx = !latest ? 0
+        : latest.status.includes('Terdaftar') ? 4
+        : latest.status.includes('Desa') ? 3
+        : latest.status.includes('Disetujui RT') ? 2 : 1;
+
+      document.getElementById('roleHomeContainer').innerHTML = `
+        <div class="card" style="background:linear-gradient(135deg,#fff7ed,#ffedd5);border-color:#fdba74">
+          <div class="card-title"><span><i class="ti ti-home-2"></i> Selamat Datang Calon Warga Gunungwangi!</span></div>
+          <p class="list-sub" style="color:#9a3412">Portal khusus <strong>Warga Luar Desa</strong> yang ingin mengajukan perpindahan domisili / kependudukan masuk ke Desa Gunungwangi, Kec. Argapura, Kab. Majalengka.</p>
+          <div class="action-row">
+            <button type="button" class="btn-sm btn-warn" onclick="switchBottomTab('Work')"><i class="ti ti-file-plus"></i> Ajukan Pindah Masuk</button>
+            <a href="/profil" class="btn-sm btn-info"><i class="ti ti-building-community"></i> Kenali Desa</a>
+            <a href="/potensi" class="btn-sm btn-ok"><i class="ti ti-leaf"></i> Potensi Desa</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-history"></i> Progres Pengajuan Pindah Masuk Saya</span></div>
+          ${list.length ? list.map(p => `
+            <div class="list-item">
+              <div class="list-head"><div class="list-title">${p.kode} · Tujuan RT ${p.tujuan_rt}/RW ${p.tujuan_rw}</div><span class="badge ${badgeClass(p.status)}">${p.status}</span></div>
+              <div class="list-sub">Asal: ${p.asal_daerah} · Dusun Tujuan: ${p.tujuan_dusun || '-'}</div>
+              ${p.catatan_petugas ? `<div class="list-sub" style="color:#0e7490;margin-top:.25rem"><strong>Catatan Petugas:</strong> ${p.catatan_petugas}</div>` : ''}
+              <div class="timeline">
+                <div class="tl-step ${stepIdx >= 1 ? 'done' : ''}">1. Diajukan</div>
+                <div class="tl-step ${stepIdx >= 2 ? 'done' : ''}">2. RT / RW</div>
+                <div class="tl-step ${stepIdx >= 3 ? 'done' : ''}">3. Desa</div>
+                <div class="tl-step ${stepIdx >= 4 ? 'active' : ''}">4. Terdaftar</div>
+              </div>
+            </div>
+          `).join('') : '<div class="list-sub">Anda belum mengirim formulir pindah masuk. Klik tombol <strong>Ajukan Pindah Masuk</strong> untuk memulai.</div>'}
+        </div>
+      `;
+
+      const u = data.user;
+      document.getElementById('roleWorkContainer').innerHTML = `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-file-plus"></i> Formulir Permohonan Pindah Masuk Desa</span></div>
+          <form onsubmit="submitPindahMasuk(event)">
+            <div class="form-field"><label>Daerah Asal *</label><input type="text" id="pmAsal" value="${u.asal_daerah || ''}" required></div>
+            <div class="form-field"><label>Dusun / Blok Tujuan di Gunungwangi *</label>
+              <select id="pmDusun" required>
+                <option value="Blok Manis">Blok Manis (RW 001)</option>
+                <option value="Blok Pahing">Blok Pahing (RW 002)</option>
+                <option value="Dusun Cibeureum / Blok Pon">Dusun Cibeureum / Blok Pon (RW 003)</option>
+                <option value="Blok Wage">Blok Wage (RW 004)</option>
+                <option value="Dusun Sukamanah / Blok Kliwon">Dusun Sukamanah / Blok Kliwon (RW 005)</option>
+                <option value="Blok Rabu">Blok Rabu (RW 005 / RW 006)</option>
+              </select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem">
+              <div class="form-field"><label>Tujuan RW</label><input type="text" id="pmRw" value="005" required></div>
+              <div class="form-field"><label>Tujuan RT</label><input type="text" id="pmRt" value="010" required></div>
+            </div>
+            <div class="form-field"><label>Nomor SKPWNI / Surat Pindah Asal</label><input type="text" id="pmSkpwni" placeholder="Contoh: SKPWNI/3209/2026/0012 (jika sudah ada)"></div>
+            <div class="form-field"><label>Jumlah Anggota Keluarga Ikut Pindah</label><input type="number" id="pmPengikut" min="0" value="0"></div>
+            <div class="form-field"><label>Alasan Pindah *</label><textarea id="pmAlasan" rows="2" placeholder="Contoh: Pekerjaan / Ikut Keluarga / Menetap" required></textarea></div>
+            <button type="submit" class="btn-primary"><i class="ti ti-send"></i> Kirim Permohonan Pindah Masuk</button>
+          </form>
+        </div>
+      `;
+    }
+
+    // ==================== ACTIONS ====================
+    async function submitWargaSurat(e) {
+      e.preventDefault();
+      const u = portalData.user;
+      const res = await fetch('/api/surat', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          jenis: document.getElementById('mwJenis').value,
+          pemohon: u.nama,
+          nik: u.nik || u.username,
+          keperluan: document.getElementById('mwKeperluan').value.trim()
+        })
+      });
+      const d = await res.json();
+      if (d.status === 'success') {
+        showToast(`Surat berhasil diajukan! Resi: ${d.data.id}`);
+        e.target.reset();
+        await loadPortal();
+        switchBottomTab('Home');
+      } else showToast(d.message || 'Gagal mengajukan surat');
+    }
+
+    async function submitWargaAduan(e) {
+      e.preventDefault();
+      const u = portalData.user;
+      const res = await fetch('/api/pengaduan', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nama: u.nama,
+          kategori: document.getElementById('maKat').value,
+          subjek: document.getElementById('maSubjek').value.trim(),
+          isi: document.getElementById('maIsi').value.trim()
+        })
+      });
+      const d = await res.json();
+      if (d.status === 'success') {
+        showToast(`Pengaduan dikirim! Tiket: ${d.data.id}`);
+        e.target.reset();
+      } else showToast(d.message || 'Gagal mengirim pengaduan');
+    }
+
+    async function submitPindahMasuk(e) {
+      e.preventDefault();
+      const res = await fetch('/api/pindah-masuk', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          asal_daerah: document.getElementById('pmAsal').value.trim(),
+          tujuan_dusun: document.getElementById('pmDusun').value,
+          tujuan_rw: document.getElementById('pmRw').value.trim(),
+          tujuan_rt: document.getElementById('pmRt').value.trim(),
+          no_skpwni: document.getElementById('pmSkpwni').value.trim(),
+          jumlah_pengikut: document.getElementById('pmPengikut').value,
+          alasan: document.getElementById('pmAlasan').value.trim()
+        })
+      });
+      const d = await res.json();
+      if (d.status === 'success') {
+        showToast(`Permohonan dikirim! Kode: ${d.data.kode}`);
+        e.target.reset();
+        await loadPortal();
+        switchBottomTab('Home');
+      } else showToast(d.message || 'Gagal mengirim permohonan');
+    }
+
+    async function updateSuratStatus(id, status) {
+      const res = await fetch(`/api/surat/${encodeURIComponent(id)}/status`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+      const d = await res.json();
+      showToast(d.message || 'Status diperbarui');
+      await loadPortal();
+    }
+
+    async function updatePindahStatus(id, status, catatan) {
+      const res = await fetch(`/api/pindah-masuk/${id}/status`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status, catatan_petugas: catatan })
+      });
+      const d = await res.json();
+      showToast(d.message || 'Status pindah masuk diperbarui');
+      await loadPortal();
+    }
+
+    async function balasAduan(id, status) {
+      const balasan = prompt(`Masukkan balasan petugas untuk ${id} (opsional):`, status === 'Selesai' ? 'Laporan telah ditindaklanjuti oleh Pemerintah Desa Gunungwangi.' : 'Laporan sedang diproses oleh tim terkait.');
+      if (balasan === null) return;
+      const res = await fetch(`/api/pengaduan/${encodeURIComponent(id)}/status`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status, balasan })
+      });
+      const d = await res.json();
+      showToast(d.message || 'Pengaduan diperbarui');
+      await loadPortal();
+    }
+
+    async function submitCreateAccount(e) {
+      e.preventDefault();
+      const pass = document.getElementById('nuPass').value.trim();
+      const res = await fetch('/api/admin/users', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          role: document.getElementById('nuRole').value,
+          nama: document.getElementById('nuNama').value.trim(),
+          username: document.getElementById('nuUser').value.trim(),
+          nik: document.getElementById('nuNik').value.trim(),
+          password: pass,
+          tgl_lahir: /^\d{1,2}[-/.]\d{1,2}[-/.]\d{4}$/.test(pass) ? pass : '',
+          rw: document.getElementById('nuRw').value.trim(),
+          rt: document.getElementById('nuRt').value.trim()
+        })
+      });
+      const d = await res.json();
+      showToast(d.message || 'Selesai');
+      if (d.status === 'success') {
+        e.target.reset();
+        await loadPortal();
+      }
+    }
+
+    async function sendMobileChat(preset) {
+      const input = document.getElementById('mChatInput');
+      const msg = (preset || input.value).trim();
+      if (!msg) return;
+      input.value = '';
+      const box = document.getElementById('mChatBox');
+      const uEl = document.createElement('div');
+      uEl.className = 'bubble usr';
+      uEl.textContent = msg;
+      box.appendChild(uEl);
+      const bEl = document.createElement('div');
+      bEl.className = 'bubble bot';
+      bEl.textContent = 'Memeriksa data desa...';
+      box.appendChild(bEl);
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const res = await fetch('/api/chatbot', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: msg })
+        });
+        const j = await res.json();
+        if (j.status === 'success') {
+          const html = String(j.data.reply || '')
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+            .replace(/`(.*?)`/g, '<code>$1</code>')
+            .replace(/\n/g, '<br>');
+          const links = (j.data.links || []).map(l => `<a class="btn-sm ${l.external ? 'btn-wa' : 'btn-info'}" style="margin-top:.4rem;margin-right:.35rem" href="${l.url}" ${l.external ? 'target="_blank" rel="noopener"' : ''}>${l.label}</a>`).join('');
+          bEl.innerHTML = html + (links ? `<div>${links}</div>` : '');
+        } else bEl.textContent = j.message || 'Gagal memproses pesan.';
+      } catch {
+        bEl.textContent = 'Koneksi terputus.';
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function doLogout() {
+      await fetch('/api/logout', { method: 'POST' });
+      window.location.href = '/login';
+    }
+
+    loadPortal();
+  </script>
+</body>
+</html>

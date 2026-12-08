@@ -11,6 +11,7 @@ const session = require('express-session');
 require('dotenv').config();
 
 const { testConnection } = require('./db');
+const { ensurePortalSchema } = require('./scripts/portal-schema');
 const apiRoutes = require('./routes/api');
 const viewRoutes = require('./routes/views');
 
@@ -113,6 +114,12 @@ app.listen(PORT, async () => {
   console.log(`📦  Database: ${process.env.DB_NAME}`);
   console.log('    ------------------------------------------');
   await testConnection();
+  try {
+    await ensurePortalSchema();
+    console.log('✅ Skema Portal Mobile Multi-Role siap.');
+  } catch (err) {
+    console.error('⚠️  Migrasi skema portal dilewati:', err.message);
+  }
   console.log('    ==========================================');
   console.log('');
 });

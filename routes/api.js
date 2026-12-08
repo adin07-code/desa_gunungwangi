@@ -6,7 +6,8 @@ const rateLimit = require('express-rate-limit');
 const excel = require('exceljs');
 const bcrypt = require('bcryptjs');
 const { pool } = require('../db');
-const { requireAuth, requireAdmin, requireOperatorOrAdmin } = require('../middleware/auth');
+const { requireAuth, requireAdmin, requireOperatorOrAdmin, requireRoles } = require('../middleware/auth');
+const { ensurePortalSchema, matchBirthDate, normalizeBirthDate } = require('../scripts/portal-schema');
 
 const { dummyBerita, dummySurat, dummyPengaduan, dummyAgenda, dummyLembaga, dummyAPBDes, dummyNotifikasi, dummyHukum, dummyInfo, dummyLapak, dummyArsip, dummyGaleri, dummyPembangunan } = require('../data/dummy');
 const dummyAdmin = { username: 'admin', password: process.env.ADMIN_PASSWORD || 'admin123', nama: 'Administrator Desa' };
@@ -418,39 +419,82 @@ router.delete('/penduduk/:nik', requireAdmin, async (req, res) => {
   } catch (error) { res.status(500).json({ status: 'error', message: 'Gagal menghapus data' }); }
 });
 
-const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 5, message: { status: 'error', message: 'Terlalu banyak percobaan login.' } });
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  skipSuccessfulRequests: true,
+  message: { status: 'error', message: 'Terlalu banyak percobaan login.' }
+});
 
 router.post('/login', loginLimiter, async (req, res) => {
-  const { username, password } = req.body;
+  const username = String(req.body?.username || '').trim();
+  const password = String(req.body?.password || '').trim();
   if (!username) return res.status(400).json({ status: 'error', message: 'Username/NIK diperlukan' });
 
   try {
-    // 1. Cek tabel users (Admin & Operator)
-    const [adminRows] = await pool.query('SELECT * FROM users WHERE username = ?', [username]);
-    if (adminRows.length > 0) {
-      const user = adminRows[0];
-      const isValid = await bcrypt.compare(password || '', user.password);
-      if (isValid) {
-        req.session.user = { id: user.id, username: user.username, nama: user.nama, role: user.role };
+    await ensurePortalSchema();
+
+    // 1. Cek tabel users (Master Admin, Perangkat, Operator, RT, RW, Warga Luar) — cocokkan username ATAU nik
+    const [accountRows] = await pool.query('SELECT * FROM users WHERE username = ? OR nik = ? LIMIT 1', [username, username]);
+    if (accountRows.length > 0) {
+      const user = accountRows[0];
+      const passMatch = await bcrypt.compare(password, user.password);
+      const dobMatch = user.tgl_lahir ? matchBirthDate(password, user.tgl_lahir) : false;
+      if (passMatch || dobMatch) {
+        req.session.user = {
+          id: user.id,
+          username: user.username,
+          nama: user.nama,
+          role: user.role,
+          nik: user.nik || null,
+          tgl_lahir: user.tgl_lahir || null,
+          rt: user.rt || null,
+          rw: user.rw || null,
+          dusun: user.dusun || null,
+          asal_daerah: user.asal_daerah || null
+        };
         return res.json({ status: 'success', message: `Login ${user.role} berhasil!`, user: req.session.user });
       }
-      return res.status(401).json({ status: 'error', message: 'Password salah.' });
+      const hint = user.tgl_lahir
+        ? 'Password / Tanggal Lahir salah. Gunakan format DD/MM/YYYY (contoh: 01/01/1980).'
+        : 'Password salah.';
+      return res.status(401).json({ status: 'error', message: hint });
     }
 
-    // 2. Cek tabel warga (Siak Gunungwangi)
-    const [wargaRows] = await pool.query('SELECT `COL 1` AS nik, `COL 2` AS nama, pin FROM siak_gunungwangi WHERE `COL 1` = ?', [username]);
+    // 2. Cek tabel warga asli desa (siak_gunungwangi) — Login dengan NIK + Tanggal Lahir (COL 5)
+    const [wargaRows] = await pool.query(
+      'SELECT `COL 1` AS nik, `COL 2` AS nama, `COL 3` AS jk, `COL 4` AS tmpt_lhr, `COL 5` AS tgl_lhr, `COL 9` AS shdk, `COL 12` AS pekerjaan, `COL 15` AS no_kk, `COL 17` AS alamat, `COL 24` AS rw, `COL 25` AS rt, pin FROM siak_gunungwangi WHERE `COL 1` = ? LIMIT 1',
+      [username]
+    );
     if (wargaRows.length > 0) {
       const warga = wargaRows[0];
-      // Jika pin belum diset, default '123456'. Di sistem riil harus di-setup warga.
-      const validPin = warga.pin || '123456'; 
-      if (password === validPin) {
-        req.session.user = { username: warga.nik, nama: warga.nama, role: 'user' };
+      const dobOk = matchBirthDate(password, warga.tgl_lhr);
+      const pinOk = warga.pin ? password === warga.pin : false;
+      if (dobOk || pinOk) {
+        req.session.user = {
+          username: warga.nik,
+          nik: warga.nik,
+          nama: warga.nama,
+          role: 'warga',
+          jk: warga.jk || null,
+          tmpt_lhr: warga.tmpt_lhr || null,
+          tgl_lahir: warga.tgl_lhr || null,
+          shdk: warga.shdk || null,
+          pekerjaan: warga.pekerjaan || null,
+          no_kk: warga.no_kk || null,
+          alamat: warga.alamat || null,
+          rw: warga.rw || null,
+          rt: warga.rt || null
+        };
         return res.json({ status: 'success', message: `Selamat datang, ${warga.nama}!`, user: req.session.user });
       }
-      return res.status(401).json({ status: 'error', message: 'PIN salah. (Default: 123456)' });
+      return res.status(401).json({
+        status: 'error',
+        message: 'Tanggal lahir tidak sesuai dengan data SIAK Desa. Gunakan format DD/MM/YYYY (contoh: 15/07/1989).'
+      });
     }
 
-    return res.status(401).json({ status: 'error', message: 'User/NIK tidak ditemukan.' });
+    return res.status(401).json({ status: 'error', message: 'User/NIK tidak ditemukan. Jika Anda warga luar desa, silakan daftar pada tab Warga Luar (Pindah Masuk).' });
   } catch (error) { 
     console.error(error);
     return res.status(500).json({ status: 'error', message: 'Kesalahan saat proses login.' }); 
@@ -1417,12 +1461,12 @@ const KATALOG_LAYANAN_SURAT = [
   }
 ];
 
-// PUT - Update Status Permohonan Surat (Operator / Admin)
-router.put('/surat/:id/status', requireOperatorOrAdmin, async (req, res) => {
+// PUT - Update Status Permohonan Surat (RT / RW / Perangkat / Operator / Admin)
+router.put('/surat/:id/status', requireRoles('admin', 'operator', 'perangkat', 'rt', 'rw'), async (req, res) => {
   const { status } = req.body;
-  const allowed = ['Menunggu', 'Diproses', 'Selesai', 'Ditolak'];
+  const allowed = ['Menunggu', 'Disetujui RT', 'Disetujui RW', 'Diproses', 'Selesai', 'Ditolak'];
   if (!allowed.includes(status)) {
-    return res.status(400).json({ status: 'error', message: 'Status tidak valid. Pilihan: Menunggu, Diproses, Selesai, Ditolak.' });
+    return res.status(400).json({ status: 'error', message: `Status tidak valid. Pilihan: ${allowed.join(', ')}.` });
   }
   try {
     const numericId = await isNumericIdColumn('permohonan_surat');
@@ -1847,6 +1891,349 @@ router.post('/chatbot', async (req, res) => {
     });
   } catch (error) {
     res.status(500).json({ status: 'error', message: 'Asisten chatbot sedang mengalami gangguan sementara.' });
+  }
+});
+
+// =====================================================
+// PORTAL MOBILE MULTI-ROLE API:
+// - Registrasi Warga Luar Desa (Pindah Masuk)
+// - Dashboard Khusus per Role (warga, rt, rw, perangkat, admin, warga_luar)
+// - Transaksi Permohonan Pindah Masuk & Balasan Pengaduan
+// - Manajemen Akun Master Admin
+// =====================================================
+
+// POST - Registrasi / Aktivasi Akun Warga Luar Desa (Calon Pendatang)
+router.post('/register-pendatang', async (req, res) => {
+  const nik = String(req.body?.nik || '').trim();
+  const nama = String(req.body?.nama || '').trim();
+  const tglLahirRaw = String(req.body?.tgl_lahir || '').trim();
+  const asalDaerah = String(req.body?.asal_daerah || '').trim();
+  const noHp = String(req.body?.no_hp || '').trim();
+
+  if (!/^\d{16}$/.test(nik)) {
+    return res.status(400).json({ status: 'error', message: 'NIK harus terdiri dari tepat 16 digit angka.' });
+  }
+  if (!nama || !tglLahirRaw || !asalDaerah) {
+    return res.status(400).json({ status: 'error', message: 'Nama lengkap, tanggal lahir, dan daerah asal wajib diisi.' });
+  }
+
+  const normalizedDob = normalizeBirthDate(tglLahirRaw);
+  if (!normalizedDob) {
+    return res.status(400).json({ status: 'error', message: 'Format tanggal lahir tidak valid (gunakan DD/MM/YYYY atau pilih tanggal).' });
+  }
+  const formattedDob = `${normalizedDob.slice(0, 2)}/${normalizedDob.slice(2, 4)}/${normalizedDob.slice(4, 8)}`;
+
+  try {
+    await ensurePortalSchema();
+
+    // Cek apakah sudah terdaftar sebagai warga asli di SIAK Gunungwangi
+    const [siakRows] = await pool.query('SELECT `COL 1` AS nik FROM siak_gunungwangi WHERE `COL 1` = ? LIMIT 1', [nik]);
+    if (siakRows.length > 0) {
+      return res.status(409).json({
+        status: 'error',
+        message: 'NIK Anda sudah terdaftar sebagai Warga Desa Gunungwangi. Silakan login pada tab Warga / RT / RW menggunakan NIK dan Tanggal Lahir.'
+      });
+    }
+
+    const [existing] = await pool.query('SELECT * FROM users WHERE username = ? OR nik = ? LIMIT 1', [nik, nik]);
+    if (existing.length > 0) {
+      return res.status(409).json({
+        status: 'error',
+        message: 'NIK sudah memiliki akun pendatang. Silakan langsung masuk menggunakan NIK dan Tanggal Lahir Anda.'
+      });
+    }
+
+    const hash = await bcrypt.hash(formattedDob, 10);
+    const [result] = await pool.query(
+      'INSERT INTO users (username, password, nama, role, nik, tgl_lahir, asal_daerah, no_hp) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      [nik, hash, nama, 'warga_luar', nik, formattedDob, asalDaerah, noHp]
+    );
+
+    req.session.user = {
+      id: result.insertId,
+      username: nik,
+      nik,
+      nama,
+      role: 'warga_luar',
+      tgl_lahir: formattedDob,
+      asal_daerah: asalDaerah,
+      no_hp: noHp
+    };
+
+    res.json({
+      status: 'success',
+      message: 'Akun Warga Luar Desa berhasil didaftarkan! Anda otomatis masuk ke Portal Pindah Masuk.',
+      user: req.session.user
+    });
+  } catch (error) {
+    console.error('Register pendatang error:', error);
+    res.status(500).json({ status: 'error', message: 'Gagal mendaftarkan akun pendatang.' });
+  }
+});
+
+// PUT - Update Status & Balasan Pengaduan (RT / RW / Perangkat / Operator / Admin)
+router.put('/pengaduan/:id/status', requireRoles('admin', 'operator', 'perangkat', 'rt', 'rw'), async (req, res) => {
+  const { status, balasan } = req.body;
+  const allowed = ['Dikirim', 'Diproses', 'Selesai', 'Ditolak'];
+  if (!allowed.includes(status)) {
+    return res.status(400).json({ status: 'error', message: `Status tidak valid. Pilihan: ${allowed.join(', ')}.` });
+  }
+  try {
+    const numericId = await isNumericIdColumn('pengaduan');
+    let queryId = req.params.id;
+    if (numericId) {
+      queryId = parsePrefixedNumericId(req.params.id, 'PGD');
+      if (queryId === null) return res.status(404).json({ status: 'error', message: 'Pengaduan tidak ditemukan.' });
+    }
+    const [result] = await pool.query(
+      'UPDATE pengaduan SET status = ?, balasan = COALESCE(?, balasan) WHERE id = ?',
+      [status, balasan !== undefined ? String(balasan) : null, queryId]
+    );
+    if (result.affectedRows === 0) return res.status(404).json({ status: 'error', message: 'Pengaduan tidak ditemukan.' });
+    res.json({ status: 'success', message: 'Status & balasan pengaduan diperbarui.', data: { id: formatPrefixedId(queryId, 'PGD'), status } });
+  } catch (error) {
+    res.status(500).json({ status: 'error', message: 'Gagal memperbarui pengaduan.' });
+  }
+});
+
+// GET - Daftar Permohonan Pindah Masuk
+router.get('/pindah-masuk', requireAuth, async (req, res) => {
+  try {
+    await ensurePortalSchema();
+    const user = req.session.user;
+    let rows;
+    if (['admin', 'operator', 'perangkat'].includes(user.role)) {
+      [rows] = await pool.query('SELECT * FROM permohonan_pindah_masuk ORDER BY created_at DESC LIMIT 50');
+    } else if (user.role === 'rw' && user.rw) {
+      [rows] = await pool.query('SELECT * FROM permohonan_pindah_masuk WHERE tujuan_rw = ? ORDER BY created_at DESC LIMIT 50', [user.rw]);
+    } else if (user.role === 'rt' && user.rt) {
+      [rows] = await pool.query('SELECT * FROM permohonan_pindah_masuk WHERE tujuan_rw = ? AND tujuan_rt = ? ORDER BY created_at DESC LIMIT 50', [user.rw || '005', user.rt]);
+    } else {
+      [rows] = await pool.query('SELECT * FROM permohonan_pindah_masuk WHERE nik = ? ORDER BY created_at DESC LIMIT 20', [user.nik || user.username]);
+    }
+    res.json({ status: 'success', data: rows });
+  } catch (error) {
+    res.status(500).json({ status: 'error', message: 'Gagal memuat data permohonan pindah masuk.' });
+  }
+});
+
+// POST - Ajukan Permohonan Pindah Masuk (Warga Luar Desa)
+router.post('/pindah-masuk', requireAuth, async (req, res) => {
+  const user = req.session.user;
+  const nik = String(req.body?.nik || user.nik || user.username || '').trim();
+  const nama = String(req.body?.nama || user.nama || '').trim();
+  const tglLahir = String(req.body?.tgl_lahir || user.tgl_lahir || '').trim();
+  const noHp = String(req.body?.no_hp || user.no_hp || '').trim();
+  const asalDaerah = String(req.body?.asal_daerah || user.asal_daerah || '').trim();
+  const tujuanRw = String(req.body?.tujuan_rw || '001').trim();
+  const tujuanRt = String(req.body?.tujuan_rt || '001').trim();
+  const tujuanDusun = String(req.body?.tujuan_dusun || 'Blok Manis').trim();
+  const noSkpwni = String(req.body?.no_skpwni || '').trim();
+  const alasan = String(req.body?.alasan || '').trim();
+  const jumlahPengikut = Math.max(0, parseInt(req.body?.jumlah_pengikut || 0, 10) || 0);
+
+  if (!nik || !nama || !asalDaerah) {
+    return res.status(400).json({ status: 'error', message: 'NIK, Nama, dan Daerah Asal wajib diisi.' });
+  }
+
+  try {
+    await ensurePortalSchema();
+    const tempCode = `PMD--${Date.now().toString().slice(-6)}`;
+    const [result] = await pool.query(
+      `INSERT INTO permohonan_pindah_masuk
+       (kode, nik, nama, tgl_lahir, no_hp, asal_daerah, tujuan_rw, tujuan_rt, tujuan_dusun, no_skpwni, alasan, jumlah_pengikut, status, catatan_petugas)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Menunggu Verifikasi RT/RW', '')`,
+      [tempCode, nik, nama, tglLahir || '-', noHp, asalDaerah, tujuanRw, tujuanRt, tujuanDusun, noSkpwni, alasan, jumlahPengikut]
+    );
+    const finalCode = `PMD--${result.insertId}`;
+    await pool.query('UPDATE permohonan_pindah_masuk SET kode = ? WHERE id = ?', [finalCode, result.insertId]);
+
+    res.json({
+      status: 'success',
+      message: 'Permohonan pindah masuk ke Desa Gunungwangi berhasil dikirim!',
+      data: { id: result.insertId, kode: finalCode, status: 'Menunggu Verifikasi RT/RW' }
+    });
+  } catch (error) {
+    console.error('Error creating pindah-masuk:', error);
+    res.status(500).json({ status: 'error', message: 'Gagal menyimpan permohonan pindah masuk.' });
+  }
+});
+
+// PUT - Verifikasi / Update Status Permohonan Pindah Masuk
+router.put('/pindah-masuk/:id/status', requireRoles('admin', 'operator', 'perangkat', 'rt', 'rw'), async (req, res) => {
+  const { status, catatan_petugas } = req.body;
+  const allowed = ['Menunggu Verifikasi RT/RW', 'Disetujui RT/RW', 'Diproses Desa', 'Disetujui & Terdaftar', 'Ditolak'];
+  if (!allowed.includes(status)) {
+    return res.status(400).json({ status: 'error', message: 'Status pindah masuk tidak valid.' });
+  }
+  try {
+    await ensurePortalSchema();
+    const rawId = String(req.params.id);
+    const [result] = await pool.query(
+      'UPDATE permohonan_pindah_masuk SET status = ?, catatan_petugas = COALESCE(?, catatan_petugas) WHERE id = ? OR kode = ?',
+      [status, catatan_petugas !== undefined ? String(catatan_petugas) : null, Number(rawId) || 0, rawId]
+    );
+    if (result.affectedRows === 0) return res.status(404).json({ status: 'error', message: 'Permohonan pindah masuk tidak ditemukan.' });
+    res.json({ status: 'success', message: `Status permohonan diperbarui menjadi ${status}.` });
+  } catch (error) {
+    res.status(500).json({ status: 'error', message: 'Gagal memperbarui status pindah masuk.' });
+  }
+});
+
+// GET - Dashboard Data Terpadu Sesuai Role (/mobile)
+router.get('/portal/me', requireAuth, async (req, res) => {
+  try {
+    await ensurePortalSchema();
+    const user = req.session.user;
+    const role = user.role === 'user' ? 'warga' : (user.role === 'operator' ? 'perangkat' : user.role);
+
+    const payload = {
+      user,
+      effective_role: role,
+      wa_center: WA_CENTER_INFO
+    };
+
+    if (role === 'warga') {
+      const nik = user.nik || user.username;
+      const [suratRows] = await pool.query('SELECT * FROM permohonan_surat WHERE nik = ? ORDER BY tanggal DESC, id DESC LIMIT 15', [nik]);
+      const [bansosRows] = await pool.query(
+        'SELECT p.status_penyaluran, p.periode, pr.nama_program, pr.singkatan, pr.besaran FROM bansos_penerima p JOIN bansos_program pr ON p.program_id = pr.id WHERE p.nik = ?',
+        [nik]
+      );
+      const [sampahRows] = await pool.query('SELECT id, nama, saldo_kg, saldo_rp, status FROM bank_sampah_nasabah WHERE nama = ? LIMIT 1', [user.nama]);
+      payload.warga = {
+        surat_saya: suratRows.map(r => ({ ...r, id: formatPrefixedId(r.id, 'SRT'), tanggal: new Date(r.tanggal).toISOString().split('T')[0] })),
+        bansos_saya: bansosRows,
+        bank_sampah: sampahRows[0] || null
+      };
+    } else if (role === 'rt') {
+      const rw = user.rw || '005';
+      const rt = user.rt || '010';
+      const [wargaRt] = await pool.query(
+        "SELECT `COL 1` AS nik, `COL 2` AS nama, `COL 3` AS jk, `COL 9` AS shdk, `COL 12` AS pekerjaan, `COL 15` AS no_kk FROM siak_gunungwangi WHERE `COL 24` = ? AND `COL 25` = ? AND `COL 1` NOT LIKE '%NIK%' LIMIT 40",
+        [rw, rt]
+      );
+      const [statRt] = await pool.query(
+        "SELECT COUNT(*) AS total_jiwa, COUNT(DISTINCT `COL 15`) AS total_kk, SUM(CASE WHEN `COL 3`='L' THEN 1 ELSE 0 END) AS laki, SUM(CASE WHEN `COL 3`='P' THEN 1 ELSE 0 END) AS perempuan FROM siak_gunungwangi WHERE `COL 24` = ? AND `COL 25` = ? AND `COL 1` NOT LIKE '%NIK%'",
+        [rw, rt]
+      );
+      const [suratList] = await pool.query('SELECT * FROM permohonan_surat ORDER BY tanggal DESC, id DESC LIMIT 15');
+      const [aduanList] = await pool.query('SELECT * FROM pengaduan ORDER BY tanggal DESC, id DESC LIMIT 10');
+      const [pindahList] = await pool.query('SELECT * FROM permohonan_pindah_masuk WHERE tujuan_rw = ? AND tujuan_rt = ? ORDER BY created_at DESC LIMIT 10', [rw, rt]);
+      payload.rt = {
+        wilayah: { rw, rt, dusun: user.dusun || 'Desa Gunungwangi' },
+        statistik: statRt[0] || { total_jiwa: 0, total_kk: 0, laki: 0, perempuan: 0 },
+        warga_sample: wargaRt.map(w => ({ ...w, nik: w.nik ? `${w.nik.slice(0, 6)}******${w.nik.slice(-4)}` : '-' })),
+        surat_antrean: suratList.map(r => ({ ...r, id: formatPrefixedId(r.id, 'SRT'), tanggal: new Date(r.tanggal).toISOString().split('T')[0] })),
+        pengaduan: aduanList.map(r => ({ ...r, id: formatPrefixedId(r.id, 'PGD'), tanggal: new Date(r.tanggal).toISOString().split('T')[0] })),
+        pindah_masuk: pindahList
+      };
+    } else if (role === 'rw') {
+      const rw = user.rw || '005';
+      const [rekapPerRt] = await pool.query(
+        "SELECT `COL 25` AS rt, COUNT(*) AS total_jiwa, COUNT(DISTINCT `COL 15`) AS total_kk FROM siak_gunungwangi WHERE `COL 24` = ? AND `COL 1` NOT LIKE '%NIK%' GROUP BY `COL 25` ORDER BY `COL 25` ASC",
+        [rw]
+      );
+      const [suratList] = await pool.query('SELECT * FROM permohonan_surat ORDER BY tanggal DESC, id DESC LIMIT 20');
+      const [aduanList] = await pool.query('SELECT * FROM pengaduan ORDER BY tanggal DESC, id DESC LIMIT 15');
+      const [pindahList] = await pool.query('SELECT * FROM permohonan_pindah_masuk WHERE tujuan_rw = ? ORDER BY created_at DESC LIMIT 15', [rw]);
+      payload.rw = {
+        wilayah: { rw, dusun: user.dusun || 'Desa Gunungwangi' },
+        rekap_rt: rekapPerRt,
+        total_jiwa: rekapPerRt.reduce((acc, x) => acc + Number(x.total_jiwa || 0), 0),
+        total_kk: rekapPerRt.reduce((acc, x) => acc + Number(x.total_kk || 0), 0),
+        surat_antrean: suratList.map(r => ({ ...r, id: formatPrefixedId(r.id, 'SRT'), tanggal: new Date(r.tanggal).toISOString().split('T')[0] })),
+        pengaduan: aduanList.map(r => ({ ...r, id: formatPrefixedId(r.id, 'PGD'), tanggal: new Date(r.tanggal).toISOString().split('T')[0] })),
+        pindah_masuk: pindahList
+      };
+    } else if (role === 'perangkat' || role === 'admin') {
+      const [suratList] = await pool.query('SELECT * FROM permohonan_surat ORDER BY tanggal DESC, id DESC LIMIT 25');
+      const [aduanList] = await pool.query('SELECT * FROM pengaduan ORDER BY tanggal DESC, id DESC LIMIT 20');
+      const [pindahList] = await pool.query('SELECT * FROM permohonan_pindah_masuk ORDER BY created_at DESC LIMIT 20');
+      const [pop] = await pool.query("SELECT COUNT(*) AS total, COUNT(DISTINCT `COL 15`) AS total_kk FROM siak_gunungwangi WHERE `COL 1` NOT LIKE '%NIK%'");
+      const [umkm] = await pool.query('SELECT COUNT(*) AS total FROM umkm_lapak');
+      const [nasabah] = await pool.query('SELECT COUNT(*) AS total FROM bank_sampah_nasabah');
+      let usersList = [];
+      if (role === 'admin') {
+        const [uRows] = await pool.query('SELECT id, username, nama, role, nik, tgl_lahir, rt, rw, dusun, asal_daerah, created_at FROM users ORDER BY id ASC');
+        usersList = uRows;
+      }
+      payload.staff = {
+        statistik: {
+          penduduk: Number(pop[0]?.total || 0),
+          kk: Number(pop[0]?.total_kk || 0),
+          surat: suratList.length,
+          pengaduan: aduanList.length,
+          pindah_masuk: pindahList.length,
+          umkm: Number(umkm[0]?.total || 0),
+          bank_sampah: Number(nasabah[0]?.total || 0)
+        },
+        surat_antrean: suratList.map(r => ({ ...r, id: formatPrefixedId(r.id, 'SRT'), tanggal: new Date(r.tanggal).toISOString().split('T')[0] })),
+        pengaduan: aduanList.map(r => ({ ...r, id: formatPrefixedId(r.id, 'PGD'), tanggal: new Date(r.tanggal).toISOString().split('T')[0] })),
+        pindah_masuk: pindahList,
+        users: usersList
+      };
+    } else if (role === 'warga_luar') {
+      const nik = user.nik || user.username;
+      const [pindahSaya] = await pool.query('SELECT * FROM permohonan_pindah_masuk WHERE nik = ? ORDER BY created_at DESC', [nik]);
+      payload.warga_luar = {
+        permohonan_saya: pindahSaya
+      };
+    }
+
+    res.json({ status: 'success', data: payload });
+  } catch (error) {
+    console.error('Portal /me error:', error);
+    res.status(500).json({ status: 'error', message: 'Gagal memuat data portal mobile.' });
+  }
+});
+
+// GET & POST - Manajemen Akun Multi-Role (Khusus Akun Master Admin)
+router.get('/admin/users', requireAdmin, async (req, res) => {
+  try {
+    await ensurePortalSchema();
+    const [rows] = await pool.query('SELECT id, username, nama, role, nik, tgl_lahir, rt, rw, dusun, asal_daerah, created_at FROM users ORDER BY id ASC');
+    res.json({ status: 'success', data: rows });
+  } catch (error) {
+    res.status(500).json({ status: 'error', message: 'Gagal memuat daftar akun.' });
+  }
+});
+
+router.post('/admin/users', requireAdmin, async (req, res) => {
+  const username = String(req.body?.username || '').trim();
+  const password = String(req.body?.password || '').trim();
+  const nama = String(req.body?.nama || '').trim();
+  const role = String(req.body?.role || '').trim();
+  const nik = String(req.body?.nik || '').trim() || null;
+  const tglLahirRaw = String(req.body?.tgl_lahir || '').trim();
+  const rt = String(req.body?.rt || '').trim() || null;
+  const rw = String(req.body?.rw || '').trim() || null;
+  const dusun = String(req.body?.dusun || '').trim() || null;
+
+  const allowedRoles = ['admin', 'perangkat', 'operator', 'rw', 'rt', 'warga', 'warga_luar'];
+  if (!username || !password || !nama || !allowedRoles.includes(role)) {
+    return res.status(400).json({ status: 'error', message: 'Username/NIK, password/tanggal lahir, nama, dan role wajib diisi dengan benar.' });
+  }
+
+  let tglLahir = null;
+  if (tglLahirRaw) {
+    const norm = normalizeBirthDate(tglLahirRaw);
+    tglLahir = norm ? `${norm.slice(0, 2)}/${norm.slice(2, 4)}/${norm.slice(4, 8)}` : tglLahirRaw;
+  }
+
+  try {
+    await ensurePortalSchema();
+    const hash = await bcrypt.hash(password, 10);
+    const [result] = await pool.query(
+      'INSERT INTO users (username, password, nama, role, nik, tgl_lahir, rt, rw, dusun) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [username, hash, nama, role, nik, tglLahir, rt, rw, dusun]
+    );
+    res.json({ status: 'success', message: `Akun ${nama} (${role}) berhasil dibuat!`, data: { id: result.insertId, username, nama, role } });
+  } catch (error) {
+    if (error.code === 'ER_DUP_ENTRY') {
+      return res.status(409).json({ status: 'error', message: 'Username/NIK tersebut sudah terdaftar.' });
+    }
+    res.status(500).json({ status: 'error', message: 'Gagal membuat akun baru.' });
   }
 });
 

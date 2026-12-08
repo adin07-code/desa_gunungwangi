@@ -11,7 +11,7 @@ router.get('/admin-penduduk', requireOperatorOrAdmin, (req, res) => res.sendFile
 router.get('/berita', (req, res) => res.sendFile(path.join(__dirname, '../views/berita', 'berita.html')));
 
 // Halaman Publik Lainnya
-const pages = ['penduduk','dashboard','profil','apbdes','lembaga','surat','pengaduan','agenda','login','idm','peta','hukum','info','lapak','arsip','galeri','pembangunan','bumdes','bank-sampah','bansos','musdes','potensi'];
+const pages = ['penduduk','dashboard','profil','apbdes','lembaga','surat','pengaduan','agenda','login','idm','peta','hukum','info','lapak','arsip','galeri','pembangunan','bumdes','bank-sampah','bansos','musdes','potensi','mobile'];
 pages.forEach(page => {
   router.get(`/${page}`, (req, res) => res.sendFile(path.join(__dirname, '../views', `${page}.html`)));
 });
