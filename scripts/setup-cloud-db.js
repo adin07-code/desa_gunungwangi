@@ -142,6 +142,7 @@ async function main() {
   console.log('🔧 Menjalankan migrasi & seed Portal Mobile Multi-Role...');
   await ensurePortalSchema();
   console.log('✅ Setup database selesai!');
+  process.exit(0);
 }
 
 main().catch(err => {
