@@ -1353,4 +1353,501 @@ router.post('/musdes/polling/:id/vote', requireAuth, async (req, res) => {
   }
 });
 
+// =====================================================
+// DESA DIGITAL: UPDATE STATUS SURAT, RINGKASAN LAYANAN,
+// PROFIL DESA DETAIL, POTENSI DESA, & WA CENTER CHATBOT
+// =====================================================
+
+const WA_CENTER_INFO = {
+  nomor: '6285294544063',
+  display: '0852-9454-4063',
+  jam_layanan: 'Senin–Kamis 08.00–15.00 WIB | Jumat 08.00–11.30 WIB',
+  chatbot_aktif: '24 Jam / 7 Hari (Otomatis)'
+};
+
+const KATALOG_LAYANAN_SURAT = [
+  {
+    jenis: 'SK Domisili',
+    kode: 'DOM',
+    estimasi: '1 Hari Kerja',
+    biaya: 'Gratis (Rp 0)',
+    syarat: ['Fotokopi KTP-el & Kartu Keluarga (KK)', 'Surat Pengantar RT/RW setempat']
+  },
+  {
+    jenis: 'SK Tidak Mampu',
+    kode: 'SKTM',
+    estimasi: '1 Hari Kerja',
+    biaya: 'Gratis (Rp 0)',
+    syarat: ['Fotokopi KTP-el & Kartu Keluarga (KK)', 'Surat Pengantar RT/RW', 'Keterangan tujuan (Sekolah/RS/Bansos)']
+  },
+  {
+    jenis: 'SK Usaha',
+    kode: 'SKU',
+    estimasi: '1 Hari Kerja',
+    biaya: 'Gratis (Rp 0)',
+    syarat: ['Fotokopi KTP-el & KK', 'Nama & alamat lokasi usaha', 'Foto tempat usaha (opsional saat verifikasi)']
+  },
+  {
+    jenis: 'Surat Pengantar',
+    kode: 'PNG',
+    estimasi: 'Selesai di Hari Sama',
+    biaya: 'Gratis (Rp 0)',
+    syarat: ['Fotokopi KTP-el / KK', 'Keterangan keperluan pengantar (SKCK/Bank/KUA)']
+  },
+  {
+    jenis: 'SK Kelahiran',
+    kode: 'LHR',
+    estimasi: '1 Hari Kerja',
+    biaya: 'Gratis (Rp 0)',
+    syarat: ['Surat Keterangan Lahir dari Bidan/RS', 'Fotokopi KTP Orang Tua & KK', 'Buku Nikah / Akta Perkawinan']
+  },
+  {
+    jenis: 'SK Kematian',
+    kode: 'KMT',
+    estimasi: 'Selesai di Hari Sama',
+    biaya: 'Gratis (Rp 0)',
+    syarat: ['KTP & KK almarhum/almarhumah', 'KTP Pelapor & Surat Pengantar RT/RW']
+  },
+  {
+    jenis: 'Surat Pindah',
+    kode: 'PND',
+    estimasi: '1–2 Hari Kerja',
+    biaya: 'Gratis (Rp 0)',
+    syarat: ['KTP-el & KK Asli', 'Alamat tujuan pindah lengkap (Desa/Kec/Kab/Prov)']
+  }
+];
+
+// PUT - Update Status Permohonan Surat (Operator / Admin)
+router.put('/surat/:id/status', requireOperatorOrAdmin, async (req, res) => {
+  const { status } = req.body;
+  const allowed = ['Menunggu', 'Diproses', 'Selesai', 'Ditolak'];
+  if (!allowed.includes(status)) {
+    return res.status(400).json({ status: 'error', message: 'Status tidak valid. Pilihan: Menunggu, Diproses, Selesai, Ditolak.' });
+  }
+  try {
+    const numericId = await isNumericIdColumn('permohonan_surat');
+    let queryId = req.params.id;
+    if (numericId) {
+      queryId = parsePrefixedNumericId(req.params.id, 'SRT');
+      if (queryId === null) return res.status(404).json({ status: 'error', message: 'Permohonan surat tidak ditemukan.' });
+    }
+    const [result] = await pool.query('UPDATE permohonan_surat SET status = ? WHERE id = ?', [status, queryId]);
+    if (result.affectedRows === 0) return res.status(404).json({ status: 'error', message: 'Permohonan surat tidak ditemukan.' });
+    res.json({ status: 'success', message: `Status surat berhasil diperbarui menjadi ${status}.`, data: { id: formatPrefixedId(queryId, 'SRT'), status } });
+  } catch (error) {
+    res.status(500).json({ status: 'error', message: 'Gagal memperbarui status surat.' });
+  }
+});
+
+// GET - Katalog Layanan & Ringkasan Transaksi Desa Digital
+router.get('/layanan/summary', async (req, res) => {
+  const safeCount = async (sql) => {
+    try {
+      const [rows] = await pool.query(sql);
+      return Number(rows[0]?.total || 0);
+    } catch { return 0; }
+  };
+
+  try {
+    const [
+      suratTotal, suratMenunggu, suratDiproses, suratSelesai,
+      pengaduanTotal, pengaduanSelesai,
+      pendudukTotal, kkTotal,
+      nasabahTotal, transaksiSampahTotal,
+      bansosPenerimaTotal, umkmTotal, beritaTotal
+    ] = await Promise.all([
+      safeCount('SELECT COUNT(*) AS total FROM permohonan_surat'),
+      safeCount("SELECT COUNT(*) AS total FROM permohonan_surat WHERE status = 'Menunggu'"),
+      safeCount("SELECT COUNT(*) AS total FROM permohonan_surat WHERE status = 'Diproses'"),
+      safeCount("SELECT COUNT(*) AS total FROM permohonan_surat WHERE status = 'Selesai'"),
+      safeCount('SELECT COUNT(*) AS total FROM pengaduan'),
+      safeCount("SELECT COUNT(*) AS total FROM pengaduan WHERE status = 'Selesai'"),
+      safeCount("SELECT COUNT(*) AS total FROM siak_gunungwangi WHERE `COL 1` IS NOT NULL AND `COL 1` != '' AND `COL 1` NOT LIKE '%NIK%'"),
+      safeCount("SELECT COUNT(DISTINCT `COL 15`) AS total FROM siak_gunungwangi WHERE `COL 15` IS NOT NULL AND `COL 15` != '' AND `COL 15` != 'NO_KK'"),
+      safeCount('SELECT COUNT(*) AS total FROM bank_sampah_nasabah'),
+      safeCount('SELECT COUNT(*) AS total FROM bank_sampah_transaksi'),
+      safeCount('SELECT COUNT(*) AS total FROM bansos_penerima'),
+      safeCount('SELECT COUNT(*) AS total FROM umkm_lapak'),
+      safeCount('SELECT COUNT(*) AS total FROM berita')
+    ]);
+
+    res.json({
+      status: 'success',
+      data: {
+        surat: { total: suratTotal, menunggu: suratMenunggu, diproses: suratDiproses, selesai: suratSelesai },
+        pengaduan: { total: pengaduanTotal, selesai: pengaduanSelesai },
+        penduduk: { total: pendudukTotal, kk: kkTotal },
+        bank_sampah: { nasabah: nasabahTotal, transaksi: transaksiSampahTotal },
+        bansos: { penerima: bansosPenerimaTotal },
+        umkm: { total: umkmTotal },
+        berita: { total: beritaTotal },
+        wa_center: WA_CENTER_INFO,
+        katalog_surat: KATALOG_LAYANAN_SURAT
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ status: 'error', message: 'Gagal memuat ringkasan layanan desa digital.' });
+  }
+});
+
+// GET - Detail Informasi Profil Desa
+router.get('/profil-desa', async (req, res) => {
+  let penduduk = 0;
+  let kk = 0;
+  let umkm = 0;
+  try {
+    const [p] = await pool.query("SELECT COUNT(*) AS total, COUNT(DISTINCT `COL 15`) AS total_kk FROM siak_gunungwangi WHERE `COL 1` IS NOT NULL AND `COL 1` != '' AND `COL 1` NOT LIKE '%NIK%'");
+    penduduk = Number(p[0]?.total || 0);
+    kk = Number(p[0]?.total_kk || 0);
+    const [u] = await pool.query('SELECT COUNT(*) AS total FROM umkm_lapak');
+    umkm = Number(u[0]?.total || 0);
+  } catch {}
+
+  res.json({
+    status: 'success',
+    data: {
+      identitas: {
+        nama: 'Desa Gunungwangi',
+        kecamatan: 'Argapura',
+        kabupaten: 'Majalengka',
+        provinsi: 'Jawa Barat',
+        kode_pos: '45462',
+        luas_wilayah: '± 850 Ha',
+        ketinggian: '800 – 1.200 mdpl',
+        suhu_rata: '18°C – 24°C',
+        jumlah_rw: 6,
+        jumlah_rt: 24,
+        kepala_desa: 'TATA WIHARTA',
+        status_idm: 'Desa Maju (Menuju Mandiri Digital)'
+      },
+      demografi_live: { penduduk, kk, umkm },
+      batas_wilayah: {
+        utara: 'Desa Sukasari Kidul & Lereng Gunung Ciremai',
+        selatan: 'Desa Sagara & Wilayah Kecamatan Argapura',
+        timur: 'Kawasan Taman Nasional Gunung Ciremai (TNGC)',
+        barat: 'Desa Cibunut & Desa Tejamulya'
+      },
+      pembagian_wilayah: [
+        { nama: 'Dusun / Blok Manis', rw: 'RW 001', fokus: 'Pusat Pemerintahan, Balai Desa & UMKM' },
+        { nama: 'Dusun / Blok Pahing', rw: 'RW 002', fokus: 'Pemukiman & Pertanian Hortikultura' },
+        { nama: 'Dusun Cibeureum / Blok Pon', rw: 'RW 003', fokus: 'Perkebunan Kopi & Akses Jalan Utama' },
+        { nama: 'Dusun / Blok Wage', rw: 'RW 004', fokus: 'Lahan Sayuran Dataran Tinggi & Irigasi' },
+        { nama: 'Dusun Sukamanah / Blok Kliwon', rw: 'RW 005', fokus: 'Terasering Wisata & Edukasi Eco Garden' },
+        { nama: 'Dusun / Blok Rabu', rw: 'RW 006', fokus: 'Sentra Pertanian & Bank Sampah Warga' }
+      ],
+      sarana_prasarana: [
+        { kategori: 'Pendidikan', detail: 'PAUD/TK, SDN Gunungwangi, Madrasah Diniyah', icon: 'ti-school' },
+        { kategori: 'Kesehatan', detail: '6 Titik Posyandu Balita & Lansia, Polindes / Bidan Desa', icon: 'ti-heart' },
+        { kategori: 'Pemerintahan & Digital', detail: 'Kantor & Balai Desa, Layanan e-Surat, WA Center & Chatbot 24/7', icon: 'ti-device-desktop' },
+        { kategori: 'Ekonomi & Lingkungan', detail: 'BUMDes Saluyu, Lapak UMKM Ber-NIB, Bank Sampah Desa & Eco Garden', icon: 'ti-building-store' }
+      ],
+      wa_center: WA_CENTER_INFO
+    }
+  });
+});
+
+// GET - Potensi Desa Gunungwangi
+router.get('/potensi', async (req, res) => {
+  let umkmCount = 0;
+  let nasabahCount = 0;
+  let unitBumdes = 0;
+  try {
+    const [u] = await pool.query('SELECT COUNT(*) AS total FROM umkm_lapak');
+    umkmCount = Number(u[0]?.total || 0);
+    const [n] = await pool.query('SELECT COUNT(*) AS total FROM bank_sampah_nasabah');
+    nasabahCount = Number(n[0]?.total || 0);
+    const [b] = await pool.query('SELECT COUNT(*) AS total FROM bumdes_unit_usaha');
+    unitBumdes = Number(b[0]?.total || 0);
+  } catch {}
+
+  const potensiList = [
+    {
+      id: 'kopi-gunungwangi',
+      judul: 'Perkebunan Kopi Lereng Gunung Ciremai',
+      kategori: 'Pertanian & Kopi',
+      lokasi: 'Dusun Cibeureum & Lereng Timur (900–1.200 mdpl)',
+      gambar: '/images/galeri/kebun-kopi.jpeg',
+      ringkasan: 'Kopi Arabika dan Robusta petik merah khas dataran tinggi Argapura dengan cita rasa aromatik dan potensi ekspor/kemitraan roastery.',
+      highlight: 'Komoditas Unggulan Desa',
+      metrik: '± 120 Ha lahan perkebunan rakyat',
+      tautan: '/lapak',
+      tautan_label: 'Lihat Produk di Lapak Desa'
+    },
+    {
+      id: 'hortikultura-sayuran',
+      judul: 'Sentra Hortikultura & Pertanian Terasering',
+      kategori: 'Pertanian & Kopi',
+      lokasi: 'Blok Pahing, Wage & Rabu',
+      gambar: '/images/galeri/petani-sawah.jpeg',
+      ringkasan: 'Lahan subur vulkanik menghasilkan bawang daun, kol, wortel, cabai, dan sayuran organik untuk pasokan pasar Majalengka & Cirebon.',
+      highlight: 'Ketahanan Pangan & Hidroponik',
+      metrik: 'Panen bergilir sepanjang tahun',
+      tautan: '/berita',
+      tautan_label: 'Lihat Berita Pertanian'
+    },
+    {
+      id: 'wisata-terasering',
+      judul: 'Ekowisata Panorama Terasering & Agrowisata',
+      kategori: 'Wisata Alam',
+      lokasi: 'Dusun Sukamanah & Bukit Gunungwangi',
+      gambar: '/images/galeri/terasering-gunung.jpeg',
+      ringkasan: 'Lanskap terasering hijau berlatar Gunung Ciremai, udara sejuk 18–24°C, wisata edukasi petik kopi, dan spot fotografi alam.',
+      highlight: 'Destinasi Wisata Alam Argapura',
+      metrik: 'Ketinggian 800–1.200 mdpl',
+      tautan: '/peta',
+      tautan_label: 'Lihat Lokasi di Peta Desa'
+    },
+    {
+      id: 'suasana-agrowisata',
+      judul: 'Desa Wisata Budaya & Kearifan Lokal Sunda',
+      kategori: 'Wisata Alam',
+      lokasi: 'Seluruh Wilayah Desa Gunungwangi',
+      gambar: '/images/galeri/suasana-desa.jpeg',
+      ringkasan: 'Tradisi gotong royong, suasana pedesaan asri, homestay warga potensial, serta wisata kuliner olahan hasil tani dan PKK.',
+      highlight: 'Wisata Edukasi & KKM',
+      metrik: '6 RW / 24 RT aktif bergotong royong',
+      tautan: '/galeri',
+      tautan_label: 'Jelajahi Galeri Desa'
+    },
+    {
+      id: 'umkm-bumdes',
+      judul: 'UMKM Ber-NIB & BUMDes Saluyu',
+      kategori: 'UMKM & BUMDes',
+      lokasi: 'Balai Desa & Sentra Ekonomi Warga',
+      gambar: '/images/galeri/perkebunan-kopi.jpeg',
+      ringkasan: 'Pemberdayaan pelaku usaha lokal melalui legalitas NIB, pengolahan pangan lokal (nugget sayur, keripik, kopi bubuk), dan unit usaha BUMDes Saluyu.',
+      highlight: `${umkmCount || 'Puluhan'} UMKM Terdata`,
+      metrik: `${unitBumdes || 1}+ Unit Usaha BUMDes Saluyu`,
+      tautan: '/bumdes',
+      tautan_label: 'Profil BUMDes Saluyu'
+    },
+    {
+      id: 'ekonomi-sirkular',
+      judul: 'Bank Sampah Digital & Eco Garden',
+      kategori: 'Lingkungan',
+      lokasi: 'Terintegrasi di 6 RW Desa Gunungwangi',
+      gambar: '/images/galeri/kegiatan-desa-1.jpeg',
+      ringkasan: 'Pengelolaan sampah terpadu berbasis Perdes No. 03/2026: warga menabung sampah terpilah menjadi saldo tabungan dan ruang hijau Eco Garden.',
+      highlight: `${nasabahCount.toLocaleString('id-ID')} Nasabah Terdaftar`,
+      metrik: 'Didukung Perdes 03/2026',
+      tautan: '/bank-sampah',
+      tautan_label: 'Buka Bank Sampah'
+    }
+  ];
+
+  res.json({
+    status: 'success',
+    data: {
+      ringkasan: {
+        umkm_terdata: umkmCount,
+        nasabah_bank_sampah: nasabahCount,
+        unit_bumdes: unitBumdes,
+        luas_wilayah: '± 850 Ha'
+      },
+      potensi: potensiList,
+      wa_center: WA_CENTER_INFO
+    }
+  });
+});
+
+// POST - Chatbot Asisten Desa Digital & WA Center (Live DB + Knowledge Base)
+router.post('/chatbot', async (req, res) => {
+  const rawMsg = String(req.body?.message || '').trim();
+  if (!rawMsg) {
+    return res.status(400).json({ status: 'error', message: 'Pesan tidak boleh kosong.' });
+  }
+
+  const msg = rawMsg.toLowerCase();
+  const waUrl = `https://wa.me/${WA_CENTER_INFO.nomor}?text=${encodeURIComponent(`Halo WA Center Desa Gunungwangi, saya ingin bertanya: ${rawMsg}`)}`;
+
+  try {
+    // 1. Deteksi Kode Resi Surat (SRT--X atau SRT-...)
+    const srtMatch = rawMsg.toUpperCase().match(/\bSRT--?(\d+)\b/);
+    if (srtMatch) {
+      const numericId = await isNumericIdColumn('permohonan_surat');
+      const queryId = numericId ? Number(srtMatch[1]) : srtMatch[0];
+      const [rows] = await pool.query('SELECT * FROM permohonan_surat WHERE id = ?', [queryId]);
+      if (rows.length > 0) {
+        const d = rows[0];
+        const tgl = new Date(d.tanggal).toISOString().split('T')[0];
+        return res.json({
+          status: 'success',
+          data: {
+            intent: 'track_surat',
+            reply: `Status Resi **${formatPrefixedId(d.id, 'SRT')}**:\n• Jenis: ${d.jenis}\n• Pemohon: ${d.pemohon}\n• Tanggal: ${tgl}\n• Status: **${d.status}**\n\nJika surat berstatus *Selesai*, silakan ambil di Kantor Desa pada jam layanan (${WA_CENTER_INFO.jam_layanan}).`,
+            links: [{ label: 'Buka Layanan Surat', url: '/surat' }],
+            suggestions: ['Syarat buat surat', 'Jam layanan kantor', 'Hubungi WA Center']
+          }
+        });
+      }
+      return res.json({
+        status: 'success',
+        data: {
+          intent: 'track_surat_not_found',
+          reply: `Nomor resi **${srtMatch[0]}** belum ditemukan di sistem. Pastikan format benar (contoh: \`SRT--1\`) atau hubungi petugas WA Center.`,
+          links: [{ label: 'Ajukan Surat Baru', url: '/surat' }, { label: 'Chat WA Center', url: waUrl, external: true }],
+          suggestions: ['Syarat buat surat', 'Ajukan surat online']
+        }
+      });
+    }
+
+    // 2. Deteksi Cek Bansos via 16 digit NIK
+    const nikMatch = rawMsg.match(/\b(\d{16})\b/);
+    if (nikMatch) {
+      const nik = nikMatch[1];
+      const [rows] = await pool.query(
+        'SELECT p.nama, p.status_penyaluran, p.periode, pr.nama_program, pr.singkatan FROM bansos_penerima p JOIN bansos_program pr ON p.program_id = pr.id WHERE p.nik = ?',
+        [nik]
+      );
+      if (rows.length > 0) {
+        const daftar = rows.map(r => `• ${r.singkatan} (${r.nama_program}) — Status: **${r.status_penyaluran}** (${r.periode || 'Periode aktif'})`).join('\n');
+        return res.json({
+          status: 'success',
+          data: {
+            intent: 'cek_bansos',
+            reply: `Data Bansos untuk NIK **${nik.slice(0, 6)}******${nik.slice(-4)}** ditemukan:\n${daftar}`,
+            links: [{ label: 'Lihat Detail di Halaman Bansos', url: '/bansos' }],
+            suggestions: ['Info program bansos', 'Syarat buat surat', 'Hubungi WA Center']
+          }
+        });
+      }
+      return res.json({
+        status: 'success',
+        data: {
+          intent: 'cek_bansos_empty',
+          reply: `NIK **${nik.slice(0, 6)}******${nik.slice(-4)}** tidak terdaftar sebagai penerima Bansos aktif saat ini. Untuk klarifikasi DTKS/usulan baru, silakan hubungi Kasi Kesejahteraan melalui WA Center.`,
+          links: [{ label: 'Halaman Cek Bansos', url: '/bansos' }, { label: 'Hubungi WA Center', url: waUrl, external: true }],
+          suggestions: ['Info program bansos', 'Ajukan pengaduan']
+        }
+      });
+    }
+
+    // 3. Intent: Layanan Surat & Syarat
+    if (/surat|domisili|sktm|tidak mampu|sku|usaha|pindah|kelahiran|kematian|syarat|resi|lacak/.test(msg)) {
+      const daftar = KATALOG_LAYANAN_SURAT.map(s => `• **${s.jenis}** (${s.estimasi} · ${s.biaya})`).join('\n');
+      return res.json({
+        status: 'success',
+        data: {
+          intent: 'layanan_surat',
+          reply: `Layanan **e-Surat Desa Gunungwangi** (GRATIS Rp 0):\n${daftar}\n\nKetik kode resi (contoh: \`SRT--1\`) untuk cek status surat, atau ajukan langsung secara online.`,
+          links: [{ label: 'Ajukan Surat Online', url: '/surat' }],
+          suggestions: ['Lacak SRT--1', 'Jam layanan kantor', 'Hubungi WA Center']
+        }
+      });
+    }
+
+    // 4. Intent: Bansos
+    if (/bansos|bantuan|pkh|bpnt|blt|dtks/.test(msg)) {
+      const [progs] = await pool.query('SELECT singkatan, nama_program, besaran FROM bansos_program LIMIT 6');
+      const list = progs.length > 0
+        ? progs.map(p => `• **${p.singkatan}** (${p.nama_program}): ${p.besaran}`).join('\n')
+        : '• PKH, BPNT/Sembako, BLT-DD, BST, dan PBI-JKN';
+      return res.json({
+        status: 'success',
+        data: {
+          intent: 'bansos',
+          reply: `Program Bantuan Sosial aktif di Desa Gunungwangi:\n${list}\n\nAnda dapat langsung mengetik **16 digit NIK** di chat ini untuk cek status penerimaan Bansos.`,
+          links: [{ label: 'Buka Portal Cek Bansos', url: '/bansos' }],
+          suggestions: ['Syarat buat surat', 'Ajukan pengaduan', 'Hubungi WA Center']
+        }
+      });
+    }
+
+    // 5. Intent: Potensi Desa / Wisata / Kopi / UMKM / BUMDes
+    if (/potensi|kopi|wisata|terasering|pertanian|umkm|lapak|bumdes|produk/.test(msg)) {
+      const [u] = await pool.query('SELECT COUNT(*) AS total FROM umkm_lapak');
+      const umkmCount = Number(u[0]?.total || 0);
+      return res.json({
+        status: 'success',
+        data: {
+          intent: 'potensi_desa',
+          reply: `**Potensi Unggulan Desa Gunungwangi** (800–1.200 mdpl, Lereng Gunung Ciremai):\n• **Perkebunan Kopi & Hortikultura**: Kopi Arabika/Robusta khas Argapura & sayuran dataran tinggi.\n• **Ekowisata Terasering**: Panorama alam asri & agrowisata kebun kopi.\n• **UMKM & BUMDes Saluyu**: ${umkmCount} pelaku UMKM terdata & unit usaha desa.\n• **Bank Sampah & Eco Garden**: Ekonomi sirkular berbasis Perdes No. 03/2026.`,
+          links: [
+            { label: 'Jelajahi Potensi Desa', url: '/potensi' },
+            { label: 'Lapak UMKM', url: '/lapak' },
+            { label: 'BUMDes Saluyu', url: '/bumdes' }
+          ],
+          suggestions: ['Info Bank Sampah', 'Profil & Batas Desa', 'Hubungi WA Center']
+        }
+      });
+    }
+
+    // 6. Intent: Penduduk / Statistik
+    if (/penduduk|warga|statistik|demografi|jumlah|kk/.test(msg)) {
+      const [p] = await pool.query("SELECT COUNT(*) AS total, COUNT(DISTINCT `COL 15`) AS total_kk FROM siak_gunungwangi WHERE `COL 1` IS NOT NULL AND `COL 1` != '' AND `COL 1` NOT LIKE '%NIK%'");
+      const total = Number(p[0]?.total || 0).toLocaleString('id-ID');
+      const kk = Number(p[0]?.total_kk || 0).toLocaleString('id-ID');
+      return res.json({
+        status: 'success',
+        data: {
+          intent: 'penduduk',
+          reply: `Data Kependudukan Live Desa Gunungwangi:\n• Total Penduduk Terdata: **${total} jiwa**\n• Perkiraan Kepala Keluarga: **${kk} KK**\n• Wilayah Administrasi: **6 RW / 24 RT** (± 850 Ha).`,
+          links: [{ label: 'Dashboard Statistik', url: '/dashboard' }, { label: 'Data Penduduk', url: '/penduduk' }],
+          suggestions: ['Profil & Batas Desa', 'Potensi Desa', 'Transparansi APBDes']
+        }
+      });
+    }
+
+    // 7. Intent: Bank Sampah
+    if (/sampah|eco garden|daur ulang|nasabah/.test(msg)) {
+      const [n] = await pool.query('SELECT COUNT(*) AS total FROM bank_sampah_nasabah');
+      return res.json({
+        status: 'success',
+        data: {
+          intent: 'bank_sampah',
+          reply: `**Bank Sampah Desa Gunungwangi** memiliki **${Number(n[0]?.total || 0).toLocaleString('id-ID')} nasabah terdaftar** sesuai Perdes No. 03 Tahun 2026. Warga bisa menabung sampah terpilah dan memantau saldo secara transparan.`,
+          links: [{ label: 'Buka Bank Sampah', url: '/bank-sampah' }],
+          suggestions: ['Potensi Desa', 'Produk Hukum', 'Hubungi WA Center']
+        }
+      });
+    }
+
+    // 8. Intent: Pengaduan / Aspirasi / Musdes
+    if (/aduan|pengaduan|lapor|keluhan|aspirasi|musdes|musyawarah/.test(msg)) {
+      return res.json({
+        status: 'success',
+        data: {
+          intent: 'pengaduan',
+          reply: `Warga dapat menyampaikan aspirasi, laporan infrastruktur, atau usulan pembangunan melalui **Pengaduan Online** (mendapat nomor tiket \`PGD--...\`) atau ikut berdiskusi & voting di **Musyawarah Desa (Musdes) Online**.`,
+          links: [{ label: 'Kirim Pengaduan', url: '/pengaduan' }, { label: 'Buka Musdes Online', url: '/musdes' }],
+          suggestions: ['Syarat buat surat', 'Hubungi WA Center']
+        }
+      });
+    }
+
+    // 9. Intent: Profil / Jam Layanan / Alamat / WA / Kepala Desa / APBDes
+    if (/jam|buka|tutup|alamat|lokasi|kantor|kontak|wa|whatsapp|petugas|admin|kepala desa|profil|apbdes|idm/.test(msg)) {
+      return res.json({
+        status: 'success',
+        data: {
+          intent: 'info_desa',
+          reply: `**Informasi Kantor & WA Center Desa Gunungwangi:**\n• Alamat: Desa Gunungwangi, Kec. Argapura, Kab. Majalengka, Jawa Barat 45462\n• Kepala Desa: **TATA WIHARTA**\n• Jam Pelayanan Kantor: ${WA_CENTER_INFO.jam_layanan}\n• WA Center Resmi: **${WA_CENTER_INFO.display}** (Chatbot aktif 24/7)`,
+          links: [
+            { label: 'Profil Lengkap Desa', url: '/profil' },
+            { label: 'Chat Langsung WA Center', url: waUrl, external: true }
+          ],
+          suggestions: ['Syarat buat surat', 'Potensi Desa', 'Statistik Penduduk']
+        }
+      });
+    }
+
+    // Default greeting / fallback menu
+    return res.json({
+      status: 'success',
+      data: {
+        intent: 'fallback',
+        reply: `Halo! Saya **Asisten Virtual Desa Digital Gunungwangi**. Saya bisa membantu Anda 24/7 untuk:\n• 📄 **Syarat & Pengajuan Surat** (atau ketik kode resi misal \`SRT--1\`)\n• 🎁 **Cek Status Bansos** (ketik langsung 16 digit NIK)\n• 📊 **Statistik Penduduk & Profil Desa**\n• 🌱 **Potensi Desa, UMKM, BUMDes & Bank Sampah**\n• 💬 **Terhubung ke Petugas WA Center (${WA_CENTER_INFO.display})**`,
+        links: [
+          { label: 'Layanan e-Surat', url: '/surat' },
+          { label: 'Potensi Desa', url: '/potensi' },
+          { label: 'Chat Petugas WA', url: waUrl, external: true }
+        ],
+        suggestions: ['Syarat buat surat', 'Potensi Desa', 'Statistik Penduduk', 'Info Bansos', 'Jam layanan kantor']
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ status: 'error', message: 'Asisten chatbot sedang mengalami gangguan sementara.' });
+  }
+});
+
 module.exports = router;

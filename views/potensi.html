@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Potensi Desa - Desa Gunungwangi</title>
+  <meta name="description" content="Potensi Unggulan Desa Gunungwangi: Perkebunan Kopi, Hortikultura, Ekowisata Terasering, UMKM, BUMDes Saluyu, dan Bank Sampah Digital.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css?v=3">
+  <link rel="stylesheet" href="/css/style.css?v=2.0">
+  <style>
+    body{background:var(--bg-page)}
+    .topbar{background:linear-gradient(135deg,var(--primary),var(--secondary));padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+    .topbar a{color:#fff;text-decoration:none;font-family:var(--font-heading);font-weight:600;display:flex;align-items:center;gap:.5rem}
+    .topbar-nav{display:flex;gap:.5rem;flex-wrap:wrap}
+    .topbar-nav a{color:rgba(255,255,255,.85);font-size:.85rem;padding:.4rem .75rem;border-radius:var(--radius-sm);transition:var(--transition)}
+    .topbar-nav a:hover,.topbar-nav a.active{background:rgba(255,255,255,.2);color:#fff}
+    .hero-potensi{background:linear-gradient(135deg,#0f172a 0%,#134e4a 55%,#155e75 100%);padding:3.25rem 1.5rem 4.5rem;text-align:center;color:#fff}
+    .hero-potensi h1{font-family:var(--font-heading);font-size:2.2rem;font-weight:800;margin-bottom:.6rem;color:#fff}
+    .hero-potensi p{max-width:720px;margin:0 auto;opacity:.9;color:#e2e8f0;line-height:1.6}
+    .potensi-wrap{max-width:1160px;margin:-2.5rem auto 3rem;padding:0 1rem}
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.75rem}
+    .kpi-card{background:var(--bg-card);border-radius:var(--radius-lg);padding:1.25rem;box-shadow:var(--shadow-md);border:1px solid var(--border-color);display:flex;align-items:center;gap:1rem}
+    .kpi-icon{width:48px;height:48px;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex-shrink:0}
+    .kpi-val{font-family:var(--font-heading);font-size:1.35rem;font-weight:800;color:var(--text-heading)}
+    .kpi-lbl{font-size:.8rem;color:var(--text-secondary)}
+    .filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;justify-content:center}
+    .filter-btn{padding:.55rem 1rem;border-radius:999px;border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-primary);font-family:var(--font-body);font-size:.85rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+    .filter-btn:hover,.filter-btn.active{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border-color:transparent;box-shadow:var(--shadow-sm)}
+    .potensi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+    .potensi-card{background:var(--bg-card);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);border:1px solid var(--border-color);display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
+    .potensi-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-xl)}
+    .potensi-img-wrap{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0f172a}
+    .potensi-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+    .potensi-card:hover .potensi-img-wrap img{transform:scale(1.06)}
+    .potensi-badge{position:absolute;top:.75rem;left:.75rem;background:rgba(15,23,42,.82);color:#fff;padding:.28rem .65rem;border-radius:999px;font-size:.72rem;font-weight:600;backdrop-filter:blur(4px)}
+    .potensi-body{padding:1.25rem;display:flex;flex-direction:column;flex:1}
+    .potensi-title{font-family:var(--font-heading);font-size:1.05rem;font-weight:700;color:var(--text-heading);margin-bottom:.35rem}
+    .potensi-loc{font-size:.78rem;color:var(--secondary);font-weight:600;display:flex;align-items:center;gap:.35rem;margin-bottom:.65rem}
+    .potensi-desc{font-size:.875rem;color:var(--text-secondary);line-height:1.6;flex:1;margin-bottom:1rem}
+    .potensi-meta{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.65rem .75rem;background:var(--bg-page);border-radius:var(--radius-md);margin-bottom:.85rem;font-size:.78rem}
+    .potensi-meta strong{color:var(--primary)}
+    .potensi-actions{display:flex;gap:.5rem}
+    .btn-link{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.6rem .85rem;border-radius:var(--radius-md);font-size:.82rem;font-weight:600;text-decoration:none;transition:var(--transition)}
+    .btn-primary-soft{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff}
+    .btn-wa-soft{background:#dcfce7;color:#15803d}
+    .btn-wa-soft:hover{background:#25D366;color:#fff}
+    .cta-banner{margin-top:2.25rem;background:linear-gradient(135deg,#0f172a,#155e75);color:#fff;border-radius:var(--radius-xl);padding:2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;box-shadow:var(--shadow-lg)}
+    .cta-banner h2{font-family:var(--font-heading);font-size:1.35rem;margin-bottom:.35rem;color:#fff}
+    .cta-banner p{color:#cbd5e1;font-size:.9rem;max-width:620px}
+    .cta-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.35rem;border-radius:var(--radius-md);background:#25D366;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(37,211,102,.35)}
+    @media(max-width:960px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.potensi-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.kpi-grid,.potensi-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="/"><i class="ti ti-arrow-left"></i> Desa Gunungwangi</a>
+    <div class="topbar-nav">
+      <a href="/profil"><i class="ti ti-building-community"></i> Profil</a>
+      <a href="/potensi" class="active"><i class="ti ti-leaf"></i> Potensi Desa</a>
+      <a href="/lapak"><i class="ti ti-shopping-bag"></i> Lapak UMKM</a>
+      <a href="/bumdes"><i class="ti ti-building-store"></i> BUMDes</a>
+      <a href="/bank-sampah"><i class="ti ti-recycle"></i> Bank Sampah</a>
+    </div>
+  </div>
+
+  <header class="hero-potensi">
+    <h1><i class="ti ti-leaf"></i> Potensi Unggulan Desa Gunungwangi</h1>
+    <p>Eksplorasi kekayaan alam lereng Gunung Ciremai (800–1.200 mdpl): perkebunan kopi, hortikultura, ekowisata terasering, UMKM ber-NIB, BUMDes Saluyu, dan ekonomi sirkular Bank Sampah.</p>
+  </header>
+
+  <main class="potensi-wrap">
+    <section class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card">
+        <div class="kpi-icon"><i class="ti ti-map-2"></i></div>
+        <div><div class="kpi-val" id="kpiLuas">± 850 Ha</div><div class="kpi-lbl">Luas Wilayah & Lahan Subur</div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon" style="background:linear-gradient(135deg,#dc2626,#ef4444)"><i class="ti ti-shopping-bag"></i></div>
+        <div><div class="kpi-val" id="kpiUmkm">...</div><div class="kpi-lbl">Pelaku UMKM Terdata</div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon" style="background:linear-gradient(135deg,#059669,#10b981)"><i class="ti ti-recycle"></i></div>
+        <div><div class="kpi-val" id="kpiNasabah">...</div><div class="kpi-lbl">Nasabah Bank Sampah</div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon" style="background:linear-gradient(135deg,#7c3aed,#8b5cf6)"><i class="ti ti-building-store"></i></div>
+        <div><div class="kpi-val" id="kpiBumdes">...</div><div class="kpi-lbl">Unit Usaha BUMDes Saluyu</div></div>
+      </div>
+    </section>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" onclick="filterPotensi('Semua', this)">Semua Potensi</button>
+      <button class="filter-btn" onclick="filterPotensi('Pertanian & Kopi', this)">Pertanian & Kopi</button>
+      <button class="filter-btn" onclick="filterPotensi('Wisata Alam', this)">Wisata Alam</button>
+      <button class="filter-btn" onclick="filterPotensi('UMKM & BUMDes', this)">UMKM & BUMDes</button>
+      <button class="filter-btn" onclick="filterPotensi('Lingkungan', this)">Lingkungan</button>
+    </div>
+
+    <section class="potensi-grid" id="potensiGrid"></section>
+
+    <section class="cta-banner">
+      <div>
+        <h2><i class="ti ti-brand-whatsapp"></i> Tertarik Bermitra, Berwisata, atau Memesan Produk Desa?</h2>
+        <p>Hubungi WA Center Resmi Pemerintah Desa Gunungwangi & BUMDes Saluyu untuk informasi kunjungan agrowisata, kemitraan kopi Gunungwangi, atau pemesanan produk UMKM warga.</p>
+      </div>
+      <a class="cta-btn" id="waKemitraanBtn" target="_blank" rel="noopener" href="https://wa.me/6285294544063?text=Halo%20WA%20Center%20Desa%20Gunungwangi%2C%20saya%20tertarik%20dengan%20potensi%20desa%20dan%20kemitraan%20produk%20lokal.">
+        <i class="ti ti-brand-whatsapp"></i> Hubungi WA Center Desa
+      </a>
+    </section>
+  </main>
+
+  <script>
+    let allPotensi = [];
+    let waNumber = '6285294544063';
+
+    function renderPotensi(items) {
+      const grid = document.getElementById('potensiGrid');
+      if (!items.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-secondary)">Belum ada data potensi untuk kategori ini.</div>';
+        return;
+      }
+      grid.innerHTML = items.map(item => {
+        const waText = encodeURIComponent(`Halo WA Center Desa Gunungwangi, saya ingin informasi lebih lanjut mengenai potensi: ${item.judul}.`);
+        return `
+          <article class="potensi-card">
+            <div class="potensi-img-wrap">
+              <img src="${item.gambar}" alt="${item.judul}" loading="lazy">
+              <span class="potensi-badge">${item.kategori}</span>
+            </div>
+            <div class="potensi-body">
+              <h3 class="potensi-title">${item.judul}</h3>
+              <div class="potensi-loc"><i class="ti ti-map-pin"></i> ${item.lokasi}</div>
+              <p class="potensi-desc">${item.ringkasan}</p>
+              <div class="potensi-meta">
+                <strong>${item.highlight}</strong>
+                <span>${item.metrik}</span>
+              </div>
+              <div class="potensi-actions">
+                <a href="${item.tautan}" class="btn-link btn-primary-soft"><i class="ti ti-arrow-right"></i> ${item.tautan_label}</a>
+                <a href="https://wa.me/${waNumber}?text=${waText}" target="_blank" rel="noopener" class="btn-link btn-wa-soft" title="Tanya via WA Center"><i class="ti ti-brand-whatsapp"></i> WA</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterPotensi(kat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (kat === 'Semua') return renderPotensi(allPotensi);
+      renderPotensi(allPotensi.filter(p => p.kategori === kat));
+    }
+
+    async function loadPotensi() {
+      try {
+        const res = await fetch('/api/potensi');
+        const json = await res.json();
+        if (json.status === 'success') {
+          const { ringkasan, potensi, wa_center } = json.data;
+          if (wa_center?.nomor) waNumber = wa_center.nomor;
+          document.getElementById('kpiLuas').textContent = ringkasan.luas_wilayah || '± 850 Ha';
+          document.getElementById('kpiUmkm').textContent = Number(ringkasan.umkm_terdata || 0).toLocaleString('id-ID');
+          document.getElementById('kpiNasabah').textContent = Number(ringkasan.nasabah_bank_sampah || 0).toLocaleString('id-ID');
+          document.getElementById('kpiBumdes').textContent = (ringkasan.unit_bumdes || 1) + ' Unit';
+          allPotensi = potensi || [];
+          renderPotensi(allPotensi);
+        }
+      } catch (e) {
+        document.getElementById('potensiGrid').innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#ef4444;padding:2rem">Gagal memuat data potensi desa.</div>';
+      }
+    }
+
+    loadPotensi();
+  </script>
+</body>
+</html>

@@ -3,49 +3,155 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profil Desa - Desa Gunungwangi</title>
+  <title>Profil & Informasi Detail Desa - Desa Gunungwangi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css?v=3">
-  <link rel="stylesheet" href="css/style.css?v=1.1">
+  <link rel="stylesheet" href="css/style.css?v=2.0">
   <style>
-    body{background:var(--bg-page)}.topbar{background:linear-gradient(135deg,var(--primary),var(--secondary));padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between}.topbar a{color:#fff;text-decoration:none;font-family:var(--font-heading);font-weight:600;display:flex;align-items:center;gap:.5rem}.topbar-nav{display:flex;gap:1rem}.topbar-nav a{color:rgba(255,255,255,.8);font-size:.875rem;padding:.4rem .75rem;border-radius:var(--radius-sm);transition:var(--transition)}.topbar-nav a:hover{background:rgba(255,255,255,.15);color:#fff}
-    .hero-profil{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#155e75 100%);padding:3rem 2rem;text-align:center;color:#fff}
-    .hero-profil h1{font-family:var(--font-heading);font-size:2.2rem;font-weight:800;margin-bottom:.5rem;color:#fff}
-    .hero-profil p{opacity:.8;color:#fff}
-    .profil-container{max-width:1000px;margin:-2rem auto 2rem;padding:0 1rem}
-    .profil-card{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);margin-bottom:1.5rem;overflow:hidden}
-    .profil-card-header{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:1rem 1.5rem;font-family:var(--font-heading);font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:.5rem}
-    .profil-card-body{padding:1.5rem;line-height:1.8;color:var(--text-primary);font-size:.95rem}
+    body{background:var(--bg-page)}
+    .topbar{background:linear-gradient(135deg,var(--primary),var(--secondary));padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+    .topbar a{color:#fff;text-decoration:none;font-family:var(--font-heading);font-weight:600;display:flex;align-items:center;gap:.5rem}
+    .topbar-nav{display:flex;gap:.5rem;flex-wrap:wrap}
+    .topbar-nav a{color:rgba(255,255,255,.85);font-size:.85rem;padding:.4rem .75rem;border-radius:var(--radius-sm);transition:var(--transition)}
+    .topbar-nav a:hover,.topbar-nav a.active{background:rgba(255,255,255,.2);color:#fff}
+    .hero-profil{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#155e75 100%);padding:3rem 1.5rem 4.25rem;text-align:center;color:#fff}
+    .hero-profil h1{font-family:var(--font-heading);font-size:2.15rem;font-weight:800;margin-bottom:.5rem;color:#fff}
+    .hero-profil p{opacity:.88;color:#e2e8f0}
+    .profil-container{max-width:1060px;margin:-2.5rem auto 2.5rem;padding:0 1rem}
+    .stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+    .stat-box{background:#fff;border-radius:var(--radius-lg);padding:1.15rem;box-shadow:var(--shadow-md);border:1px solid var(--border-color);text-align:center}
+    .stat-box .val{font-family:var(--font-heading);font-size:1.45rem;font-weight:800;color:var(--primary)}
+    .stat-box .lbl{font-size:.78rem;color:var(--text-secondary);margin-top:.2rem}
+    .profil-card{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);margin-bottom:1.5rem;overflow:hidden;border:1px solid var(--border-color)}
+    .profil-card-header{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:1rem 1.5rem;font-family:var(--font-heading);font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:.5rem}
+    .profil-card-body{padding:1.5rem;line-height:1.8;color:var(--text-primary);font-size:.94rem}
     .profil-card-body h3{font-family:var(--font-heading);color:var(--primary);margin:1.5rem 0 .5rem;font-size:1.05rem}
     .profil-card-body h3:first-child{margin-top:0}
     .visi-box{background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border-left:4px solid var(--secondary);padding:1.25rem 1.5rem;border-radius:0 var(--radius-md) var(--radius-md) 0;margin:1rem 0;font-style:italic;font-weight:500;color:var(--primary-dark)}
-    .misi-list{list-style:none;padding:0;counter-reset:misi}.misi-list li{counter-increment:misi;padding:.75rem 1rem .75rem 3rem;position:relative;border-bottom:1px solid var(--border-color)}.misi-list li::before{content:counter(misi);position:absolute;left:.5rem;top:.75rem;background:var(--secondary);color:#fff;width:1.75rem;height:1.75rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem}
-    .org-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:1rem}
-    .org-card{text-align:center;padding:1.25rem;background:var(--bg-page);border-radius:var(--radius-md);transition:var(--transition)}.org-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
-    .org-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));margin:0 auto .75rem;display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;font-weight:700;font-family:var(--font-heading)}
-    .org-name{font-weight:700;font-size:.9rem;color:var(--text-heading)}.org-jabatan{font-size:.8rem;color:var(--text-secondary);margin-top:.25rem}
-    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;margin-top:1rem}
+    .misi-list{list-style:none;padding:0;counter-reset:misi}
+    .misi-list li{counter-increment:misi;padding:.7rem 1rem .7rem 3rem;position:relative;border-bottom:1px solid var(--border-color)}
+    .misi-list li::before{content:counter(misi);position:absolute;left:.5rem;top:.7rem;background:var(--secondary);color:#fff;width:1.75rem;height:1.75rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem}
+    .info-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+    .info-table{width:100%;border-collapse:collapse}
+    .info-table tr{border-bottom:1px solid var(--border-color)}
+    .info-table tr:last-child{border-bottom:none}
+    .info-table td{padding:.65rem .5rem;font-size:.9rem}
+    .info-table td:first-child{font-weight:600;width:42%;color:var(--text-secondary)}
+    .dusun-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .dusun-item{background:var(--bg-page);border-radius:var(--radius-md);padding:1rem;border-left:3px solid var(--secondary)}
+    .dusun-item strong{display:block;color:var(--text-heading);font-size:.92rem}
+    .dusun-item .rw-tag{display:inline-block;background:var(--primary);color:#fff;font-size:.7rem;padding:.15rem .5rem;border-radius:999px;margin:.3rem 0}
+    .dusun-item p{font-size:.82rem;color:var(--text-secondary);line-height:1.5;margin:0}
+    .sarana-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+    .sarana-card{display:flex;gap:.85rem;align-items:flex-start;padding:1rem;background:var(--bg-page);border-radius:var(--radius-md)}
+    .sarana-icon{width:42px;height:42px;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+    .org-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:.5rem}
+    .org-card{text-align:center;padding:1.25rem;background:var(--bg-page);border-radius:var(--radius-md);transition:var(--transition)}
+    .org-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+    .org-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));margin:0 auto .75rem;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.65rem;font-weight:700;font-family:var(--font-heading)}
+    .org-name{font-weight:700;font-size:.9rem;color:var(--text-heading)}
+    .org-jabatan{font-size:.8rem;color:var(--text-secondary);margin-top:.25rem}
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:.5rem}
     .gallery-item{border-radius:var(--radius-md);overflow:hidden;aspect-ratio:16/10;position:relative}
-    .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.gallery-item:hover img{transform:scale(1.05)}
-    .gallery-caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;padding:.75rem;font-size:.85rem;font-weight:500}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+    .gallery-item:hover img{transform:scale(1.05)}
+    .gallery-caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;padding:.75rem;font-size:.82rem;font-weight:500}
+    .wa-box{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #86efac;border-radius:var(--radius-md);padding:1.25rem}
+    .wa-box a{display:inline-flex;align-items:center;gap:.45rem;background:#25D366;color:#fff;padding:.7rem 1.2rem;border-radius:var(--radius-md);font-weight:700;text-decoration:none}
+    @media(max-width:860px){.stats-strip,.dusun-grid{grid-template-columns:repeat(2,1fr)}.info-grid-2,.sarana-grid{grid-template-columns:1fr}}
+    @media(max-width:520px){.stats-strip,.dusun-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
   <div class="topbar">
     <a href="/"><i class="ti ti-arrow-left"></i> Desa Gunungwangi</a>
-    <div class="topbar-nav"><a href="/profil" style="background:rgba(255,255,255,.2);color:#fff"><i class="ti ti-building-community"></i> <span>Profil</span></a></div>
+    <div class="topbar-nav">
+      <a href="/profil" class="active"><i class="ti ti-building-community"></i> Profil</a>
+      <a href="/potensi"><i class="ti ti-leaf"></i> Potensi Desa</a>
+      <a href="/surat"><i class="ti ti-file-text"></i> Layanan Surat</a>
+      <a href="/peta"><i class="ti ti-map-2"></i> Peta Desa</a>
+    </div>
   </div>
-  <div class="hero-profil"><h1><i class="ti ti-building-community"></i> Profil Desa Gunungwangi</h1><p>Kecamatan Argapura, Kabupaten Majalengka, Provinsi Jawa Barat</p></div>
+
+  <div class="hero-profil">
+    <h1><i class="ti ti-building-community"></i> Profil & Informasi Detail Desa Gunungwangi</h1>
+    <p>Kecamatan Argapura, Kabupaten Majalengka, Provinsi Jawa Barat · Desa Digital Lereng Gunung Ciremai</p>
+  </div>
 
   <div class="profil-container">
+    <!-- Ringkasan Live -->
+    <div class="stats-strip">
+      <div class="stat-box"><div class="val" id="statPenduduk">...</div><div class="lbl">Total Penduduk Terdata</div></div>
+      <div class="stat-box"><div class="val" id="statKK">...</div><div class="lbl">Kepala Keluarga (KK)</div></div>
+      <div class="stat-box"><div class="val">6 RW / 24 RT</div><div class="lbl">Wilayah Administrasi (± 850 Ha)</div></div>
+      <div class="stat-box"><div class="val" id="statUmkm">...</div><div class="lbl">Pelaku UMKM Terdata</div></div>
+    </div>
+
+    <!-- Identitas & Batas Wilayah -->
+    <div class="profil-card">
+      <div class="profil-card-header"><i class="ti ti-info-circle"></i> Identitas & Batas Wilayah Administratif</div>
+      <div class="profil-card-body">
+        <div class="info-grid-2">
+          <table class="info-table">
+            <tr><td>Nama Desa</td><td><strong>Desa Gunungwangi</strong></td></tr>
+            <tr><td>Kecamatan / Kabupaten</td><td>Argapura, Majalengka</td></tr>
+            <tr><td>Provinsi & Kode Pos</td><td>Jawa Barat · 45462</td></tr>
+            <tr><td>Luas Wilayah</td><td>± 850 Ha</td></tr>
+            <tr><td>Ketinggian & Suhu</td><td>800 – 1.200 mdpl (18°C – 24°C)</td></tr>
+            <tr><td>Status Desa</td><td><strong style="color:var(--primary)">Desa Maju (Desa Digital)</strong></td></tr>
+            <tr><td>Kepala Desa</td><td><strong style="color:var(--primary)">TATA WIHARTA</strong></td></tr>
+          </table>
+          <div>
+            <h3><i class="ti ti-map-pin"></i> Batas Wilayah Desa</h3>
+            <table class="info-table">
+              <tr><td>Sebelah Utara</td><td>Desa Sukasari Kidul & Lereng Gunung Ciremai</td></tr>
+              <tr><td>Sebelah Selatan</td><td>Desa Sagara & Wilayah Kecamatan Argapura</td></tr>
+              <tr><td>Sebelah Timur</td><td>Kawasan Taman Nasional Gunung Ciremai (TNGC)</td></tr>
+              <tr><td>Sebelah Barat</td><td>Desa Cibunut & Desa Tejamulya</td></tr>
+            </table>
+            <h3><i class="ti ti-clock"></i> Jam Operasional Pelayanan</h3>
+            <div style="font-size:.88rem;color:var(--text-secondary)">
+              <div>• <strong>Kantor Desa:</strong> Senin–Kamis 08.00–15.00 WIB | Jumat 08.00–11.30 WIB</div>
+              <div>• <strong>Portal Digital & Chatbot WA Center:</strong> Aktif 24 Jam / 7 Hari</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pembagian Wilayah Dusun/Blok -->
+    <div class="profil-card">
+      <div class="profil-card-header"><i class="ti ti-map-2"></i> Pembagian Wilayah Dusun / Blok</div>
+      <div class="profil-card-body">
+        <div class="dusun-grid" id="dusunGrid"></div>
+      </div>
+    </div>
+
+    <!-- Sarana & Prasarana -->
+    <div class="profil-card">
+      <div class="profil-card-header"><i class="ti ti-building-store"></i> Sarana, Prasarana & Layanan Digital</div>
+      <div class="profil-card-body">
+        <div class="sarana-grid" id="saranaGrid"></div>
+        <div class="wa-box" style="margin-top:1.25rem">
+          <div>
+            <strong style="color:#166534;display:block;font-size:.95rem"><i class="ti ti-brand-whatsapp"></i> WA Center Resmi Desa Gunungwangi (0852-9454-4063)</strong>
+            <span style="font-size:.85rem;color:#15803d">Konsultasi layanan surat, informasi bansos, pengaduan warga, serta kemitraan potensi desa & BUMDes.</span>
+          </div>
+          <a href="https://wa.me/6285294544063?text=Halo%20WA%20Center%20Desa%20Gunungwangi%2C%20saya%20ingin%20mendapatkan%20informasi%20layanan%20desa." target="_blank" rel="noopener">
+            <i class="ti ti-brand-whatsapp"></i> Hubungi WA Center
+          </a>
+        </div>
+      </div>
+    </div>
+
     <!-- Sejarah -->
     <div class="profil-card">
       <div class="profil-card-header"><i class="ti ti-history"></i> Sejarah Desa</div>
       <div class="profil-card-body">
-        <p>Desa Gunungwangi merupakan salah satu desa yang terletak di wilayah Kecamatan Argapura, Kabupaten Majalengka, Provinsi Jawa Barat. Desa ini berada di kaki Gunung Ciremai dengan ketinggian sekitar 800-1200 meter di atas permukaan laut.</p>
-        <p style="margin-top:1rem">Nama "Gunungwangi" berasal dari bahasa Sunda yang berarti "Gunung yang Harum", merujuk pada keindahan alam dan udara sejuk pegunungan yang menjadi ciri khas wilayah ini. Desa ini memiliki sejarah panjang sebagai daerah pertanian yang subur, terutama untuk tanaman hortikultura seperti sayur-mayur dan buah-buahan.</p>
-        <p style="margin-top:1rem">Secara administratif, Desa Gunungwangi terdiri dari beberapa dusun yang tersebar di wilayah perbukitan. Masyarakatnya yang mayoritas bermata pencaharian sebagai petani hidup dengan menjunjung tinggi nilai-nilai gotong royong dan kearifan lokal.</p>
+        <p>Desa Gunungwangi merupakan salah satu desa yang terletak di wilayah Kecamatan Argapura, Kabupaten Majalengka, Provinsi Jawa Barat. Desa ini berada di kaki Gunung Ciremai dengan ketinggian sekitar 800–1.200 meter di atas permukaan laut.</p>
+        <p style="margin-top:1rem">Nama "Gunungwangi" berasal dari bahasa Sunda yang berarti "Gunung yang Harum", merujuk pada keindahan alam dan udara sejuk pegunungan yang menjadi ciri khas wilayah ini. Desa ini memiliki sejarah panjang sebagai daerah pertanian yang subur, terutama untuk tanaman perkebunan kopi dan hortikultura.</p>
+        <p style="margin-top:1rem">Dalam transformasi menuju <strong>Desa Digital</strong>, Pemerintah Desa Gunungwangi mengintegrasikan layanan administrasi kependudukan, pengajuan e-Surat, transparansi APBDes & Bansos, Bank Sampah Digital, Musyawarah Desa online, serta WA Center & Chatbot untuk pelayanan publik yang cepat dan transparan.</p>
       </div>
     </div>
 
@@ -54,15 +160,15 @@
       <div class="profil-card-header"><i class="ti ti-target"></i> Visi dan Misi</div>
       <div class="profil-card-body">
         <h3>Visi</h3>
-        <div class="visi-box">"Terwujudnya Desa Gunungwangi yang Maju, Mandiri, Sejahtera, dan Berbudaya Berbasis Pertanian dan Pariwisata"</div>
+        <div class="visi-box">"Terwujudnya Desa Gunungwangi yang Maju, Mandiri, Sejahtera, dan Berbudaya Berbasis Pertanian, Pariwisata, dan Digitalisasi Layanan"</div>
         <h3>Misi</h3>
         <ol class="misi-list">
-          <li>Meningkatkan kualitas pelayanan publik dan tata kelola pemerintahan desa yang transparan dan akuntabel.</li>
+          <li>Meningkatkan kualitas pelayanan publik dan tata kelola pemerintahan desa yang transparan, digital, dan akuntabel.</li>
           <li>Membangun infrastruktur desa yang berkualitas untuk menunjang aktivitas ekonomi dan sosial masyarakat.</li>
-          <li>Mengembangkan potensi pertanian dan pariwisata desa sebagai sumber pendapatan utama masyarakat.</li>
-          <li>Meningkatkan kualitas sumber daya manusia melalui pendidikan, kesehatan, dan pelatihan keterampilan.</li>
-          <li>Melestarikan nilai-nilai budaya dan kearifan lokal sebagai identitas desa.</li>
-          <li>Mendorong pemberdayaan masyarakat dan kemandirian ekonomi melalui BUMDes dan UMKM.</li>
+          <li>Mengembangkan potensi pertanian kopi, hortikultura, dan ekowisata terasering sebagai sumber pendapatan utama masyarakat.</li>
+          <li>Meningkatkan kualitas sumber daya manusia melalui pendidikan, kesehatan, dan literasi digital warga.</li>
+          <li>Melestarikan nilai-nilai budaya, gotong royong, dan pengelolaan lingkungan berkelanjutan melalui Bank Sampah & Eco Garden.</li>
+          <li>Mendorong pemberdayaan masyarakat dan kemandirian ekonomi melalui BUMDes Saluyu dan UMKM ber-NIB.</li>
         </ol>
       </div>
     </div>
@@ -84,38 +190,55 @@
       </div>
     </div>
 
-    <!-- Galeri -->
+    <!-- Galeri Foto Asli Desa -->
     <div class="profil-card">
-      <div class="profil-card-header"><i class="ti ti-photo"></i> Galeri Desa</div>
+      <div class="profil-card-header"><i class="ti ti-photo"></i> Dokumentasi & Potret Desa Gunungwangi</div>
       <div class="profil-card-body">
         <div class="gallery-grid">
-          <div class="gallery-item"><img src="images/hero-bg.png" alt="Pemandangan Desa"><div class="gallery-caption">Pemandangan Alam Desa Gunungwangi</div></div>
-          <div class="gallery-item"><img src="images/hero-bg.png" alt="Kantor Desa" style="filter:hue-rotate(30deg)"><div class="gallery-caption">Kantor Desa Gunungwangi</div></div>
-          <div class="gallery-item"><img src="images/hero-bg.png" alt="Kegiatan" style="filter:hue-rotate(-20deg) brightness(0.9)"><div class="gallery-caption">Kegiatan Musrenbang Desa</div></div>
-          <div class="gallery-item"><img src="images/hero-bg.png" alt="Pertanian" style="filter:saturate(1.3) brightness(1.1)"><div class="gallery-caption">Area Pertanian Hortikultura</div></div>
-          <div class="gallery-item"><img src="images/hero-bg.png" alt="Infrastruktur" style="filter:hue-rotate(60deg)"><div class="gallery-caption">Pembangunan Jalan Desa</div></div>
-          <div class="gallery-item"><img src="images/hero-bg.png" alt="Budaya" style="filter:hue-rotate(-40deg) saturate(1.2)"><div class="gallery-caption">Kesenian Tradisional Desa</div></div>
+          <div class="gallery-item"><img src="/images/galeri/terasering-gunung.jpeg" alt="Terasering Gunungwangi" loading="lazy"><div class="gallery-caption">Panorama Terasering Lereng Ciremai</div></div>
+          <div class="gallery-item"><img src="/images/galeri/kebun-kopi.jpeg" alt="Kebun Kopi Gunungwangi" loading="lazy"><div class="gallery-caption">Perkebunan Kopi Unggulan Desa</div></div>
+          <div class="gallery-item"><img src="/images/galeri/petani-sawah.jpeg" alt="Pertanian Warga" loading="lazy"><div class="gallery-caption">Aktivitas Pertanian Hortikultura</div></div>
+          <div class="gallery-item"><img src="/images/galeri/suasana-desa.jpeg" alt="Suasana Desa" loading="lazy"><div class="gallery-caption">Suasana Asri Desa Gunungwangi</div></div>
+          <div class="gallery-item"><img src="/images/galeri/kegiatan-desa-1.jpeg" alt="Kegiatan Masyarakat" loading="lazy"><div class="gallery-caption">Pemberdayaan & Kegiatan Warga</div></div>
+          <div class="gallery-item"><img src="/images/galeri/kegiatan-desa-2.jpeg" alt="Gotong Royong" loading="lazy"><div class="gallery-caption">Gotong Royong & Pembangunan Desa</div></div>
         </div>
       </div>
     </div>
-
-    <!-- Gambaran Umum -->
-    <div class="profil-card">
-      <div class="profil-card-header"><i class="ti ti-info-circle"></i> Gambaran Umum</div>
-      <div class="profil-card-body">
-        <table style="width:100%;border-collapse:collapse">
-          <tr style="border-bottom:1px solid var(--border-color)"><td style="padding:.75rem;font-weight:600;width:35%;color:var(--text-secondary)">Nama Desa</td><td style="padding:.75rem">Gunungwangi</td></tr>
-          <tr style="border-bottom:1px solid var(--border-color)"><td style="padding:.75rem;font-weight:600;color:var(--text-secondary)">Kecamatan</td><td style="padding:.75rem">Argapura</td></tr>
-          <tr style="border-bottom:1px solid var(--border-color)"><td style="padding:.75rem;font-weight:600;color:var(--text-secondary)">Kabupaten</td><td style="padding:.75rem">Majalengka</td></tr>
-          <tr style="border-bottom:1px solid var(--border-color)"><td style="padding:.75rem;font-weight:600;color:var(--text-secondary)">Provinsi</td><td style="padding:.75rem">Jawa Barat</td></tr>
-          <tr style="border-bottom:1px solid var(--border-color)"><td style="padding:.75rem;font-weight:600;color:var(--text-secondary)">Kode Pos</td><td style="padding:.75rem">45462</td></tr>
-          <tr style="border-bottom:1px solid var(--border-color)"><td style="padding:.75rem;font-weight:600;color:var(--text-secondary)">Luas Wilayah</td><td style="padding:.75rem">± 850 Ha</td></tr>
-          <tr style="border-bottom:1px solid var(--border-color)"><td style="padding:.75rem;font-weight:600;color:var(--text-secondary)">Ketinggian</td><td style="padding:.75rem">800 - 1.200 mdpl</td></tr>
-          <tr style="border-bottom:1px solid var(--border-color)"><td style="padding:.75rem;font-weight:600;color:var(--text-secondary)">Jumlah RW / RT</td><td style="padding:.75rem">6 RW / 24 RT</td></tr>
-          <tr><td style="padding:.75rem;font-weight:600;color:var(--text-secondary)">Kepala Desa</td><td style="padding:.75rem;font-weight:600;color:var(--primary)">TATA WIHARTA</td></tr>
-        </table>
-      </div>
-    </div>
   </div>
+
+  <script>
+    async function loadProfilDetail() {
+      try {
+        const res = await fetch('/api/profil-desa');
+        const json = await res.json();
+        if (json.status !== 'success') return;
+        const d = json.data;
+        document.getElementById('statPenduduk').textContent = Number(d.demografi_live.penduduk || 0).toLocaleString('id-ID') + ' Jiwa';
+        document.getElementById('statKK').textContent = Number(d.demografi_live.kk || 0).toLocaleString('id-ID') + ' KK';
+        document.getElementById('statUmkm').textContent = Number(d.demografi_live.umkm || 0).toLocaleString('id-ID') + ' UMKM';
+
+        document.getElementById('dusunGrid').innerHTML = (d.pembagian_wilayah || []).map(w => `
+          <div class="dusun-item">
+            <strong>${w.nama}</strong>
+            <span class="rw-tag">${w.rw}</span>
+            <p>${w.fokus}</p>
+          </div>
+        `).join('');
+
+        document.getElementById('saranaGrid').innerHTML = (d.sarana_prasarana || []).map(s => `
+          <div class="sarana-card">
+            <div class="sarana-icon"><i class="ti ${s.icon}"></i></div>
+            <div>
+              <strong style="display:block;color:var(--text-heading);margin-bottom:.2rem">${s.kategori}</strong>
+              <span style="font-size:.85rem;color:var(--text-secondary)">${s.detail}</span>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    loadProfilDetail();
+  </script>
 </body>
 </html>

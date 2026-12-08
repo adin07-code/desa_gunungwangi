@@ -39,31 +39,80 @@
 </head>
 <body>
 
-  <!-- WHATSAPP WIDGET -->
-  <div id="wa-widget" style="position: fixed; bottom: 6rem; right: 2rem; z-index: 1000; display: flex; flex-direction: column; align-items: flex-end;">
-    <!-- Form Window -->
-    <div id="waWindow" style="display: none; width: 320px; background: var(--bg-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); overflow: hidden; margin-bottom: 1rem; border: 1px solid var(--border-color); flex-direction: column;">
-      <div style="background: #25D366; padding: 1rem; color: white; display: flex; justify-content: space-between; align-items: center;">
-        <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 600;">
-          <i class="ti ti-brand-whatsapp" style="font-size: 1.25rem;"></i> Hubungi via WhatsApp
+  <!-- WA CENTER & CHATBOT ASISTEN DESA DIGITAL -->
+  <div id="wa-widget" style="position: fixed; bottom: 5.5rem; right: 1.75rem; z-index: 1000; display: flex; flex-direction: column; align-items: flex-end;">
+    <div id="waWindow" style="display: none; width: 355px; max-width: calc(100vw - 2rem); background: var(--bg-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); overflow: hidden; margin-bottom: 0.85rem; border: 1px solid var(--border-color); flex-direction: column;">
+      <!-- Header -->
+      <div style="background: linear-gradient(135deg, #0f766e, #15803d); padding: 0.85rem 1rem; color: white; display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 0.55rem;">
+          <div style="width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.15rem;">
+            <i class="ti ti-brand-whatsapp"></i>
+          </div>
+          <div>
+            <div style="font-weight: 700; font-size: 0.92rem; line-height: 1.2;">WA Center & Chatbot Desa</div>
+            <div style="font-size: 0.72rem; opacity: 0.9;">Asisten Digital 24/7 · 0852-9454-4063</div>
+          </div>
         </div>
-        <button onclick="toggleWA()" style="background: none; border: none; color: white; cursor: pointer;"><i class="ti ti-x"></i></button>
+        <button onclick="toggleWA()" aria-label="Tutup" style="background: none; border: none; color: white; cursor: pointer; font-size: 1.1rem;"><i class="ti ti-x"></i></button>
       </div>
-      <div style="padding: 1rem; background: var(--bg-page);">
-        <p style="font-size: 0.9rem; margin-bottom: 1rem; color: var(--text-secondary);">Silakan isi form di bawah ini untuk memulai obrolan dengan kami.</p>
-        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-          <input type="text" id="waName" placeholder="Nama Anda" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-card); color: var(--text-primary); font-family: var(--font-body); outline: none;">
-          <textarea id="waMessage" placeholder="Pesan Anda..." rows="3" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-card); color: var(--text-primary); font-family: var(--font-body); resize: none; outline: none;"></textarea>
-          <button onclick="sendWA()" style="width: 100%; padding: 0.75rem; background: #25D366; color: white; border: none; border-radius: var(--radius-md); font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.5rem;">
-            <i class="ti ti-send"></i> Kirim Pesan
+
+      <!-- Mode Tabs -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-page); border-bottom: 1px solid var(--border-color);">
+        <button id="tabBtnBot" type="button" onclick="switchWaTab('bot')" style="padding: 0.6rem; border: none; background: var(--bg-card); color: var(--primary); font-weight: 700; font-size: 0.8rem; cursor: pointer; border-bottom: 2px solid var(--primary); display: flex; align-items: center; justify-content: center; gap: 0.35rem;">
+          <i class="ti ti-message-dots"></i> Chatbot 24/7
+        </button>
+        <button id="tabBtnWa" type="button" onclick="switchWaTab('wa')" style="padding: 0.6rem; border: none; background: transparent; color: var(--text-secondary); font-weight: 600; font-size: 0.8rem; cursor: pointer; border-bottom: 2px solid transparent; display: flex; align-items: center; justify-content: center; gap: 0.35rem;">
+          <i class="ti ti-brand-whatsapp"></i> WA Center Resmi
+        </button>
+      </div>
+
+      <!-- TAB 1: CHATBOT -->
+      <div id="waTabBot" style="display: flex; flex-direction: column;">
+        <div id="chatMessages" style="height: 255px; overflow-y: auto; padding: 0.85rem; background: var(--bg-page); display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.83rem;">
+          <div style="align-self: flex-start; max-width: 90%; background: var(--bg-card); border: 1px solid var(--border-color); padding: 0.65rem 0.8rem; border-radius: 0.75rem 0.75rem 0.75rem 0.2rem; color: var(--text-primary); line-height: 1.5;">
+            Halo! Saya <strong>Asisten Virtual Desa Digital Gunungwangi</strong>.<br>
+            Ketik pertanyaan Anda, kode resi (misal <code>SRT--1</code>), atau <strong>16 digit NIK</strong> untuk cek Bansos, atau pilih topik cepat di bawah:
+          </div>
+        </div>
+        <div id="chatChips" style="display: flex; gap: 0.35rem; flex-wrap: wrap; padding: 0.5rem 0.75rem; background: var(--bg-card); border-top: 1px solid var(--border-color);">
+          <button type="button" onclick="sendChatMessage('Syarat buat surat')" class="chat-chip">Syarat Surat</button>
+          <button type="button" onclick="sendChatMessage('Potensi Desa')" class="chat-chip">Potensi Desa</button>
+          <button type="button" onclick="sendChatMessage('Info Bansos')" class="chat-chip">Info Bansos</button>
+          <button type="button" onclick="sendChatMessage('Statistik Penduduk')" class="chat-chip">Penduduk</button>
+          <button type="button" onclick="sendChatMessage('Jam layanan kantor')" class="chat-chip">Jam Kantor</button>
+        </div>
+        <div style="display: flex; gap: 0.45rem; padding: 0.65rem 0.75rem; background: var(--bg-card); border-top: 1px solid var(--border-color);">
+          <input type="text" id="chatInput" placeholder="Ketik pesan / SRT--1 / NIK..." onkeydown="if(event.key==='Enter')sendChatMessage()" style="flex: 1; padding: 0.55rem 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-page); color: var(--text-primary); font-family: var(--font-body); font-size: 0.83rem; outline: none;">
+          <button type="button" onclick="sendChatMessage()" aria-label="Kirim" style="padding: 0 0.85rem; background: var(--primary); color: white; border: none; border-radius: var(--radius-md); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+            <i class="ti ti-send"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 2: WA CENTER DIRECT -->
+      <div id="waTabWa" style="display: none; padding: 1rem; background: var(--bg-page);">
+        <p style="font-size: 0.82rem; margin-bottom: 0.75rem; color: var(--text-secondary); line-height: 1.45;">Terhubung langsung dengan petugas <strong>WA Center Desa Gunungwangi</strong> (Senin–Jumat jam kerja).</p>
+        <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+          <select id="waCategory" style="width: 100%; padding: 0.65rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-card); color: var(--text-primary); font-family: var(--font-body); font-size: 0.84rem;">
+            <option value="Layanan e-Surat">Layanan Administrasi & e-Surat</option>
+            <option value="Pengaduan Warga">Pengaduan / Aspirasi Warga</option>
+            <option value="Informasi Bansos">Informasi & Verifikasi Bansos</option>
+            <option value="Potensi Desa & BUMDes">Kemitraan Potensi Desa / UMKM / BUMDes</option>
+            <option value="Informasi Umum">Informasi Umum Desa</option>
+          </select>
+          <input type="text" id="waName" placeholder="Nama Lengkap Anda" style="width: 100%; padding: 0.65rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-card); color: var(--text-primary); font-family: var(--font-body); font-size: 0.84rem; outline: none;">
+          <textarea id="waMessage" placeholder="Tulis keperluan atau pertanyaan Anda..." rows="3" style="width: 100%; padding: 0.65rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-card); color: var(--text-primary); font-family: var(--font-body); font-size: 0.84rem; resize: none; outline: none;"></textarea>
+          <button type="button" onclick="sendWA()" style="width: 100%; padding: 0.7rem; background: #25D366; color: white; border: none; border-radius: var(--radius-md); font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.45rem;">
+            <i class="ti ti-brand-whatsapp"></i> Lanjut ke WhatsApp Petugas
           </button>
         </div>
       </div>
     </div>
-    
+
     <!-- Floating Button -->
-    <button onclick="toggleWA()" style="width: 60px; height: 60px; border-radius: 50%; background: #25D366; color: white; border: none; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); font-size: 2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.3s;">
+    <button onclick="toggleWA()" title="Buka WA Center & Chatbot Desa 24/7" style="position: relative; width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #25D366, #0f766e); color: white; border: none; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45); font-size: 1.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.25s;">
       <i class="ti ti-brand-whatsapp"></i>
+      <span style="position: absolute; top: 2px; right: 2px; width: 13px; height: 13px; border-radius: 50%; background: #facc15; border: 2px solid #fff;"></span>
     </button>
   </div>
 
@@ -90,6 +139,7 @@
             <li class="nav-dropdown-item"><a href="/profil" class="nav-dropdown-link">Sejarah & Visi Misi</a></li>
             <li class="nav-dropdown-item"><a href="/profil" class="nav-dropdown-link">Struktur Organisasi</a></li>
             <li class="nav-dropdown-item"><a href="/profil" class="nav-dropdown-link">Gambaran Umum Desa</a></li>
+            <li class="nav-dropdown-item"><a href="/potensi" class="nav-dropdown-link">Potensi Desa</a></li>
             <li class="nav-dropdown-item"><a href="/idm" class="nav-dropdown-link">Status IDM Desa</a></li>
           </ul>
         </li>
@@ -99,6 +149,7 @@
             <li class="nav-dropdown-item"><a href="/penduduk" class="nav-dropdown-link">Data Penduduk</a></li>
             <li class="nav-dropdown-item"><a href="/dashboard" class="nav-dropdown-link">Dashboard Statistik</a></li>
             <li class="nav-dropdown-item"><a href="/apbdes" class="nav-dropdown-link">APBDesa</a></li>
+            <li class="nav-dropdown-item"><a href="/potensi" class="nav-dropdown-link">Potensi Unggulan Desa</a></li>
             <li class="nav-dropdown-item"><a href="/idm" class="nav-dropdown-link">Infografis IDM</a></li>
           </ul>
         </li>
@@ -157,7 +208,7 @@
       <li class="mobile-nav-item"><a href="/" class="mobile-nav-link"><span><i class="ti ti-home" style="margin-right:0.5rem"></i> Beranda</span></a></li>
       <li class="mobile-nav-item">
         <a class="mobile-nav-link" data-toggle="mobileSubProfil"><span><i class="ti ti-building-community" style="margin-right:0.5rem"></i> Profil Desa</span><i class="ti ti-chevron-down chevron"></i></a>
-        <div class="mobile-subnav" id="mobileSubProfil"><a href="/profil">Profil Desa</a><a href="/idm">Status IDM</a></div>
+        <div class="mobile-subnav" id="mobileSubProfil"><a href="/profil">Profil Desa</a><a href="/potensi">Potensi Desa</a><a href="/idm">Status IDM</a></div>
       </li>
       <li class="mobile-nav-item">
         <a class="mobile-nav-link" data-toggle="mobileSubData"><span><i class="ti ti-database" style="margin-right:0.5rem"></i> Data dan Informasi</span><i class="ti ti-chevron-down chevron"></i></a>
@@ -375,10 +426,10 @@
               <img src="images/hero-bg.png" alt="Pemandangan Desa Gunungwangi">
             </div>
             <div class="slider-slide">
-              <img src="images/hero-bg.png" alt="Aktivitas Desa" style="filter: hue-rotate(30deg) brightness(1.1);">
+              <img src="images/galeri/terasering-gunung.jpeg" alt="Terasering Desa Gunungwangi">
             </div>
             <div class="slider-slide">
-              <img src="images/hero-bg.png" alt="Alam Desa Gunungwangi" style="filter: hue-rotate(-20deg) saturate(1.2);">
+              <img src="images/galeri/kebun-kopi.jpeg" alt="Kebun Kopi Desa Gunungwangi">
             </div>
           </div>
           <div class="slider-arrows">
@@ -404,7 +455,7 @@
         <h2 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-heading); display: flex; align-items: center; gap: 0.5rem;">
           <i class="ti ti-search" style="color: var(--primary);"></i> Lacak Layanan Mandiri
         </h2>
-        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">Cek status permohonan surat atau pengaduan Anda secara real-time. (Contoh Resi: SRT-2026-001 atau PGD-2026-001)</p>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">Cek status permohonan surat atau pengaduan Anda secara real-time. (Contoh Resi: SRT--1)</p>
         
         <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem;">
           <input type="text" id="trackInput" placeholder="Masukkan Nomor Resi..." style="flex: 1; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-page); color: var(--text-primary); font-family: var(--font-body);">
@@ -717,6 +768,54 @@
     </aside>
   </div>
 
+  <!-- ========== EKOSISTEM DESA DIGITAL & POTENSI UNGGULAN ========== -->
+  <section class="digital-hub-section animate-on-scroll" style="max-width: var(--container-max); margin: 0 auto 2.5rem; padding: 0 1rem;">
+    <!-- Ekosistem Desa Digital -->
+    <div style="background: linear-gradient(135deg, #0f172a 0%, #155e75 60%, #0d9488 100%); border-radius: var(--radius-xl); padding: 1.75rem; color: #fff; box-shadow: var(--shadow-lg); margin-bottom: 2rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
+        <div>
+          <span style="display: inline-block; background: rgba(255,255,255,0.16); padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.4px; margin-bottom: 0.4rem;">DESA DIGITAL GUNUNGWANGI</span>
+          <h2 style="font-family: var(--font-heading); font-size: 1.45rem; font-weight: 800; color: #fff; margin: 0;">Transaksi Layanan, Transparansi & WA Center Terintegrasi</h2>
+        </div>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <a href="/surat" style="background: #fff; color: #0f172a; padding: 0.6rem 1rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;"><i class="ti ti-file-plus"></i> Ajukan e-Surat</a>
+          <button type="button" onclick="openChatbotFromHub()" style="background: #25D366; color: #fff; border: none; padding: 0.6rem 1rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;"><i class="ti ti-brand-whatsapp"></i> Tanya Chatbot 24/7</button>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.85rem;">
+        <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-md); padding: 0.9rem;">
+          <div style="font-size: 0.76rem; opacity: 0.85;"><i class="ti ti-users"></i> Penduduk Terdata</div>
+          <div id="hubPenduduk" style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; margin-top: 0.2rem;">...</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-md); padding: 0.9rem;">
+          <div style="font-size: 0.76rem; opacity: 0.85;"><i class="ti ti-file-text"></i> Transaksi e-Surat</div>
+          <div id="hubSurat" style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; margin-top: 0.2rem;">...</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-md); padding: 0.9rem;">
+          <div style="font-size: 0.76rem; opacity: 0.85;"><i class="ti ti-shopping-bag"></i> Pelaku UMKM</div>
+          <div id="hubUmkm" style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; margin-top: 0.2rem;">...</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-md); padding: 0.9rem;">
+          <div style="font-size: 0.76rem; opacity: 0.85;"><i class="ti ti-recycle"></i> Nasabah Bank Sampah</div>
+          <div id="hubNasabah" style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; margin-top: 0.2rem;">...</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-md); padding: 0.9rem;">
+          <div style="font-size: 0.76rem; opacity: 0.85;"><i class="ti ti-brand-whatsapp"></i> WA Center & Chatbot</div>
+          <div style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; margin-top: 0.2rem;">Aktif 24/7</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Potensi Unggulan Desa -->
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+        <h2 class="section-heading" style="margin-bottom: 0;"><i class="ti ti-leaf icon"></i> Potensi Unggulan Desa Gunungwangi</h2>
+        <a href="/potensi" style="color: var(--primary); font-weight: 700; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;">Lihat Semua Potensi <i class="ti ti-arrow-right"></i></a>
+      </div>
+      <div id="homePotensiGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.15rem;"></div>
+    </div>
+  </section>
+
   <!-- ========== APARATUR DESA ========== -->
   <section class="aparatur-section animate-on-scroll">
     <div class="aparatur-wrapper">
@@ -922,47 +1021,165 @@
   </script>
   <style>
     @keyframes spin { 100% { transform: rotate(360deg); } }
-    #chatbot button:hover { transform: scale(1.05); }
+    .chat-chip { padding: 0.28rem 0.6rem; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-page); color: var(--text-primary); font-size: 0.73rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .chat-chip:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .bot-link-btn { display: inline-flex; align-items: center; gap: 0.25rem; margin: 0.35rem 0.35rem 0 0; padding: 0.3rem 0.6rem; border-radius: 6px; background: var(--primary); color: #fff; font-size: 0.74rem; font-weight: 600; text-decoration: none; }
+    .bot-link-btn.wa { background: #25D366; }
   </style>
 
-  <!-- WhatsApp Widget Script -->
+  <!-- WA Center, Chatbot & Desa Digital Hub Script -->
   <script>
     function toggleWA() {
       const waWin = document.getElementById('waWindow');
       waWin.style.display = waWin.style.display === 'none' || waWin.style.display === '' ? 'flex' : 'none';
     }
 
+    function openChatbotFromHub() {
+      const waWin = document.getElementById('waWindow');
+      waWin.style.display = 'flex';
+      switchWaTab('bot');
+      document.getElementById('chatInput').focus();
+    }
+
+    function switchWaTab(tab) {
+      const botPane = document.getElementById('waTabBot');
+      const waPane = document.getElementById('waTabWa');
+      const btnBot = document.getElementById('tabBtnBot');
+      const btnWa = document.getElementById('tabBtnWa');
+      if (tab === 'bot') {
+        botPane.style.display = 'flex';
+        waPane.style.display = 'none';
+        btnBot.style.background = 'var(--bg-card)';
+        btnBot.style.color = 'var(--primary)';
+        btnBot.style.borderBottomColor = 'var(--primary)';
+        btnWa.style.background = 'transparent';
+        btnWa.style.color = 'var(--text-secondary)';
+        btnWa.style.borderBottomColor = 'transparent';
+      } else {
+        botPane.style.display = 'none';
+        waPane.style.display = 'block';
+        btnWa.style.background = 'var(--bg-card)';
+        btnWa.style.color = '#15803d';
+        btnWa.style.borderBottomColor = '#25D366';
+        btnBot.style.background = 'transparent';
+        btnBot.style.color = 'var(--text-secondary)';
+        btnBot.style.borderBottomColor = 'transparent';
+      }
+    }
+
+    function formatBotMarkdown(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`(.*?)`/g, '<code>$1</code>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function appendChatBubble(html, isUser) {
+      const box = document.getElementById('chatMessages');
+      const el = document.createElement('div');
+      el.style.maxWidth = '90%';
+      el.style.padding = '0.6rem 0.8rem';
+      el.style.lineHeight = '1.5';
+      if (isUser) {
+        el.style.alignSelf = 'flex-end';
+        el.style.background = 'var(--primary)';
+        el.style.color = '#fff';
+        el.style.borderRadius = '0.75rem 0.75rem 0.2rem 0.75rem';
+      } else {
+        el.style.alignSelf = 'flex-start';
+        el.style.background = 'var(--bg-card)';
+        el.style.color = 'var(--text-primary)';
+        el.style.border = '1px solid var(--border-color)';
+        el.style.borderRadius = '0.75rem 0.75rem 0.75rem 0.2rem';
+      }
+      el.innerHTML = html;
+      box.appendChild(el);
+      box.scrollTop = box.scrollHeight;
+      return el;
+    }
+
+    async function sendChatMessage(preset) {
+      const input = document.getElementById('chatInput');
+      const msg = (preset || input.value).trim();
+      if (!msg) return;
+      input.value = '';
+      appendChatBubble(formatBotMarkdown(msg), true);
+      const loadingEl = appendChatBubble('<i class="ti ti-loader" style="animation:spin 1s linear infinite"></i> Memeriksa data desa...', false);
+
+      try {
+        const res = await fetch('/api/chatbot', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: msg })
+        });
+        const json = await res.json();
+        if (json.status === 'success' && json.data) {
+          const linksHtml = (json.data.links || []).map(l =>
+            `<a class="bot-link-btn ${l.external ? 'wa' : ''}" href="${l.url}" ${l.external ? 'target="_blank" rel="noopener"' : ''}>${l.label}</a>`
+          ).join('');
+          loadingEl.innerHTML = formatBotMarkdown(json.data.reply) + (linksHtml ? `<div style="margin-top:0.35rem">${linksHtml}</div>` : '');
+          if (json.data.suggestions && json.data.suggestions.length) {
+            document.getElementById('chatChips').innerHTML = json.data.suggestions.map(s =>
+              `<button type="button" onclick="sendChatMessage('${s.replace(/'/g, "\\'")}')" class="chat-chip">${s}</button>`
+            ).join('');
+          }
+        } else {
+          loadingEl.textContent = json.message || 'Maaf, asisten sedang sibuk.';
+        }
+      } catch {
+        loadingEl.textContent = 'Gagal terhubung ke server chatbot. Silakan gunakan tab WA Center Resmi.';
+      }
+      const box = document.getElementById('chatMessages');
+      box.scrollTop = box.scrollHeight;
+    }
+
     function sendWA() {
+      const category = document.getElementById('waCategory').value;
       const name = document.getElementById('waName').value.trim();
       const message = document.getElementById('waMessage').value.trim();
-      
-      if (!name) {
-        alert('Mohon isi Nama Anda terlebih dahulu.');
-        return;
-      }
-      
-      if (!message) {
-        alert('Mohon isi Pesan Anda terlebih dahulu.');
-        return;
-      }
+      if (!name) { alert('Mohon isi Nama Anda terlebih dahulu.'); return; }
+      if (!message) { alert('Mohon isi Pesan Anda terlebih dahulu.'); return; }
 
-      // Nomor WhatsApp tujuan (gunakan kode negara tanpa tanda +)
       const waNumber = '6285294544063';
-      
-      // Format pesan
-      const waText = `Halo Desa Gunungwangi, saya ${name}.\n\n${message}`;
-      
-      // Buat link WA
-      const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
-      
-      // Buka tab baru
-      window.open(waLink, '_blank');
-      
-      // Tutup widget dan reset form
+      const waText = `Halo WA Center Desa Gunungwangi,\nKategori: *${category}*\nNama: ${name}\n\nPesan:\n${message}`;
+      window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`, '_blank');
       toggleWA();
       document.getElementById('waName').value = '';
       document.getElementById('waMessage').value = '';
     }
+
+    // Load Live Desa Digital Hub & Potensi Showcase
+    (async function loadDesaDigitalHub() {
+      try {
+        const [sumRes, potRes] = await Promise.all([fetch('/api/layanan/summary'), fetch('/api/potensi')]);
+        const sum = await sumRes.json();
+        const pot = await potRes.json();
+        if (sum.status === 'success') {
+          const d = sum.data;
+          document.getElementById('hubPenduduk').textContent = Number(d.penduduk.total || 0).toLocaleString('id-ID') + ' Jiwa';
+          document.getElementById('hubSurat').textContent = Number(d.surat.total || 0).toLocaleString('id-ID') + ' Resi';
+          document.getElementById('hubUmkm').textContent = Number(d.umkm.total || 0).toLocaleString('id-ID') + ' Usaha';
+          document.getElementById('hubNasabah').textContent = Number(d.bank_sampah.nasabah || 0).toLocaleString('id-ID');
+        }
+        if (pot.status === 'success') {
+          const items = (pot.data.potensi || []).slice(0, 4);
+          document.getElementById('homePotensiGrid').innerHTML = items.map(item => `
+            <a href="/potensi" style="background: var(--bg-card); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--border-color); text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform 0.25s;">
+              <div style="aspect-ratio: 16/10; overflow: hidden; position: relative;">
+                <img src="${item.gambar}" alt="${item.judul}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
+                <span style="position: absolute; top: 0.6rem; left: 0.6rem; background: rgba(15,23,42,0.8); color: #fff; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600;">${item.kategori}</span>
+              </div>
+              <div style="padding: 1rem; flex: 1; display: flex; flex-direction: column;">
+                <div style="font-family: var(--font-heading); font-weight: 700; font-size: 0.95rem; color: var(--text-heading); margin-bottom: 0.35rem;">${item.judul}</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; flex: 1;">${item.ringkasan}</div>
+                <div style="margin-top: 0.65rem; font-size: 0.76rem; font-weight: 700; color: var(--primary);"><i class="ti ti-map-pin"></i> ${item.highlight}</div>
+              </div>
+            </a>
+          `).join('');
+        }
+      } catch (e) { console.error('Hub load error:', e); }
+    })();
   </script>
 </body>
 </html>
