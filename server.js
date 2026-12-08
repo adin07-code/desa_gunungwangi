@@ -16,6 +16,7 @@ const viewRoutes = require('./routes/views');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+app.set('trust proxy', 1);
 
 // =====================================================
 // Live Reload (Development Only)
@@ -63,8 +64,17 @@ app.use(session({
   secret: process.env.SESSION_SECRET || 'desa-gunungwangi-secret-2026',
   resave: false,
   saveUninitialized: false,
-  cookie: { maxAge: 24 * 60 * 60 * 1000 } // 24 hours
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    maxAge: 24 * 60 * 60 * 1000 // 24 hours
+  }
 }));
+
+// Health check endpoint untuk platform hosting (Railway / Render / VPS)
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok', uptime: Math.floor(process.uptime()) });
+});
 
 // Cache immutable untuk aset vendor lokal (icon webfont, dsb.) agar tampil instan
 app.use('/vendor', express.static(path.join(__dirname, 'public', 'vendor'), {
