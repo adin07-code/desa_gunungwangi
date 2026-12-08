@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Penduduk - Desa Gunungwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css?v=3">
+  
+  <!-- DataTables CSS -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+  <link rel="stylesheet" href="css/style.css?v=1.1">
+  
+  <style>
+    body { background: var(--bg-page); }
+    .admin-bar { background: linear-gradient(135deg, #0f172a, #1e293b); padding: 0.75rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+    .admin-bar a, .admin-bar span { color: white; text-decoration: none; font-size: 0.875rem; display: flex; align-items: center; gap: 0.5rem; }
+    .admin-bar .brand { font-family: var(--font-heading); font-weight: 700; }
+    .admin-bar .links { display: flex; gap: 1rem; }
+    .admin-bar .links a { padding: 0.35rem 0.6rem; border-radius: var(--radius-sm); transition: var(--transition); color: rgba(255,255,255,0.8); }
+    .admin-bar .links a:hover, .admin-bar .links a.active { background: rgba(255,255,255,0.1); color: white; }
+    .btn-logout { background: rgba(239,68,68,0.2); color: #fca5a5; border: none; padding: 0.35rem 0.75rem; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.85rem; transition: var(--transition); }
+    .btn-logout:hover { background: #ef4444; color: white; }
+    
+    .admin-container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .admin-header h1 { font-family: var(--font-heading); font-size: 1.5rem; color: var(--text-heading); display: flex; align-items: center; gap: 0.5rem; }
+    
+    .card { background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 1.5rem; }
+    
+    /* DataTables Overrides */
+    .dataTables_wrapper .dataTables_filter input { border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.4rem 0.75rem; font-family: var(--font-body); }
+    .dataTables_wrapper .dataTables_length select { border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.25rem; }
+    table.dataTable.no-footer { border-bottom: 1px solid var(--border-color); }
+    table.dataTable thead th { border-bottom: 2px solid var(--border-color); font-family: var(--font-heading); font-weight: 600; color: var(--text-heading); background: var(--bg-page); }
+    table.dataTable tbody td { border-bottom: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-primary); padding: 0.75rem; }
+    
+  </style>
+</head>
+<body>
+  <div class="admin-bar">
+    <a href="/" class="brand"><i class="ti ti-building-community"></i> Admin Panel - Desa Gunungwangi</a>
+    <div class="links">
+      <a href="/"><i class="ti ti-home"></i> Beranda</a>
+      <a href="/admin-berita"><i class="ti ti-news"></i> Berita</a>
+      <a href="/admin-penduduk" class="active"><i class="ti ti-users"></i> Penduduk</a>
+      <a href="/dashboard"><i class="ti ti-chart-bar"></i> Dashboard</a>
+      <button class="btn-logout" onclick="doLogout()"><i class="ti ti-logout"></i> Logout</button>
+    </div>
+  </div>
+
+  <div class="admin-container">
+    <div class="admin-header">
+      <h1><i class="ti ti-users"></i> Data Kependudukan</h1>
+      <div style="display: flex; gap: 0.5rem;">
+        <a href="/api/penduduk/export" class="btn-excel" style="background: #10b981; color: white; padding: 0.5rem 1rem; border-radius: var(--radius-md); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem;"><i class="ti ti-file-spreadsheet"></i> Export Excel</a>
+        <a href="/api/penduduk/export/csv" class="btn-csv" style="background: #f59e0b; color: white; padding: 0.5rem 1rem; border-radius: var(--radius-md); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem;"><i class="ti ti-file-text"></i> Export CSV</a>
+      </div>
+    </div>
+    
+    <div class="card">
+      <table id="tabelPenduduk" class="display" style="width:100%">
+        <thead>
+          <tr>
+            <th>NIK</th>
+            <th>Nama Lengkap</th>
+            <th>L/P</th>
+            <th>Tempat Lahir</th>
+            <th>Tgl Lahir</th>
+            <th>Agama</th>
+            <th>Status</th>
+            <th>Pekerjaan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Data loaded via Ajax -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- jQuery & DataTables JS -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  
+  <script>
+    $(document).ready(function() {
+      // Inisialisasi DataTables
+      $('#tabelPenduduk').DataTable({
+        "processing": true,
+        "serverSide": false,
+        "ajax": {
+            "url": "/api/penduduk?limit=500", // Fetch top 500
+            "dataSrc": function ( json ) {
+                if(json.status === 'success') {
+                    return json.data;
+                }
+                return [];
+            }
+        },
+        "columns": [
+            { "data": "nik" },
+            { "data": "nama" },
+            { "data": "jk" },
+            { "data": "tempat_lahir" },
+            { "data": "tgl_lahir" },
+            { "data": "agama" },
+            { "data": "status" },
+            { "data": "pekerjaan" }
+        ],
+        "language": {
+            "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/id.json"
+        }
+      });
+    });
+
+    async function doLogout(){
+      await fetch('/api/logout',{method:'POST'});
+      window.location.href='/login';
+    }
+  </script>
+</body>
+</html>

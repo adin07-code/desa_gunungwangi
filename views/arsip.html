@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arsip Desa - Desa Gunungwangi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=1.1">
+
+</head>
+<body>
+  <div class="topbar"><a href="/"><i class="ti ti-arrow-left"></i> Kembali ke Beranda</a></div>
+  <div class="page-hero"><h1><i class="ti ti-archive"></i> Arsip Desa</h1><p>Dokumen Arsip Kewilayahan dan Aset</p></div>
+  <div class="container">
+    <div class="card">
+      <table>
+        <thead><tr><th>Nama Dokumen</th><th>Jenis Arsip</th><th>Tahun</th><th>Akses</th></tr></thead>
+        <tbody id="dataList"></tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    fetch('/api/arsip').then(r=>r.json()).then(d=>{
+      document.getElementById('dataList').innerHTML = d.data.map(i=>`<tr><td>${i.nama}</td><td>${i.jenis}</td><td>${i.tahun}</td><td><a href="#" class="btn-dl" onclick="alert('Arsip ini membutuhkan izin akses khusus dari Pemerintah Desa.')"><i class="ti ti-lock"></i> Ajukan Akses</a></td></tr>`).join('');
+    });
+  </script>
+</body>
+</html>

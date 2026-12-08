@@ -1,0 +1,283 @@
+﻿node.exe : PASS tests/security/security.test.js
+At line:1 char:1
++ & "C:\nvm4w\nodejs/node.exe" "C:\nvm4w\nodejs/node_modules/npm/bin/np ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS tests/security/security.test.js:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  SECURITY TEST: SQL Injection
+    ΓêÜ SEC-SQLI-01: SQL Injection pada login username (104 ms)
+    ΓêÜ SEC-SQLI-02: SQL Injection pada login username (UNION) (16 ms)
+    ΓêÜ SEC-SQLI-03: SQL Injection pada search penduduk (37 ms)
+    ΓêÜ SEC-SQLI-04: SQL Injection pada cek bansos NIK (15 ms)
+    ΓêÜ SEC-SQLI-05: SQL Injection pada track kode surat (18 ms)
+    ΓêÜ SEC-SQLI-06: SQL Injection pada pengaduan ID (14 ms)
+    ΓêÜ SEC-SQLI-07: SQL Injection pada body POST surat (18 ms)
+    ΓêÜ SEC-SQLI-08: SQL Injection pada bank-sampah search (20 ms)
+  SECURITY TEST: XSS (Cross-Site Scripting)
+    ΓêÜ SEC-XSS-01: XSS pada pengaduan isi ΓÇö server tidak crash (16 ms)
+    ΓêÜ SEC-XSS-02: XSS pada surat keperluan ΓÇö server tidak crash (11 ms)
+    ΓêÜ SEC-XSS-03: XSS pada nama pengaduan ΓÇö server tidak crash (14 ms)
+    ΓêÜ SEC-XSS-04: XSS di search parameter penduduk (20 ms)
+  SECURITY TEST: Unauthorized Access Control
+    ΓêÜ SEC-AUTH-01: Akses POST /api/berita tanpa session ΓåÆ ditolak (11 ms)
+    ΓêÜ SEC-AUTH-02: Akses DELETE /api/berita/:id tanpa session ΓåÆ ditolak (8 ms)
+    ΓêÜ SEC-AUTH-03: Akses POST /api/change-password tanpa session ΓåÆ ditolak (10 ms)
+    ΓêÜ SEC-AUTH-04: Akses DELETE /api/penduduk tanpa session ΓåÆ ditolak (10 ms)
+    ΓêÜ SEC-AUTH-05: Akses POST /api/penduduk tanpa session ΓåÆ ditolak (9 ms)
+    ΓêÜ SEC-AUTH-06: Akses admin bank-sampah kategori tanpa session ΓåÆ ditolak (9 ms)
+    ΓêÜ SEC-AUTH-07: Akses admin bansos tanpa session ΓåÆ ditolak (12 ms)
+    ΓêÜ SEC-AUTH-08: Akses berita upload tanpa session ΓåÆ ditolak (9 ms)
+  SECURITY TEST: Rate Limiting
+    ΓêÜ SEC-RATE-01: Rate limiting pada login (>5 request) ΓåÆ 429 (83 ms)
+  SECURITY TEST: Path Traversal
+    ΓêÜ SEC-PATH-01: Path traversal di table name ΓåÆ tidak expose filesystem (30 ms)
+  SECURITY TEST: Credential Exposure
+    ΓêÜ SEC-CRED-01: Error response tidak boleh expose DB password (15 ms)
+    ΓêÜ SEC-CRED-02: API response tidak boleh expose session secret (25 ms)
+
+PASS tests/regression/regression.test.js
+  REGRESSION TEST: Halaman HTML
+    ΓêÜ REG-PAGE: GET / harus return 200 + HTML (24 ms)
+    ΓêÜ REG-PAGE: GET /penduduk harus return 200 + HTML (14 ms)
+    ΓêÜ REG-PAGE: GET /dashboard harus return 200 + HTML (10 ms)
+    ΓêÜ REG-PAGE: GET /profil harus return 200 + HTML (17 ms)
+    ΓêÜ REG-PAGE: GET /apbdes harus return 200 + HTML (15 ms)
+    ΓêÜ REG-PAGE: GET /lembaga harus return 200 + HTML (13 ms)
+    ΓêÜ REG-PAGE: GET /surat harus return 200 + HTML (11 ms)
+    ΓêÜ REG-PAGE: GET /pengaduan harus return 200 + HTML (12 ms)
+    ΓêÜ REG-PAGE: GET /agenda harus return 200 + HTML (15 ms)
+    ΓêÜ REG-PAGE: GET /login harus return 200 + HTML (14 ms)
+    ΓêÜ REG-PAGE: GET /idm harus return 200 + HTML (14 ms)
+    ΓêÜ REG-PAGE: GET /peta harus return 200 + HTML (15 ms)
+    ΓêÜ REG-PAGE: GET /hukum harus return 200 + HTML (13 ms)
+    ΓêÜ REG-PAGE: GET /info harus return 200 + HTML (11 ms)
+    ΓêÜ REG-PAGE: GET /lapak harus return 200 + HTML (11 ms)
+    ΓêÜ REG-PAGE: GET /arsip harus return 200 + HTML (16 ms)
+    ΓêÜ REG-PAGE: GET /galeri harus return 200 + HTML (15 ms)
+    ΓêÜ REG-PAGE: GET /pembangunan harus return 200 + HTML (20 ms)
+    ΓêÜ REG-PAGE: GET /bumdes harus return 200 + HTML (34 ms)
+    ΓêÜ REG-PAGE: GET /bank-sampah harus return 200 + HTML (62 ms)
+    ΓêÜ REG-PAGE: GET /bansos harus return 200 + HTML (16 ms)
+    ΓêÜ REG-PAGE: GET /berita harus return 200 + HTML (13 ms)
+  REGRESSION TEST: API Endpoints Return Correct Structure
+    ΓêÜ REG-API-01: GET /api/agenda ΓåÆ {status, data} (11 ms)
+    ΓêÜ REG-API-02: GET /api/lembaga ΓåÆ {status, data} (8 ms)
+    ΓêÜ REG-API-03: GET /api/apbdes ΓåÆ {status, data} (9 ms)
+    ΓêÜ REG-API-04: GET /api/notifikasi ΓåÆ {status, data} (10 ms)
+    ΓêÜ REG-API-05: GET /api/hukum ΓåÆ {status, data} (10 ms)
+    ΓêÜ REG-API-06: GET /api/info ΓåÆ {status, data} (10 ms)
+    ΓêÜ REG-API-07: GET /api/arsip ΓåÆ {status, data} (11 ms)
+    ΓêÜ REG-API-08: GET /api/galeri ΓåÆ {status, data} (11 ms)
+    ΓêÜ REG-API-09: GET /api/pembangunan ΓåÆ {status, data} (9 ms)
+    ΓêÜ REG-API-10: GET /api/auth/status ΓåÆ {loggedIn, user} (10 ms)
+    ΓêÜ REG-API-11: POST /api/logout ΓåÆ {status: success} (7 ms)
+  REGRESSION TEST: Content Type Headers
+    ΓêÜ REG-HDR-01: API endpoints return JSON (11 ms)
+    ΓêÜ REG-HDR-02: HTML pages return HTML content-type (33 ms)
+  REGRESSION TEST: Error Handling
+    ΓêÜ REG-ERR-01: Invalid API route ΓåÆ catch-all HTML (16 ms)
+    ΓêÜ REG-ERR-02: POST tanpa Content-Type JSON ΓåÆ tetap bisa parse (30 ms)
+    ΓêÜ REG-ERR-03: Request dengan body sangat besar ΓåÆ server tidak crash (14 ms)
+  REGRESSION TEST: Static Files
+    ΓêÜ REG-STATIC-01: manifest.json ter-serve (15 ms)
+    ΓêÜ REG-STATIC-02: sw.js (service worker) ter-serve (12 ms)
+
+PASS tests/blackbox/api-data.test.js
+  BLACK BOX TEST: API Penduduk
+    ΓêÜ BB-PDK-01: GET /api/penduduk harus return paginated data (54 ms)
+    ΓêÜ BB-PDK-02: GET /api/penduduk?page=1&limit=5 ΓåÆ max 5 data (30 ms)
+    ΓêÜ BB-PDK-03: GET /api/penduduk?search=Ahmad ΓåÆ filtered results (31 ms)
+    ΓêÜ BB-PDK-04: GET /api/penduduk/stats ΓåÆ statistik penduduk (93 ms)
+    ΓêÜ BB-PDK-05: NIK harus ter-masking untuk non-staff (21 ms)
+    ΓêÜ BB-PDK-06: POST /api/penduduk tanpa login ΓåÆ ditolak (302/403) (25 ms)
+    ΓêÜ BB-PDK-07: PUT /api/penduduk/:nik tanpa login ΓåÆ ditolak (302/403) (17 ms)
+    ΓêÜ BB-PDK-08: DELETE /api/penduduk/:nik tanpa login ΓåÆ ditolak (302/403) (14 ms)
+  BLACK BOX TEST: API Berita
+    ΓêÜ BB-BRT-01: GET /api/berita harus return array data (19 ms)
+    ΓêÜ BB-BRT-02: GET /api/berita?kategori=Berita Desa ΓåÆ filtered (17 ms)
+    ΓêÜ BB-BRT-03: GET /api/berita/:id yang valid ΓåÆ detail berita (19 ms)
+    ΓêÜ BB-BRT-04: GET /api/berita/:id tidak valid ΓåÆ 404 (17 ms)
+    ΓêÜ BB-BRT-05: POST /api/berita tanpa login ΓåÆ ditolak (302/403) (20 ms)
+    ΓêÜ BB-BRT-06: DELETE /api/berita/:id tanpa login ΓåÆ ditolak (302/403) (11 ms)
+  BLACK BOX TEST: API Database Utility
+    ΓêÜ BB-DB-01: GET /api/test-db ΓåÆ test koneksi database (12 ms)
+    ΓêÜ BB-DB-02: GET /api/tables ΓåÆ daftar tabel (13 ms)
+  BLACK BOX TEST: API Dummy Data Endpoints
+    ΓêÜ BB-DUMMY-01: GET /api/agenda ΓåÆ return data (17 ms)
+    ΓêÜ BB-DUMMY-02: GET /api/lembaga ΓåÆ return object (18 ms)
+    ΓêÜ BB-DUMMY-03: GET /api/lembaga/bpd ΓåÆ detail lembaga (10 ms)
+    ΓêÜ BB-DUMMY-04: GET /api/lembaga/nonexist ΓåÆ 404 (10 ms)
+    ΓêÜ BB-DUMMY-05: GET /api/apbdes ΓåÆ return data (10 ms)
+    ΓêÜ BB-DUMMY-06: GET /api/notifikasi ΓåÆ return data (13 ms)
+    ΓêÜ BB-DUMMY-07: GET /api/hukum ΓåÆ return data (9 ms)
+    ΓêÜ BB-DUMMY-08: GET /api/info ΓåÆ return data (11 ms)
+    ΓêÜ BB-DUMMY-09: GET /api/arsip ΓåÆ return data (12 ms)
+    ΓêÜ BB-DUMMY-10: GET /api/galeri ΓåÆ return data (10 ms)
+    ΓêÜ BB-DUMMY-11: GET /api/pembangunan ΓåÆ return data (13 ms)
+
+PASS tests/blackbox/api-banksampah-bansos.test.js
+  BLACK BOX TEST: API Bank Sampah
+    ΓêÜ BB-BS-01: GET /api/bank-sampah/stats ΓåÆ statistik (49 ms)
+    ΓêÜ BB-BS-02: GET /api/bank-sampah/nasabah ΓåÆ daftar nasabah (66 ms)
+    ΓêÜ BB-BS-03: GET /api/bank-sampah/nasabah?search=test ΓåÆ filter (22 ms)
+    ΓêÜ BB-BS-04: GET /api/bank-sampah/kategori ΓåÆ daftar kategori (14 ms)
+    ΓêÜ BB-BS-05: GET /api/bank-sampah/transaksi ΓåÆ riwayat transaksi (16 ms)
+    ΓêÜ BB-BS-06: POST /api/bank-sampah/nasabah tanpa login ΓåÆ ditolak (17 ms)
+    ΓêÜ BB-BS-07: POST /api/bank-sampah/kategori tanpa login ΓåÆ ditolak (17 ms)
+    ΓêÜ BB-BS-08: POST /api/bank-sampah/transaksi tanpa login ΓåÆ ditolak (13 ms)
+  BLACK BOX TEST: API Bansos
+    ΓêÜ BB-BNS-01: GET /api/bansos/programs ΓåÆ daftar program (18 ms)
+    ΓêÜ BB-BNS-02: GET /api/bansos/stats ΓåÆ statistik bansos (17 ms)
+    ΓêÜ BB-BNS-03: GET /api/bansos/cek tanpa NIK ΓåÆ error 400 (12 ms)
+    ΓêÜ BB-BNS-04: GET /api/bansos/cek?nik=12345 (terlalu pendek) ΓåÆ error 400 (17 ms)
+    ΓêÜ BB-BNS-05: GET /api/bansos/cek?nik=1234567890123456 ΓåÆ response valid (13 ms)
+    ΓêÜ BB-BNS-06: GET /api/bansos/penerima ΓåÆ daftar penerima (32 ms)
+    ΓêÜ BB-BNS-07: POST /api/bansos/penerima tanpa login ΓåÆ ditolak (13 ms)
+    ΓêÜ BB-BNS-08: PUT /api/bansos/penerima/:id tanpa login ΓåÆ ditolak (10 ms)
+    ΓêÜ BB-BNS-09: DELETE /api/bansos/penerima/:id tanpa login ΓåÆ ditolak (13 ms)
+  BLACK BOX TEST: API BUMDes
+    ΓêÜ BB-BMD-01: GET /api/bumdes ΓåÆ profil BUMDes (22 ms)
+    ΓêÜ BB-BMD-02: GET /api/bumdes/dokumen ΓåÆ daftar dokumen (11 ms)
+    ΓêÜ BB-BMD-03: GET /api/bumdes/dokumen/:id/download ΓåÆ 404 jika tidak ada (13 ms)
+  BLACK BOX TEST: API UMKM Lapak
+    ΓêÜ BB-UMKM-01: GET /api/lapak ΓåÆ daftar UMKM (20 ms)
+
+  console.log
+      ΓÜá Database tidak aktif, test integrasi surat di-skip
+
+      at Object.log (tests/integration/flow.test.js:31:15)
+
+  console.log
+      ΓÜá Database tidak aktif, test integrasi pengaduan di-skip
+
+      at Object.log (tests/integration/flow.test.js:72:15)
+
+  console.log
+      ΓÜá Database tidak aktif, test multiple surat di-skip
+
+      at Object.log (tests/integration/flow.test.js:180:17)
+
+PASS tests/integration/flow.test.js
+  INTEGRATION TEST: Flow Permohonan Surat
+    ΓêÜ INT-SRT-01: Submit surat ΓåÆ Track resi ΓåÆ Verifikasi di list (63 ms)
+  INTEGRATION TEST: Flow Pengaduan
+    ΓêÜ INT-PGD-01: Submit pengaduan ΓåÆ Ambil detail ΓåÆ Verifikasi data (12 ms)
+  INTEGRATION TEST: Flow Autentikasi
+    ΓêÜ INT-AUTH-01: Login admin ΓåÆ Cek status ΓåÆ Logout ΓåÆ Verifikasi logged out (50 ms)
+    ΓêÜ INT-AUTH-02: Login admin ΓåÆ Akses protected endpoint ΓåÆ berhasil (39 ms)
+    ΓêÜ INT-AUTH-03: Login operator ΓåÆ Akses admin-only ΓåÆ ditolak (20 ms)
+    ΓêÜ INT-AUTH-04: Login operator ΓåÆ Akses operator endpoint ΓåÆ berhasil (20 ms)
+  INTEGRATION TEST: Flow Multiple Surat Sequential
+    ΓêÜ INT-SRT-02: Submit 3 surat berurutan ΓåÆ ID harus berurutan (12 ms)
+
+PASS tests/blackbox/api-surat-pengaduan.test.js
+  BLACK BOX TEST: API Permohonan Surat
+    ΓêÜ BB-SRT-01: GET /api/surat harus return array data (28 ms)
+    ΓêÜ BB-SRT-02: POST /api/surat dengan data lengkap ΓåÆ success (jika DB aktif) (19 ms)
+    ΓêÜ BB-SRT-03: POST /api/surat tanpa jenis ΓåÆ error 400 (9 ms)
+    ΓêÜ BB-SRT-04: POST /api/surat tanpa NIK ΓåÆ error 400 (10 ms)
+    ΓêÜ BB-SRT-05: POST /api/surat tanpa pemohon ΓåÆ error 400 (9 ms)
+    ΓêÜ BB-SRT-06: POST /api/surat body kosong ΓåÆ error 400 (8 ms)
+    ΓêÜ BB-SRT-07: GET /api/track tanpa kode ΓåÆ error message (10 ms)
+    ΓêÜ BB-SRT-08: GET /api/track dengan kode tidak valid ΓåÆ not_found (10 ms)
+  BLACK BOX TEST: API Pengaduan
+    ΓêÜ BB-PGD-01: GET /api/pengaduan harus return array (10 ms)
+    ΓêÜ BB-PGD-02: POST /api/pengaduan dengan data lengkap ΓåÆ success (jika DB aktif) (11 ms)
+    ΓêÜ BB-PGD-03: POST /api/pengaduan tanpa nama ΓåÆ error 400 (8 ms)
+    ΓêÜ BB-PGD-04: POST /api/pengaduan tanpa subjek ΓåÆ error 400 (9 ms)
+    ΓêÜ BB-PGD-05: POST /api/pengaduan tanpa isi ΓåÆ error 400 (11 ms)
+    ΓêÜ BB-PGD-06: POST /api/pengaduan tanpa kategori ΓåÆ success jika DB aktif (12 ms)
+    ΓêÜ BB-PGD-07: GET /api/pengaduan/:id yang tidak ada ΓåÆ 404 (9 ms)
+
+PASS tests/blackbox/api-auth.test.js
+  BLACK BOX TEST: API Autentikasi
+    ΓêÜ BB-AUTH-01: Login admin dengan kredensial valid ΓåÆ success (24 ms)
+    ΓêÜ BB-AUTH-02: Login operator dengan kredensial valid ΓåÆ success (10 ms)
+    ΓêÜ BB-AUTH-03: Login admin password salah ΓåÆ error (22 ms)
+    ΓêÜ BB-AUTH-04: Login tanpa username ΓåÆ gagal (11 ms)
+    ΓêÜ BB-AUTH-05: Login body kosong ΓåÆ gagal (12 ms)
+    ΓêÜ BB-AUTH-06: GET /api/auth/status tanpa login ΓåÆ loggedIn false (11 ms)
+    ΓêÜ BB-AUTH-07: POST /api/logout ΓåÆ success (9 ms)
+    ΓêÜ BB-AUTH-08: Akses endpoint admin tanpa login ΓåÆ ditolak (302/403) (11 ms)
+    ΓêÜ BB-AUTH-09: Akses endpoint operator-admin tanpa login ΓåÆ ditolak (9 ms)
+    ΓêÜ BB-AUTH-10: DELETE berita tanpa login ΓåÆ ditolak (9 ms)
+    ΓêÜ BB-AUTH-11: DELETE penduduk tanpa login ΓåÆ ditolak (10 ms)
+    ΓêÜ BB-AUTH-12: PUT berita tanpa login ΓåÆ ditolak (12 ms)
+    ΓêÜ BB-AUTH-13: POST change-password tanpa login ΓåÆ ditolak (11 ms)
+    ΓêÜ BB-AUTH-14: POST bank-sampah nasabah tanpa login ΓåÆ ditolak (12 ms)
+    ΓêÜ BB-AUTH-15: POST bansos penerima tanpa login ΓåÆ ditolak (13 ms)
+
+PASS tests/whitebox/api-logic.test.js
+  WHITE BOX TEST: API Internal Logic
+    NIK Masking Logic
+      ΓêÜ WB-MASK-01: NIK 16 digit harus ter-mask (6 depan + ****** + 4 belakang) (2 ms)
+      ΓêÜ WB-MASK-02: NIK kurang dari 16 digit harus tetap utuh (1 ms)
+      ΓêÜ WB-MASK-03: NIK lebih dari 16 digit harus tetap utuh (1 ms)
+      ΓêÜ WB-MASK-04: NIK null harus return null (1 ms)
+      ΓêÜ WB-MASK-05: NIK empty string harus return empty string (1 ms)
+      ΓêÜ WB-MASK-06: NIK undefined harus return undefined
+    No KK Masking Logic
+      ΓêÜ WB-MASK-KK-01: No KK 16 digit harus ter-mask
+      ΓêÜ WB-MASK-KK-02: No KK tepat 10 digit harus ter-mask (1 ms)
+      ΓêÜ WB-MASK-KK-03: No KK kurang dari 10 digit harus tetap utuh (3 ms)
+    ID Generation Logic
+      ΓêÜ WB-ID-01: ID surat pertama harus SRT--1
+      ΓêÜ WB-ID-02: ID surat setelah SRT--5 harus SRT--6
+      ΓêÜ WB-ID-03: ID surat setelah SRT--99 harus SRT--100
+      ΓêÜ WB-ID-04: ID pengaduan pertama harus PGD--1 (1 ms)
+      ΓêÜ WB-ID-05: ID pengaduan setelah PGD--10 harus PGD--11
+    Pagination Calculation
+      ΓêÜ WB-PAGE-01: Halaman 1, 20/page, 100 total
+      ΓêÜ WB-PAGE-02: Halaman 3, 20/page, 100 total (1 ms)
+      ΓêÜ WB-PAGE-03: Halaman terakhir (tidak penuh) (1 ms)
+      ΓêÜ WB-PAGE-04: Total 0 data
+      ΓêÜ WB-PAGE-05: 1 data saja (1 ms)
+    Bank Sampah Saldo Calculation
+      ΓêÜ WB-SALDO-01: Setor 5kg @ Rp2000/kg ΓåÆ saldo bertambah (1 ms)
+      ΓêÜ WB-SALDO-02: Tarik 3kg ΓåÆ saldo berkurang
+      ΓêÜ WB-SALDO-03: Tarik melebihi saldo ΓåÆ saldo = 0 (tidak negatif)
+      ΓêÜ WB-SALDO-04: Setor dengan berat desimal (1 ms)
+    Date Formatting Logic
+      ΓêÜ WB-DATE-01: Format Date object ke YYYY-MM-DD (1 ms)
+      ΓêÜ WB-DATE-02: Format ISO string ke YYYY-MM-DD (1 ms)
+      ΓêÜ WB-DATE-03: Format timestamp ke YYYY-MM-DD (1 ms)
+    Bansos Persentase Penyaluran
+      ΓêÜ WB-PERSEN-01: 80 dari 100 = 80%
+      ΓêÜ WB-PERSEN-02: 0 dari 100 = 0% (2 ms)
+      ΓêÜ WB-PERSEN-03: Total 0 ΓåÆ harus return 0 (bukan NaN) (2 ms)
+      ΓêÜ WB-PERSEN-04: 100 dari 100 = 100%
+      ΓêÜ WB-PERSEN-05: 33 dari 100 = 33% (pembulatan)
+      ΓêÜ WB-PERSEN-06: 1 dari 3 = 33% (pembulatan Math.round) (1 ms)
+    Query Builder ΓÇö Filter Penduduk
+      ΓêÜ WB-FILTER-01: Tanpa filter ΓåÆ WHERE dasar saja
+      ΓêÜ WB-FILTER-02: Dengan search ΓåÆ 2 parameter LIKE (5 ms)
+      ΓêÜ WB-FILTER-03: Dengan filter jenis kelamin (1 ms)
+      ΓêÜ WB-FILTER-04: Semua filter aktif ΓåÆ 5 parameter
+      ΓêÜ WB-FILTER-05: Filter string kosong tidak menambah parameter
+
+PASS tests/whitebox/auth.test.js
+  WHITE BOX TEST: Auth Middleware
+    requireAuth()
+      ΓêÜ WB-AUTH-01: Harus memanggil next() jika session & user ada (3 ms)
+      ΓêÜ WB-AUTH-02: Harus return 401 JSON jika belum login (path API)
+      ΓêÜ WB-AUTH-03: Harus redirect ke /login jika belum login (path non-API)
+      ΓêÜ WB-AUTH-04: Harus return 401 jika session ada tapi user null (4 ms)
+    requireAdmin()
+      ΓêÜ WB-ADMIN-01: Harus next() jika role === admin (1 ms)
+      ΓêÜ WB-ADMIN-02: Harus return 403 jika role === operator (API path) (1 ms)
+      ΓêÜ WB-ADMIN-03: Harus return 403 jika role === user (API path) (1 ms)
+      ΓêÜ WB-ADMIN-04: Harus redirect ke /login jika belum login (non-API path)
+      ΓêÜ WB-ADMIN-05: Harus return 403 jika session null (API path) (2 ms)
+    requireOperatorOrAdmin()
+      ΓêÜ WB-OPADM-01: Harus next() jika role === admin (1 ms)
+      ΓêÜ WB-OPADM-02: Harus next() jika role === operator (1 ms)
+      ΓêÜ WB-OPADM-03: Harus return 403 jika role === user (API path)
+      ΓêÜ WB-OPADM-04: Harus redirect jika tidak login (non-API path)
+      ΓêÜ WB-OPADM-05: Harus return 403 jika session null (API path)
+
+Test Suites: 9 passed, 9 total
+Tests:       200 passed, 200 total
+Snapshots:   0 total
+Time:        5.83 s
+Ran all test suites.

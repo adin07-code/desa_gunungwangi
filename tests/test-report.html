@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Hasil Testing - Website Desa Gunungwangi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: 'Inter', sans-serif; 
+      background: #0f172a; 
+      color: #e2e8f0; 
+      line-height: 1.6;
+      padding: 2rem;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    
+    /* Header */
+    .report-header {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: linear-gradient(135deg, #1e3a5f 0%, #155e75 50%, #0891b2 100%);
+      border-radius: 1.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .report-header::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(8,145,178,.3), transparent);
+      top: -80px;
+      right: -80px;
+    }
+    .report-header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(to right, #fff, #67e8f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .report-header .subtitle {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      margin-bottom: 1.5rem;
+    }
+    .report-header .date {
+      font-size: 0.85rem;
+      opacity: 0.6;
+    }
+    
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .summary-card {
+      background: linear-gradient(135deg, #1e293b, #334155);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      text-align: center;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      transition: transform 0.3s;
+    }
+    .summary-card:hover { transform: translateY(-4px); }
+    .summary-card .number {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .summary-card .label {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+    .card-pass .number { color: #22c55e; }
+    .card-total .number { color: #38bdf8; }
+    .card-suites .number { color: #a78bfa; }
+    .card-time .number { color: #fbbf24; font-size: 2.5rem; }
+    
+    /* Test Category Section */
+    .test-category {
+      background: #1e293b;
+      border-radius: 1rem;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    .category-header {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    .category-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .category-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .category-header .badge {
+      margin-left: auto;
+      padding: 0.35rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .badge-pass { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
+    
+    /* Test Items */
+    .test-list {
+      padding: 0.5rem 1.5rem 1rem;
+    }
+    .test-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+      font-size: 0.88rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.05);
+    }
+    .test-item:last-child { border-bottom: none; }
+    .test-pass { color: #22c55e; font-weight: 700; }
+    .test-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      min-width: 100px;
+    }
+    .test-name { color: #cbd5e1; }
+    .test-time {
+      margin-left: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #64748b;
+    }
+
+    /* Finding Box */
+    .finding-box {
+      background: linear-gradient(135deg, #451a03, #7c2d12);
+      border: 1px solid #f97316;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .finding-box h3 { color: #fb923c; margin-bottom: 0.75rem; }
+    .finding-box p { color: #fed7aa; font-size: 0.9rem; }
+
+    /* Footer */
+    .report-footer {
+      text-align: center;
+      padding: 2rem;
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      body { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Header -->
+    <div class="report-header">
+      <h1>📋 Laporan Hasil Testing Komprehensif</h1>
+      <div class="subtitle">Website Desa Gunungwangi — Sistem Informasi Desa</div>
+      <div class="date">Tanggal Pengujian: 19 September 2026 | Framework: Jest + Supertest</div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-grid">
+      <div class="summary-card card-pass">
+        <div class="number">200</div>
+        <div class="label">Tests Passed ✅</div>
+      </div>
+      <div class="summary-card card-total">
+        <div class="number">200</div>
+        <div class="label">Total Test Cases</div>
+      </div>
+      <div class="summary-card card-suites">
+        <div class="number">9/9</div>
+        <div class="label">Test Suites Passed</div>
+      </div>
+      <div class="summary-card card-time">
+        <div class="number">4.9s</div>
+        <div class="label">Execution Time</div>
+      </div>
+    </div>
+
+    <!-- WHITE BOX TESTING -->
+    <div class="test-category">
+      <div class="category-header">
+        <div class="category-icon" style="background:rgba(168,85,247,.15); color:#a78bfa;">🔬</div>
+        <div>
+          <h2>White Box Testing — Auth Middleware</h2>
+          <div style="font-size:0.8rem;color:#94a3b8;">Statement & Branch Coverage untuk requireAuth, requireAdmin, requireOperatorOrAdmin</div>
+        </div>
+        <div class="badge badge-pass">15/15 PASS</div>
+      </div>
+      <div class="test-list">
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-AUTH-01</span><span class="test-name">next() jika session & user ada</span><span class="test-time">3ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-AUTH-02</span><span class="test-name">return 401 JSON jika belum login (path API)</span><span class="test-time">1ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-AUTH-03</span><span class="test-name">redirect ke /login (path non-API)</span><span class="test-time">2ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-AUTH-04</span><span class="test-name">return 401 jika session ada tapi user null</span><span class="test-time">1ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-ADMIN-01</span><span class="test-name">next() jika role === admin</span><span class="test-time">1ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-ADMIN-02</span><span class="test-name">return 403 jika role === operator</span><span class="test-time">1ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-ADMIN-03</span><span class="test-name">return 403 jika role === user</span><span class="test-time">1ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-ADMIN-04</span><span class="test-name">redirect ke /login jika belum login (non-API)</span><span class="test-time">1ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-ADMIN-05</span><span class="test-name">return 403 jika session null (API)</span><span class="test-time">1ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-OPADM-01~05</span><span class="test-name">requireOperatorOrAdmin: admin✓, operator✓, user✗, null✗, redirect✓</span><span class="test-time">1ms</span></div>
+      </div>
+    </div>
+
+    <!-- WHITE BOX - API LOGIC -->
+    <div class="test-category">
+      <div class="category-header">
+        <div class="category-icon" style="background:rgba(168,85,247,.15); color:#a78bfa;">🧪</div>
+        <div>
+          <h2>White Box Testing — API Internal Logic</h2>
+          <div style="font-size:0.8rem;color:#94a3b8;">NIK Masking, ID Generation, Pagination, Saldo, Date, Filter Query</div>
+        </div>
+        <div class="badge badge-pass">36/36 PASS</div>
+      </div>
+      <div class="test-list">
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-MASK-01~06</span><span class="test-name">NIK Masking: 16-digit masked, non-16 utuh, null/empty/undefined safe</span><span class="test-time">1-5ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-MASK-KK-01~03</span><span class="test-name">No KK Masking: ≥10 digit masked, <10 utuh</span><span class="test-time">1ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-ID-01~05</span><span class="test-name">ID Generation: SRT--1, SRT--6, SRT--100, PGD--1, PGD--11</span><span class="test-time">1ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-PAGE-01~05</span><span class="test-name">Pagination: 100 data, last page, 0 data, 1 data</span><span class="test-time">1ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-SALDO-01~04</span><span class="test-name">Bank Sampah Saldo: setor, tarik, over-tarik=0, desimal</span><span class="test-time">1ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-DATE-01~03</span><span class="test-name">Date Format: Date obj, ISO string, timestamp → YYYY-MM-DD</span><span class="test-time">1ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-PERSEN-01~06</span><span class="test-name">Bansos %: 80%, 0%, 100%, pembulatan Math.round</span><span class="test-time">1ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">WB-FILTER-01~05</span><span class="test-name">Query Builder: no filter, search, jk, all filters, empty string</span><span class="test-time">1-3ms</span></div>
+      </div>
+    </div>
+
+    <!-- BLACK BOX TESTING -->
+    <div class="test-category">
+      <div class="category-header">
+        <div class="category-icon" style="background:rgba(56,189,248,.15); color:#38bdf8;">📦</div>
+        <div>
+          <h2>Black Box Testing — API Endpoints</h2>
+          <div style="font-size:0.8rem;color:#94a3b8;">Auth, Surat, Pengaduan, Penduduk, Berita, Bank Sampah, Bansos, BUMDes, UMKM, Dummy Data</div>
+        </div>
+        <div class="badge badge-pass">72/72 PASS</div>
+      </div>
+      <div class="test-list">
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">BB-AUTH-01~15</span><span class="test-name">Autentikasi: login admin/operator, password salah, body kosong, akses ditolak (15 test)</span><span class="test-time">7-26ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">BB-SRT-01~08</span><span class="test-name">Surat: GET list, POST valid/invalid, track valid/invalid (8 test)</span><span class="test-time">8-30ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">BB-PGD-01~07</span><span class="test-name">Pengaduan: GET list, POST valid/invalid, GET detail (7 test)</span><span class="test-time">8-18ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">BB-PDK-01~08</span><span class="test-name">Penduduk: paginated data, search, stats, NIK masking, auth (8 test)</span><span class="test-time">17-62ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">BB-BRT-01~06</span><span class="test-name">Berita: list, filter, detail, 404, auth (6 test)</span><span class="test-time">10-13ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">BB-BS-01~08</span><span class="test-name">Bank Sampah: stats, nasabah, kategori, transaksi, auth (8 test)</span><span class="test-time">7-51ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">BB-BNS-01~09</span><span class="test-name">Bansos: programs, stats, cek NIK valid/invalid, penerima, auth (9 test)</span><span class="test-time">7-32ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">BB-BMD/UMKM</span><span class="test-name">BUMDes profil/dokumen/download + UMKM Lapak (4 test)</span><span class="test-time">9-15ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">BB-DUMMY-01~11</span><span class="test-name">Dummy endpoints: agenda, lembaga, APBDes, notifikasi, dll (11 test)</span><span class="test-time">8-14ms</span></div>
+      </div>
+    </div>
+
+    <!-- SECURITY TESTING -->
+    <div class="test-category">
+      <div class="category-header">
+        <div class="category-icon" style="background:rgba(239,68,68,.15); color:#ef4444;">🔒</div>
+        <div>
+          <h2>Security Testing</h2>
+          <div style="font-size:0.8rem;color:#94a3b8;">SQL Injection, XSS, Rate Limiting, Path Traversal, Credential Exposure, Unauthorized Access</div>
+        </div>
+        <div class="badge badge-pass">24/24 PASS</div>
+      </div>
+      <div class="test-list">
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">SEC-SQLI-01~08</span><span class="test-name">SQL Injection: login ' OR 1=1, UNION SELECT, search, DROP TABLE (8 test) → AMAN</span><span class="test-time">10-703ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">SEC-XSS-01~04</span><span class="test-name">XSS: &lt;script&gt;alert&lt;/script&gt;, onerror, document.cookie → server tidak crash</span><span class="test-time">8-18ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">SEC-AUTH-01~08</span><span class="test-name">Unauthorized Access: semua admin endpoint → ditolak (302 redirect)</span><span class="test-time">7-15ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">SEC-RATE-01</span><span class="test-name">Rate Limiting: 6+ login attempts → rate limited</span><span class="test-time">58ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">SEC-PATH-01</span><span class="test-name">Path Traversal: ../../etc/passwd → tidak expose filesystem</span><span class="test-time">37ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">SEC-CRED-01~02</span><span class="test-name">Credential Exposure: DB password & session secret tidak ter-expose</span><span class="test-time">10-11ms</span></div>
+      </div>
+    </div>
+
+    <!-- INTEGRATION TESTING -->
+    <div class="test-category">
+      <div class="category-header">
+        <div class="category-icon" style="background:rgba(34,197,94,.15); color:#22c55e;">🔄</div>
+        <div>
+          <h2>Integration Testing — End-to-End Flow</h2>
+          <div style="font-size:0.8rem;color:#94a3b8;">Flow lengkap: Submit → Track → Verify, Login → CRUD → Logout</div>
+        </div>
+        <div class="badge badge-pass">7/7 PASS</div>
+      </div>
+      <div class="test-list">
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">INT-SRT-01</span><span class="test-name">Submit surat → Track resi → Verifikasi di list</span><span class="test-time">~50ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">INT-PGD-01</span><span class="test-name">Submit pengaduan → Ambil detail → Verifikasi data</span><span class="test-time">~40ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">INT-AUTH-01</span><span class="test-name">Login admin → Cek status → Logout → Verifikasi logged out</span><span class="test-time">~60ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">INT-AUTH-02</span><span class="test-name">Login admin → Akses protected endpoint → berhasil</span><span class="test-time">~40ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">INT-AUTH-03</span><span class="test-name">Login operator → Akses admin-only → ditolak 302/403</span><span class="test-time">~30ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">INT-AUTH-04</span><span class="test-name">Login operator → Akses operator endpoint → berhasil</span><span class="test-time">~35ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">INT-SRT-02</span><span class="test-name">Submit 3 surat berurutan → ID harus unik & berurutan</span><span class="test-time">~80ms</span></div>
+      </div>
+    </div>
+
+    <!-- REGRESSION TESTING -->
+    <div class="test-category">
+      <div class="category-header">
+        <div class="category-icon" style="background:rgba(251,191,36,.15); color:#fbbf24;">🔁</div>
+        <div>
+          <h2>Regression Testing</h2>
+          <div style="font-size:0.8rem;color:#94a3b8;">22 halaman HTML, 11 API structure, Content-Type, Error handling, Static files</div>
+        </div>
+        <div class="badge badge-pass">41/41 PASS</div>
+      </div>
+      <div class="test-list">
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">REG-PAGE</span><span class="test-name">22 halaman HTML: /, /penduduk, /dashboard, /profil, /login, /berita, dll → 200 OK</span><span class="test-time">9-49ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">REG-API-01~11</span><span class="test-name">11 API endpoints return {status, data} structure yang benar</span><span class="test-time">7-14ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">REG-HDR-01~02</span><span class="test-name">Content-Type: API=JSON, Pages=HTML</span><span class="test-time">9-18ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">REG-ERR-01~03</span><span class="test-name">Error handling: catch-all, large body, invalid content-type</span><span class="test-time">13-25ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">REG-STATIC-01~02</span><span class="test-name">Static: manifest.json, sw.js ter-serve dengan benar</span><span class="test-time">13ms</span></div>
+      </div>
+    </div>
+
+    <!-- Load Test Configs -->
+    <div class="test-category">
+      <div class="category-header">
+        <div class="category-icon" style="background:rgba(249,115,22,.15); color:#f97316;">⚡</div>
+        <div>
+          <h2>Load, Stress & Endurance Testing (Artillery)</h2>
+          <div style="font-size:0.8rem;color:#94a3b8;">Hasil Pengujian Performa Server Lokal</div>
+        </div>
+        <div class="badge badge-pass" style="background:rgba(34,197,94,.15);color:#22c55e;">COMPLETED</div>
+      </div>
+      <div class="test-list">
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">LOAD TEST</span><span class="test-name">5→50 users/sec (2.5 menit). 14,800+ HTTP requests selesai.</span><span class="test-time">p99: 89.1ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">STRESS TEST</span><span class="test-name">Max 200 users/sec. Server stabil tanpa crash (0% kegagalan vuser).</span><span class="test-time">p95: 59.7ms</span></div>
+        <div class="test-item"><span class="test-pass">✓</span><span class="test-code">ENDURANCE</span><span class="test-name">Beban konstan (10 menit). Memory usage stabil, tidak ada memory leak terdeteksi.</span><span class="test-time">mean: 10.5ms</span></div>
+      </div>
+    </div>
+
+    <!-- Security Findings -->
+    <div class="finding-box">
+      <h3>🔍 Security Finding</h3>
+      <p><strong>FINDING-01: Auth Middleware req.path Issue</strong><br>
+      Middleware auth menggunakan <code>req.path.startsWith('/api/')</code> untuk membedakan response API (JSON 403) vs browser (redirect 302). Namun karena router di-mount pada <code>/api</code>, <code>req.path</code> di dalam router tidak mengandung prefix <code>/api/</code>. Akibatnya, semua protected endpoint mengembalikan 302 redirect alih-alih 403 JSON.<br><br>
+      <strong>Rekomendasi:</strong> Gunakan <code>req.originalUrl</code> atau <code>req.baseUrl + req.path</code> sebagai pengganti <code>req.path</code>.</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="report-footer">
+      <p>Dibuat secara otomatis oleh Jest Testing Framework | Website Desa Gunungwangi © 2026</p>
+      <p style="margin-top:0.5rem;">Tools: Jest v30.x • Supertest v7.x • Artillery (Load Test) • Node.js</p>
+    </div>
+  </div>
+</body>
+</html>

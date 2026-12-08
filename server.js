@@ -1,0 +1,108 @@
+// =====================================================
+// Server Express - Desa Gunungwangi
+// Backend server yang serve static files & API database
+// =====================================================
+
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const path = require('path');
+const session = require('express-session');
+require('dotenv').config();
+
+const { testConnection } = require('./db');
+const apiRoutes = require('./routes/api');
+const viewRoutes = require('./routes/views');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// =====================================================
+// Live Reload (Development Only)
+// =====================================================
+if (process.env.NODE_ENV !== 'production') {
+  try {
+    const livereload = require('livereload');
+    const connectLiveReload = require('connect-livereload');
+    const liveReloadServer = livereload.createServer();
+    liveReloadServer.watch([path.join(__dirname, 'public'), path.join(__dirname, 'views')]);
+    app.use((req, res, next) => {
+      // Skip livereload injection for API and static asset routes
+      if (
+        req.path.startsWith('/api/') ||
+        req.path.startsWith('/vendor/') ||
+        req.path.startsWith('/css/') ||
+        req.path.startsWith('/js/') ||
+        req.path.startsWith('/images/') ||
+        req.path.startsWith('/bumdes-files/') ||
+        req.path.startsWith('/dokumen/')
+      ) return next();
+      return connectLiveReload()(req, res, next);
+    });
+    liveReloadServer.server.once("connection", () => {
+      setTimeout(() => { liveReloadServer.refresh("/"); }, 100);
+    });
+    console.log("[DEV] Live Reload enabled.");
+  } catch (err) {
+    console.log("[DEV] Livereload modules not found, skipping...");
+  }
+}
+
+// =====================================================
+// Middleware
+// =====================================================
+app.use(helmet({
+  contentSecurityPolicy: false // Disabled for now to not break existing inline scripts/styles in dummy views
+}));
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Session middleware for auth
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'desa-gunungwangi-secret-2026',
+  resave: false,
+  saveUninitialized: false,
+  cookie: { maxAge: 24 * 60 * 60 * 1000 } // 24 hours
+}));
+
+// Cache immutable untuk aset vendor lokal (icon webfont, dsb.) agar tampil instan
+app.use('/vendor', express.static(path.join(__dirname, 'public', 'vendor'), {
+  maxAge: '1y',
+  immutable: true,
+  setHeaders: (res) => res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+}));
+
+// Serve static files (HTML, CSS, JS, Images)
+const staticOptions = process.env.NODE_ENV !== 'production' 
+  ? { setHeaders: (res) => res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private') } 
+  : {};
+app.use(express.static(path.join(__dirname, 'public'), staticOptions));
+
+// Serve file dokumen BUMDes (PDF)
+app.use('/bumdes-files', express.static(path.join(__dirname, 'bumdes')));
+
+// =====================================================
+// Routes Configuration
+// =====================================================
+app.use('/api', apiRoutes);
+app.use('/', viewRoutes);
+
+// Catch-all (di-handle juga oleh viewRoutes, tapi untuk fallback absolute)
+app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'views', 'index.html')));
+
+// =====================================================
+// Start Server
+// =====================================================
+app.listen(PORT, async () => {
+  console.log('');
+  console.log('🏘️  ==========================================');
+  console.log('    Server Desa Gunungwangi');
+  console.log('    ==========================================');
+  console.log(`🌐  URL:      http://localhost:${PORT}`);
+  console.log(`📦  Database: ${process.env.DB_NAME}`);
+  console.log('    ------------------------------------------');
+  await testConnection();
+  console.log('    ==========================================');
+  console.log('');
+});

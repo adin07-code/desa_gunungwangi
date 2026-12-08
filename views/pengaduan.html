@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengaduan Masyarakat - Desa Gunungwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=1.1">
+  <style>
+
+    .hero-pgd{background:linear-gradient(135deg,#0f172a,#1e3a5f,#155e75);padding:2.5rem 2rem 4rem;text-align:center;color:#fff}.hero-pgd h1{font-family:var(--font-heading);font-size:2rem;font-weight:800;margin-bottom:.5rem;color:#fff}.hero-pgd p{opacity:.8;color:#fff}
+    .pgd-container{max-width:1000px;margin:-2rem auto 2rem;padding:0 1rem}
+    .pgd-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:1.5rem}
+    .card{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);overflow:hidden}
+    .card-header{padding:1rem 1.5rem;font-family:var(--font-heading);font-weight:700;display:flex;align-items:center;gap:.5rem;color:#fff;background:linear-gradient(135deg,var(--primary),var(--secondary))}
+    .card-body{padding:1.5rem}
+    .form-group{margin-bottom:1rem}.form-group label{display:block;font-size:.85rem;font-weight:600;color:var(--text-secondary);margin-bottom:.35rem}.form-group input,.form-group select,.form-group textarea{width:100%;padding:.6rem .75rem;border:1px solid var(--border-color);border-radius:var(--radius-sm);font-family:var(--font-body);font-size:.9rem;transition:var(--transition)}.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--secondary);box-shadow:0 0 0 3px rgba(8,145,178,.15)}
+    .btn-submit{width:100%;padding:.75rem;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border:none;border-radius:var(--radius-md);font-family:var(--font-heading);font-weight:700;cursor:pointer;transition:var(--transition)}.btn-submit:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+    .pgd-item{padding:1.25rem;border-bottom:1px solid var(--border-color);transition:var(--transition)}.pgd-item:hover{background:#f8fafc}.pgd-item:last-child{border-bottom:none}
+    .pgd-item-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem}
+    .pgd-id{font-family:monospace;font-size:.75rem;color:var(--text-secondary)}.pgd-subjek{font-weight:700;color:var(--text-heading);font-size:.95rem}
+    .pgd-meta{font-size:.8rem;color:var(--text-secondary);margin-bottom:.5rem}.pgd-isi{font-size:.875rem;color:var(--text-primary);line-height:1.6}
+    .pgd-balasan{margin-top:.75rem;padding:.75rem;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-radius:var(--radius-sm);font-size:.85rem;border-left:3px solid #10b981}
+    .badge-s{padding:.2rem .5rem;border-radius:var(--radius-sm);font-size:.7rem;font-weight:600}.b-selesai{background:#d1fae5;color:#059669}.b-proses{background:#fef3c7;color:#d97706}.b-dikirim{background:#e0e7ff;color:#4f46e5}
+    .timeline{display:flex;gap:.5rem;margin-top:.75rem}.timeline-step{flex:1;text-align:center;font-size:.7rem;position:relative;padding-top:1.5rem;color:var(--text-secondary)}.timeline-step::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:#e2e8f0;border:2px solid #e2e8f0}.timeline-step.done::before{background:var(--secondary);border-color:var(--secondary)}.timeline-step.current::before{background:#fff;border-color:var(--secondary);box-shadow:0 0 0 3px rgba(8,145,178,.3)}.timeline-step::after{content:'';position:absolute;top:9px;left:calc(50% + 12px);width:calc(100% - 24px);height:2px;background:#e2e8f0}.timeline-step:last-child::after{display:none}.timeline-step.done::after{background:var(--secondary)}
+    @media(max-width:768px){.pgd-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><a href="/"><i class="ti ti-arrow-left"></i> Desa Gunungwangi</a></div>
+  <div class="hero-pgd"><h1><i class="ti ti-message-report"></i> Pengaduan Masyarakat</h1><p>Sampaikan aspirasi, keluhan, dan pengaduan Anda kepada Pemerintah Desa</p></div>
+  <div class="pgd-container">
+    <div class="pgd-grid">
+      <div class="card">
+        <div class="card-header"><i class="ti ti-pencil"></i> Form Pengaduan</div>
+        <div class="card-body">
+          <form id="pgdForm" onsubmit="submitPgd(event)">
+            <div class="form-group"><label>Nama Pelapor *</label><input type="text" id="pgdNama" required placeholder="Nama atau identitas pelapor"></div>
+            <div class="form-group"><label>Kategori</label><select id="pgdKat"><option>Infrastruktur</option><option>Fasilitas Umum</option><option>Pelayanan</option><option>Keamanan</option><option>Lingkungan</option><option>Lainnya</option></select></div>
+            <div class="form-group"><label>Subjek Pengaduan *</label><input type="text" id="pgdSubjek" required placeholder="Ringkasan singkat pengaduan"></div>
+            <div class="form-group"><label>Isi Pengaduan *</label><textarea id="pgdIsi" rows="5" required placeholder="Jelaskan pengaduan Anda secara detail"></textarea></div>
+            <button type="submit" class="btn-submit"><i class="ti ti-send" style="margin-right:.5rem"></i> Kirim Pengaduan</button>
+          </form>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><i class="ti ti-list-check"></i> Daftar Pengaduan</div>
+        <div class="card-body" style="padding:0" id="pgdList"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    async function loadPgd(){
+      const res=await fetch('/api/pengaduan');const{data}=await res.json();
+      document.getElementById('pgdList').innerHTML=data.map(p=>{
+        const sts=p.status;const isDone=sts==='Selesai';const isProses=sts==='Diproses';
+        return `<div class="pgd-item">
+          <div class="pgd-item-head"><div><div class="pgd-id">${p.id} · ${p.tanggal}</div><div class="pgd-subjek">${p.subjek}</div></div><span class="badge-s ${isDone?'b-selesai':isProses?'b-proses':'b-dikirim'}">${sts}</span></div>
+          <div class="pgd-meta"><i class="ti ti-user" style="font-size:.8rem"></i> ${p.nama} · <i class="ti ti-tag" style="font-size:.8rem"></i> ${p.kategori}</div>
+          <div class="pgd-isi">${p.isi}</div>
+          ${p.balasan?`<div class="pgd-balasan"><strong>Balasan Desa:</strong> ${p.balasan}</div>`:''}
+          <div class="timeline">
+            <div class="timeline-step ${isDone||isProses||sts==='Dikirim'?'done':''}">Dikirim</div>
+            <div class="timeline-step ${isDone||isProses?'done':''} ${isProses?'current':''}">Diproses</div>
+            <div class="timeline-step ${isDone?'done':''} ${isDone?'current':''}">Selesai</div>
+          </div></div>`;
+      }).join('')||'<div style="padding:2rem;text-align:center;color:var(--text-secondary)">Belum ada pengaduan</div>';
+    }
+    async function submitPgd(e){
+      e.preventDefault();
+      const res=await fetch('/api/pengaduan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nama:document.getElementById('pgdNama').value,kategori:document.getElementById('pgdKat').value,subjek:document.getElementById('pgdSubjek').value,isi:document.getElementById('pgdIsi').value})});
+      const d=await res.json();
+      if(d.status==='success'){alert(`${d.message}\nNo. Tiket: ${d.data.id}`);document.getElementById('pgdForm').reset();loadPgd();}else{alert(d.message);}
+    }
+    loadPgd();
+  </script>
+</body>
+</html>

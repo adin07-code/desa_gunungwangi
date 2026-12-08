@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Statistik - Desa Gunungwangi</title>
+  <meta name="description" content="Dashboard statistik kependudukan Desa Gunungwangi">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=1.1">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    body { background: var(--bg-page); }
+    .topbar { background: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 0.75rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .topbar a { color: #fff; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-heading); }
+    .topbar-nav { display: flex; gap: 0.5rem; align-items: center; }
+    .topbar-nav a { color: rgba(255,255,255,0.8); font-size: 0.85rem; padding: 0.4rem 0.75rem; border-radius: var(--radius-sm); transition: var(--transition); text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 0.4rem; }
+    .topbar-nav a:hover, .topbar-nav a.active { background: rgba(255,255,255,0.15); color: white; }
+    .btn-logout { background: rgba(239,68,68,0.2); color: #fca5a5; border: none; padding: 0.4rem 0.75rem; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.85rem; transition: var(--transition); display: flex; align-items: center; gap: 0.4rem; font-family: var(--font-body); }
+    .btn-logout:hover { background: #ef4444; color: white; }
+    .page-header { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #155e75 100%); padding: 2rem 2rem 3.5rem; text-align: center; color: white; }
+    .page-header h1 { font-family: var(--font-heading); font-size: 1.75rem; font-weight: 800; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; color: white; }
+    .page-header p { opacity: 0.8; font-size: 0.95rem; color: white; }
+    .dash-container { max-width: 1200px; margin: -2rem auto 2rem; padding: 0 1rem; position: relative; z-index: 1; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-card { background: white; border-radius: var(--radius-lg); padding: 1.25rem; box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 1rem; transition: var(--transition); }
+    .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .stat-icon { width: 48px; height: 48px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: white; flex-shrink: 0; }
+    .stat-icon.blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .stat-icon.cyan { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+    .stat-icon.rose { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+    .stat-icon.green { background: linear-gradient(135deg, #10b981, #059669); }
+    .stat-icon.amber { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .stat-info h3 { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; color: var(--text-heading); }
+    .stat-info p { font-size: 0.8rem; color: var(--text-secondary); }
+    .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+    .chart-card { background: white; border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-md); }
+    .chart-card h3 { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--text-heading); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .chart-card h3 i { color: var(--secondary); }
+    .chart-canvas-wrap { position: relative; height: 300px; }
+    .chart-full { grid-column: 1 / -1; }
+    @media (max-width: 768px) {
+      .chart-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="/"><i class="ti ti-arrow-left"></i> Desa Gunungwangi</a>
+    <div class="topbar-nav">
+      <a href="/"><i class="ti ti-home"></i> Beranda</a>
+      <a href="/admin-berita" id="linkAdminBerita" style="display:none;"><i class="ti ti-news"></i> Kelola Berita</a>
+      <a href="/admin-penduduk" id="linkAdminPenduduk" style="display:none;"><i class="ti ti-users"></i> Data Penduduk</a>
+      <a href="/dashboard" class="active"><i class="ti ti-chart-bar"></i> Dashboard</a>
+      <button id="btnLogout" class="btn-logout" onclick="doLogout()" style="display: none;"><i class="ti ti-logout"></i> Logout</button>
+    </div>
+  </div>
+
+  <div class="page-header">
+    <h1><i class="ti ti-chart-infographic"></i> Dashboard Statistik</h1>
+    <p>Visualisasi Data Kependudukan Desa Gunungwangi</p>
+  </div>
+
+  <div class="dash-container">
+    <div class="stats-row" id="statsRow">
+      <div class="stat-card"><div class="stat-icon blue"><i class="ti ti-users"></i></div><div class="stat-info"><h3 id="sTotal">-</h3><p>Total Penduduk</p></div></div>
+      <div class="stat-card"><div class="stat-icon cyan"><i class="ti ti-man"></i></div><div class="stat-info"><h3 id="sLaki">-</h3><p>Laki-laki</p></div></div>
+      <div class="stat-card"><div class="stat-icon rose"><i class="ti ti-woman"></i></div><div class="stat-info"><h3 id="sPerempuan">-</h3><p>Perempuan</p></div></div>
+      <div class="stat-card"><div class="stat-icon green"><i class="ti ti-home-2"></i></div><div class="stat-info"><h3 id="sKK">-</h3><p>Kepala Keluarga</p></div></div>
+      <div class="stat-card"><div class="stat-icon amber"><i class="ti ti-briefcase"></i></div><div class="stat-info"><h3 id="sPekerjaan">-</h3><p>Jenis Pekerjaan</p></div></div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3><i class="ti ti-gender-bigender"></i> Jenis Kelamin</h3>
+        <div class="chart-canvas-wrap"><canvas id="chartJK"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3><i class="ti ti-heart"></i> Status Perkawinan</h3>
+        <div class="chart-canvas-wrap"><canvas id="chartStatus"></canvas></div>
+      </div>
+      <div class="chart-card chart-full">
+        <h3><i class="ti ti-briefcase"></i> 10 Pekerjaan Terbanyak</h3>
+        <div class="chart-canvas-wrap"><canvas id="chartPekerjaan"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3><i class="ti ti-school"></i> Pendidikan</h3>
+        <div class="chart-canvas-wrap"><canvas id="chartPendidikan"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3><i class="ti ti-users-group"></i> SHDK (Hubungan Dalam Keluarga)</h3>
+        <div class="chart-canvas-wrap"><canvas id="chartSHDK"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fmt = n => new Intl.NumberFormat('id-ID').format(n);
+    const colors = ['#3b82f6','#f43f5e','#10b981','#f59e0b','#8b5cf6','#06b6d4','#ec4899','#14b8a6','#f97316','#6366f1','#84cc16','#e11d48'];
+
+    async function init() {
+      try {
+        const authRes = await fetch('/api/auth/status');
+        const authData = await authRes.json();
+        if (authData.loggedIn) {
+          document.getElementById('btnLogout').style.display = 'flex';
+          document.getElementById('linkAdminBerita').style.display = 'flex';
+          document.getElementById('linkAdminPenduduk').style.display = 'flex';
+        }
+
+        const res = await fetch('/api/penduduk/stats');
+        const d = await res.json();
+        if (d.status !== 'success') return;
+
+        const laki = d.jenis_kelamin.find(j=>j.jenis_kelamin==='L');
+        const pr = d.jenis_kelamin.find(j=>j.jenis_kelamin==='P');
+        const kk = d.shdk ? d.shdk.find(s=>s.shdk==='Kepala Keluarga') : null;
+
+        document.getElementById('sTotal').textContent = fmt(d.total_penduduk);
+        document.getElementById('sLaki').textContent = fmt(laki?laki.jumlah:0);
+        document.getElementById('sPerempuan').textContent = fmt(pr?pr.jumlah:0);
+        document.getElementById('sKK').textContent = fmt(kk?kk.jumlah:0);
+        document.getElementById('sPekerjaan').textContent = d.pekerjaan.length + '+';
+
+        // JK Pie
+        new Chart(document.getElementById('chartJK'), {
+          type: 'doughnut',
+          data: { labels: ['Laki-laki','Perempuan'], datasets: [{ data: [laki?laki.jumlah:0, pr?pr.jumlah:0], backgroundColor: ['#3b82f6','#f43f5e'], borderWidth: 0 }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+        });
+
+        // Status Pie
+        new Chart(document.getElementById('chartStatus'), {
+          type: 'doughnut',
+          data: { labels: d.status_perkawinan.map(s=>s.status), datasets: [{ data: d.status_perkawinan.map(s=>s.jumlah), backgroundColor: colors, borderWidth: 0 }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+        });
+
+        // Pekerjaan Bar
+        new Chart(document.getElementById('chartPekerjaan'), {
+          type: 'bar',
+          data: { labels: d.pekerjaan.map(p=>p.pekerjaan), datasets: [{ label: 'Jumlah', data: d.pekerjaan.map(p=>p.jumlah), backgroundColor: colors.slice(0,d.pekerjaan.length), borderRadius: 6, borderSkipped: false }] },
+          options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } } } }
+        });
+
+        // Pendidikan
+        if (d.pendidikan) {
+          const pddk = d.pendidikan.filter(p=>p.pendidikan && p.pendidikan.trim()!=='').slice(0,8);
+          new Chart(document.getElementById('chartPendidikan'), {
+            type: 'doughnut',
+            data: { labels: pddk.map(p=>p.pendidikan), datasets: [{ data: pddk.map(p=>p.jumlah), backgroundColor: colors, borderWidth: 0 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { size: 10 } } } } }
+          });
+        }
+
+        // SHDK
+        if (d.shdk) {
+          const shdk = d.shdk.filter(s=>s.shdk && s.shdk.trim()!=='').slice(0,8);
+          new Chart(document.getElementById('chartSHDK'), {
+            type: 'pie',
+            data: { labels: shdk.map(s=>s.shdk), datasets: [{ data: shdk.map(s=>s.jumlah), backgroundColor: colors, borderWidth: 0 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { size: 10 } } } } }
+          });
+        }
+      } catch(e) { console.error('Gagal memuat statistik:', e); }
+    }
+
+    async function doLogout() {
+      await fetch('/api/logout', { method: 'POST' });
+      window.location.href = '/login';
+    }
+
+    init();
+  </script>
+</body>
+</html>

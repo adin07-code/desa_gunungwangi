@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Info Publik - Desa Gunungwangi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=1.1">
+
+</head>
+<body>
+  <div class="topbar"><a href="/"><i class="ti ti-arrow-left"></i> Kembali ke Beranda</a></div>
+  <div class="page-hero"><h1><i class="ti ti-info-circle"></i> Info Publik</h1><p>Transparansi Informasi Desa</p></div>
+  <div class="container">
+    <div class="card">
+      <table>
+        <thead><tr><th>Judul Dokumen</th><th>Kategori</th><th>Tahun</th><th>Unduh</th></tr></thead>
+        <tbody id="dataList"></tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    fetch('/api/info').then(r=>r.json()).then(d=>{
+      document.getElementById('dataList').innerHTML = d.data.map(i=>`<tr><td>${i.judul}</td><td>${i.kategori}</td><td>${i.tahun}</td><td><a href="${i.file}" class="btn-dl"><i class="ti ti-download"></i> Unduh</a></td></tr>`).join('');
+    });
+  </script>
+</body>
+</html>

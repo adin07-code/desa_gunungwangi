@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Desa - Desa Gunungwangi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=1.1">
+  <style>
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.5rem}
+    .gallery-item{border-radius:var(--radius-lg);overflow:hidden;position:relative;box-shadow:var(--shadow-md);aspect-ratio:4/3}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+    .gallery-item:hover img{transform:scale(1.1)}
+    .overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;padding:1rem;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transition:opacity .3s; pointer-events: none;}
+    .gallery-item:hover .overlay{opacity:1}
+    .title{font-family:var(--font-heading);font-weight:700;font-size:1.1rem;margin-bottom:.25rem}.category{font-size:.8rem;color:var(--secondary-light)}
+    
+    /* Lightbox Styles */
+    .lightbox { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 2000; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
+    .lightbox.active { display: flex; opacity: 1; }
+    .lightbox img { max-width: 90%; max-height: 80vh; border-radius: var(--radius-md); box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform: scale(0.9); transition: transform 0.3s ease; }
+    .lightbox.active img { transform: scale(1); }
+    .lightbox-close { position: absolute; top: 2rem; right: 2rem; color: white; font-size: 2rem; background: none; border: none; cursor: pointer; opacity: 0.7; transition: opacity 0.3s; }
+    .lightbox-close:hover { opacity: 1; }
+    .lightbox-caption { position: absolute; bottom: 2rem; color: white; text-align: center; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+  </style>
+</head>
+<body>
+  <div class="topbar"><a href="/"><i class="ti ti-arrow-left"></i> Kembali ke Beranda</a></div>
+  <div class="page-hero"><h1><i class="ti ti-photo"></i> Galeri Desa</h1><p>Kumpulan Foto Kegiatan dan Potensi Desa</p></div>
+  <div class="container">
+    <div class="grid" id="dataList"></div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close"><i class="ti ti-x"></i></button>
+    <img src="" alt="Gallery Image" id="lightbox-img">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <script>
+    fetch('/api/galeri').then(r=>r.json()).then(d=>{
+      document.getElementById('dataList').innerHTML = d.data.map(i=>`
+        <div class="gallery-item" style="cursor:pointer;" onclick="openLightbox('${i.gambar}', '${i.judul}')">
+          <img src="${i.gambar}" alt="${i.judul}" loading="lazy">
+          <div class="overlay">
+            <div class="title">${i.judul}</div>
+            <div class="category"><i class="ti ti-tag"></i> ${i.kategori}</div>
+          </div>
+        </div>
+      `).join('');
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(e) {
+      if (e.target === lightbox || e.target.closest('.lightbox-close')) {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+  </script>
+</body>
+</html>

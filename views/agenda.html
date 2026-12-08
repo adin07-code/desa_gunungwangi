@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Kegiatan - Desa Gunungwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=1.1">
+  <style>
+    body{background:var(--bg-page)}.topbar{background:linear-gradient(135deg,var(--primary),var(--secondary));padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between}.topbar a{color:#fff;text-decoration:none;font-family:var(--font-heading);font-weight:600;display:flex;align-items:center;gap:.5rem}
+    .hero-agenda{background:linear-gradient(135deg,#0f172a,#1e3a5f,#155e75);padding:2.5rem 2rem 4rem;text-align:center;color:#fff}.hero-agenda h1{font-family:var(--font-heading);font-size:2rem;font-weight:800;margin-bottom:.5rem}.hero-agenda p{opacity:.8}
+    .agenda-container{max-width:1100px;margin:-2rem auto 2rem;padding:0 1rem}
+    .agenda-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem}
+    .card{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);overflow:hidden}
+    .card-header{padding:1rem 1.5rem;font-family:var(--font-heading);font-weight:700;display:flex;align-items:center;gap:.5rem;color:#fff;background:linear-gradient(135deg,var(--primary),var(--secondary))}
+    .card-body{padding:1.5rem}
+    .cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}.cal-nav button{background:none;border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:.35rem .6rem;cursor:pointer;transition:var(--transition)}.cal-nav button:hover{background:var(--bg-page)}.cal-title{font-family:var(--font-heading);font-weight:700;font-size:1rem}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.cal-head{text-align:center;font-size:.7rem;font-weight:700;color:var(--text-secondary);padding:.5rem 0;text-transform:uppercase}
+    .cal-day{text-align:center;padding:.6rem .25rem;border-radius:var(--radius-sm);font-size:.85rem;cursor:pointer;transition:var(--transition);position:relative}.cal-day:hover{background:var(--bg-page)}.cal-day.today{background:var(--secondary);color:#fff;font-weight:700}.cal-day.other{color:#cbd5e1}.cal-day.has-event::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--secondary)}
+    .event-list{max-height:500px;overflow-y:auto}
+    .event-item{padding:1rem;border-left:4px solid var(--secondary);margin-bottom:.75rem;background:var(--bg-page);border-radius:0 var(--radius-md) var(--radius-md) 0;transition:var(--transition)}.event-item:hover{transform:translateX(3px);box-shadow:var(--shadow-sm)}
+    .event-date{font-size:.75rem;color:var(--secondary);font-weight:700;margin-bottom:.25rem}.event-title{font-weight:700;font-size:.95rem;color:var(--text-heading)}.event-meta{font-size:.8rem;color:var(--text-secondary);margin-top:.25rem}.event-badge{display:inline-block;padding:.15rem .4rem;border-radius:var(--radius-sm);font-size:.7rem;font-weight:600;background:linear-gradient(135deg,#e0f2fe,#f0f9ff);color:var(--primary);margin-top:.35rem}
+    @media(max-width:768px){.agenda-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><a href="/"><i class="ti ti-arrow-left"></i> Desa Gunungwangi</a></div>
+  <div class="hero-agenda"><h1><i class="ti ti-calendar-event"></i> Agenda & Kegiatan</h1><p>Jadwal Kegiatan Pemerintah Desa Gunungwangi</p></div>
+  <div class="agenda-container">
+    <div class="agenda-grid">
+      <div class="card">
+        <div class="card-header"><i class="ti ti-calendar"></i> Kalender</div>
+        <div class="card-body">
+          <div class="cal-nav"><button onclick="changeMonth(-1)"><i class="ti ti-chevron-left"></i></button><span class="cal-title" id="calTitle"></span><button onclick="changeMonth(1)"><i class="ti ti-chevron-right"></i></button></div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><i class="ti ti-list-check"></i> Daftar Kegiatan</div>
+        <div class="card-body event-list" id="eventList"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    let currentDate=new Date();let events=[];
+    const months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    const days=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+    const catColors={'Upacara':'#ef4444','Kesehatan':'#10b981','Rapat':'#3b82f6','Musyawarah':'#8b5cf6','Kegiatan':'#f59e0b','Pelatihan':'#06b6d4','Hari Nasional':'#e11d48'};
+
+    function renderCalendar(){
+      const y=currentDate.getFullYear(),m=currentDate.getMonth();
+      document.getElementById('calTitle').textContent=`${months[m]} ${y}`;
+      const firstDay=new Date(y,m,1).getDay();const daysInMonth=new Date(y,m+1,0).getDate();const daysInPrev=new Date(y,m,0).getDate();
+      const today=new Date();const isThisMonth=today.getFullYear()===y&&today.getMonth()===m;
+      const eventDays=events.filter(e=>{const d=new Date(e.tanggal);return d.getFullYear()===y&&d.getMonth()===m}).map(e=>new Date(e.tanggal).getDate());
+      let html=days.map(d=>`<div class="cal-head">${d}</div>`).join('');
+      for(let i=firstDay-1;i>=0;i--)html+=`<div class="cal-day other">${daysInPrev-i}</div>`;
+      for(let d=1;d<=daysInMonth;d++){
+        const isToday=isThisMonth&&d===today.getDate();const hasEvent=eventDays.includes(d);
+        html+=`<div class="cal-day${isToday?' today':''}${hasEvent?' has-event':''}">${d}</div>`;
+      }
+      const remaining=42-(firstDay+daysInMonth);
+      for(let d=1;d<=remaining;d++)html+=`<div class="cal-day other">${d}</div>`;
+      document.getElementById('calGrid').innerHTML=html;
+    }
+    function changeMonth(delta){currentDate.setMonth(currentDate.getMonth()+delta);renderCalendar();}
+    function renderEvents(){
+      const sorted=[...events].sort((a,b)=>new Date(a.tanggal)-new Date(b.tanggal));
+      document.getElementById('eventList').innerHTML=sorted.map(e=>{
+        const d=new Date(e.tanggal);const dateStr=`${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+        const color=catColors[e.kategori]||'var(--secondary)';
+        return `<div class="event-item" style="border-left-color:${color}"><div class="event-date"><i class="ti ti-calendar-event"></i> ${dateStr} · ${e.waktu} WIB</div><div class="event-title">${e.judul}</div><div class="event-meta"><i class="ti ti-map-pin"></i> ${e.lokasi}</div><div class="event-meta">${e.deskripsi}</div><div class="event-badge" style="background:${color}22;color:${color}">${e.kategori}</div></div>`;
+      }).join('')||'<div style="text-align:center;color:var(--text-secondary);padding:2rem">Belum ada agenda</div>';
+    }
+    async function init(){
+      const res=await fetch('/api/agenda');const d=await res.json();events=d.data;
+      renderCalendar();renderEvents();
+    }
+    init();
+  </script>
+</body>
+</html>

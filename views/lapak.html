@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direktori UMKM - Desa Gunungwangi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=1.1">
+  <style>
+    body{background:var(--bg-page)}
+    .topbar{background:linear-gradient(135deg,var(--primary),var(--secondary));padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+    .topbar a{color:#fff;text-decoration:none;font-weight:600;display:flex;align-items:center;gap:.5rem}
+    
+    .hero-umkm {
+      background: linear-gradient(135deg, #0f172a, #1e3a5f);
+      padding: 4rem 2rem 6rem;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-umkm::after {
+      content: ''; position: absolute; bottom: -50px; left: -50px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%); border-radius: 50%;
+    }
+    .hero-umkm h1 { font-family: var(--font-heading); font-weight: 800; font-size: 2.2rem; margin-bottom: 0.5rem; color: #fff; }
+    .hero-umkm p { opacity: 0.9; max-width: 600px; margin: 0 auto; line-height: 1.6; color: #f1f5f9; }
+    
+    .container { max-width: 1200px; margin: -3rem auto 2rem; padding: 0 1rem; position: relative; z-index: 10; }
+    
+    /* Search Bar */
+    .search-box { background: white; padding: 1rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); margin-bottom: 2rem; display: flex; gap: 1rem; align-items: center; }
+    .search-box input { flex: 1; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: var(--font-body); font-size: 0.95rem; }
+    .search-box input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+    .search-box i { font-size: 1.25rem; color: var(--text-secondary); }
+
+    /* Grid UMKM */
+    .grid-umkm { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+    .umkm-card { background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 1.5rem; transition: var(--transition); border-top: 4px solid var(--primary); }
+    .umkm-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    
+    .umkm-header { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; }
+    .umkm-icon { width: 50px; height: 50px; border-radius: var(--radius-md); background: rgba(37,99,235,0.1); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+    .umkm-title h3 { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--text-heading); margin-bottom: 0.2rem; }
+    .umkm-title p { font-size: 0.85rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.25rem; }
+    
+    .umkm-details { font-size: 0.85rem; color: var(--text-primary); border-top: 1px solid var(--border-color); padding-top: 1rem; }
+    .detail-item { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+    .detail-item span:first-child { color: var(--text-secondary); font-weight: 500; }
+    .detail-item span:last-child { font-weight: 600; text-align: right; }
+    
+    .badge { padding: 0.2rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.25rem; }
+    .badge-halal { background: #dcfce7; color: #166534; }
+    .badge-nib { background: #e0e7ff; color: #3730a3; }
+    
+    .empty-state { text-align: center; padding: 3rem; color: var(--text-secondary); grid-column: 1 / -1; background: white; border-radius: var(--radius-lg); }
+    .empty-state i { font-size: 3rem; opacity: 0.5; margin-bottom: 1rem; display: block; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="/"><i class="ti ti-arrow-left"></i> Beranda</a>
+    <div style="color: white; font-size: 0.85rem; font-weight: 500;"><i class="ti ti-building-store"></i> UMKM Gunungwangi</div>
+  </div>
+  
+  <div class="hero-umkm">
+    <h1><i class="ti ti-building-store"></i> Direktori UMKM Desa</h1>
+    <p>Mendukung pertumbuhan ekonomi lokal melalui pendataan dan legalisasi (NIB & Halal) Pelaku Usaha Mikro Kecil dan Menengah di Desa Gunungwangi.</p>
+  </div>
+  
+  <div class="container">
+    <div class="search-box">
+      <i class="ti ti-search"></i>
+      <input type="text" id="searchInput" placeholder="Cari nama usaha, pemilik, atau jenis usaha..." onkeyup="filterUMKM()">
+    </div>
+    
+    <div class="grid-umkm" id="umkmList">
+      <div class="empty-state"><i class="ti ti-loader"></i><p>Memuat data UMKM...</p></div>
+    </div>
+  </div>
+
+  <script>
+    let umkmData = [];
+
+    // Tentukan icon berdasarkan jenis usaha (simple mapping)
+    function getIconForUsaha(jenis) {
+      const j = jenis.toLowerCase();
+      if (j.includes('makan') || j.includes('minum') || j.includes('sorabi') || j.includes('kopi') || j.includes('sosis') || j.includes('roti') || j.includes('kue')) return 'ti-coffee';
+      if (j.includes('toko') || j.includes('warung') || j.includes('klontong') || j.includes('kelontong')) return 'ti-building-store';
+      if (j.includes('bengkel') || j.includes('las') || j.includes('motor')) return 'ti-tool';
+      if (j.includes('jahit') || j.includes('pakaian') || j.includes('kain')) return 'ti-cut';
+      if (j.includes('sayur') || j.includes('buah') || j.includes('tani') || j.includes('pupuk')) return 'ti-leaf';
+      if (j.includes('ternak') || j.includes('ayam') || j.includes('ikan')) return 'ti-fish';
+      return 'ti-briefcase'; // default
+    }
+
+    function renderCards(data) {
+      const container = document.getElementById('umkmList');
+      if (!data || data.length === 0) {
+        container.innerHTML = '<div class="empty-state"><i class="ti ti-mood-empty"></i><p>Data UMKM tidak ditemukan.</p></div>';
+        return;
+      }
+      
+      container.innerHTML = data.map(item => `
+        <div class="umkm-card">
+          <div class="umkm-header">
+            <div class="umkm-icon"><i class="ti ${getIconForUsaha(item.jenis_usaha)}"></i></div>
+            <div class="umkm-title">
+              <h3>${item.jenis_usaha || 'Usaha UMKM'}</h3>
+              <p><i class="ti ti-user"></i> ${item.nama_pemilik}</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            ${item.nib ? `<span class="badge badge-nib"><i class="ti ti-certificate"></i> NIB: ${item.nib}</span>` : ''}
+            ${item.sertifikasi_halal ? `<span class="badge badge-halal"><i class="ti ti-shield-check"></i> Halal</span>` : ''}
+          </div>
+          
+          <div class="umkm-details">
+            <div class="detail-item">
+              <span>Pemilik</span>
+              <span>${item.nama_pemilik}</span>
+            </div>
+            ${item.sertifikasi_halal ? `
+            <div class="detail-item">
+              <span>Sertifikat Halal</span>
+              <span style="font-size: 0.75rem;">${item.sertifikasi_halal}</span>
+            </div>` : ''}
+            ${item.pirt ? `
+            <div class="detail-item">
+              <span>PIRT</span>
+              <span>${item.pirt}</span>
+            </div>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterUMKM() {
+      const term = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = umkmData.filter(i => 
+        (i.nama_pemilik && i.nama_pemilik.toLowerCase().includes(term)) || 
+        (i.jenis_usaha && i.jenis_usaha.toLowerCase().includes(term))
+      );
+      renderCards(filtered);
+    }
+
+    fetch('/api/lapak')
+      .then(res => res.json())
+      .then(d => {
+        if (d.status === 'success') {
+          umkmData = d.data;
+          renderCards(umkmData);
+        } else {
+          document.getElementById('umkmList').innerHTML = `<div class="empty-state"><i class="ti ti-alert-circle"></i><p>Gagal memuat data.</p></div>`;
+        }
+      })
+      .catch(e => {
+        document.getElementById('umkmList').innerHTML = `<div class="empty-state"><i class="ti ti-plug-x"></i><p>Koneksi terputus.</p></div>`;
+      });
+  </script>
+</body>
+</html>

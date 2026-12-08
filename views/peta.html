@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Desa - Desa Gunungwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=1.1">
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+</head>
+<body>
+  <div class="topbar"><a href="/"><i class="ti ti-arrow-left"></i> Kembali ke Beranda</a></div>
+  <div class="page-hero"><h1><i class="ti ti-map-2"></i> Peta Desa</h1><p>Peta interaktif wilayah Desa Gunungwangi</p></div>
+  <div class="container">
+    <div class="card" style="padding: 0;">
+      <div class="map-container" id="map" style="height: 600px; width: 100%; border-radius: var(--radius-lg); overflow: hidden; z-index: 1;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Koordinat pusat Gunungwangi, Argapura (Perkiraan)
+      const lat = -6.879353952273749;
+      const lng = 108.32290877942938;
+      
+      const map = L.map('map').setView([lat, lng], 15);
+
+      // Tambahkan tile layer (peta satelit Google Maps sebagai base)
+      L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        attribution: '© Google Maps'
+      }).addTo(map);
+
+      // Tambahkan tile jalan sebagai layer di atasnya (opsional, hybrid)
+      L.tileLayer('https://mt1.google.com/vt/lyrs=h&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        attribution: '© Google Maps'
+      }).addTo(map);
+
+      // Marker Balai Desa
+      const customIcon = L.icon({
+        iconUrl: 'https://cdn-icons-png.flaticon.com/512/684/684908.png',
+        iconSize: [38, 38],
+        iconAnchor: [19, 38],
+        popupAnchor: [0, -38]
+      });
+
+      L.marker([lat, lng], {icon: customIcon}).addTo(map)
+        .bindPopup('<b>Balai Desa Gunungwangi</b><br>Kecamatan Argapura<br>Kabupaten Majalengka.')
+        .openPopup();
+    });
+  </script>
+</body>
+</html>

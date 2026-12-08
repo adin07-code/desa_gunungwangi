@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>Website Resmi Desa Gunungwangi</title>
+  <meta name="description" content="Website Resmi Desa Gunungwangi Kecamatan Argapura, Kabupaten Majalengka, Provinsi Jawa Barat">
+  <meta name="keywords" content="Desa Gunungwangi, Argapura, Majalengka, Jawa Barat, Pemerintah Desa">
+  <meta name="subject" content="Situs Web Desa">
+  <meta name="copyright" content="Desa Gunungwangi">
+  <meta name="language" content="Indonesia">
+  <meta name="Classification" content="Government">
+  <meta name="theme-color" content="#155e75">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/images/hero-bg.png">
+
+  <meta property="og:site_name" content="Desa Gunungwangi">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://desagunungwangi.id/">
+  <meta property="og:title" content="Website Resmi Desa Gunungwangi">
+  <meta property="og:description" content="Website Resmi Desa Gunungwangi Kecamatan Argapura, Kabupaten Majalengka, Provinsi Jawa Barat">
+  <meta property="og:image" content="https://desagunungwangi.id/images/hero-bg.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Website Resmi Desa Gunungwangi">
+  <meta name="twitter:description" content="Situs Web Resmi Desa Gunungwangi, Argapura, Majalengka">
+  <meta name="twitter:image" content="https://desagunungwangi.id/images/hero-bg.png">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css?v=3">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+</head>
+<body>
+
+  <!-- WHATSAPP WIDGET -->
+  <div id="wa-widget" style="position: fixed; bottom: 6rem; right: 2rem; z-index: 1000; display: flex; flex-direction: column; align-items: flex-end;">
+    <!-- Form Window -->
+    <div id="waWindow" style="display: none; width: 320px; background: var(--bg-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); overflow: hidden; margin-bottom: 1rem; border: 1px solid var(--border-color); flex-direction: column;">
+      <div style="background: #25D366; padding: 1rem; color: white; display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 600;">
+          <i class="ti ti-brand-whatsapp" style="font-size: 1.25rem;"></i> Hubungi via WhatsApp
+        </div>
+        <button onclick="toggleWA()" style="background: none; border: none; color: white; cursor: pointer;"><i class="ti ti-x"></i></button>
+      </div>
+      <div style="padding: 1rem; background: var(--bg-page);">
+        <p style="font-size: 0.9rem; margin-bottom: 1rem; color: var(--text-secondary);">Silakan isi form di bawah ini untuk memulai obrolan dengan kami.</p>
+        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <input type="text" id="waName" placeholder="Nama Anda" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-card); color: var(--text-primary); font-family: var(--font-body); outline: none;">
+          <textarea id="waMessage" placeholder="Pesan Anda..." rows="3" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-card); color: var(--text-primary); font-family: var(--font-body); resize: none; outline: none;"></textarea>
+          <button onclick="sendWA()" style="width: 100%; padding: 0.75rem; background: #25D366; color: white; border: none; border-radius: var(--radius-md); font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.5rem;">
+            <i class="ti ti-send"></i> Kirim Pesan
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Floating Button -->
+    <button onclick="toggleWA()" style="width: 60px; height: 60px; border-radius: 50%; background: #25D366; color: white; border: none; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); font-size: 2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.3s;">
+      <i class="ti ti-brand-whatsapp"></i>
+    </button>
+  </div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <!-- Mobile: Brand + Menu Button -->
+      <div class="navbar-brand">
+        <img src="images/lambang.png?v=1.1" alt="Logo Majalengka" style="height:36px; display:none;">
+        <span style="display:none;">Desa Gunungwangi</span>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <i class="ti ti-menu-2"></i>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <ul class="nav-list" id="navList">
+        <li class="nav-item">
+          <a href="/" class="nav-link active"><i class="ti ti-home icon"></i></a>
+        </li>
+        <li class="nav-item">
+          <a href="/profil" class="nav-link">Profil Desa <i class="ti ti-chevron-down chevron"></i></a>
+          <ul class="nav-dropdown">
+            <li class="nav-dropdown-item"><a href="/profil" class="nav-dropdown-link">Sejarah & Visi Misi</a></li>
+            <li class="nav-dropdown-item"><a href="/profil" class="nav-dropdown-link">Struktur Organisasi</a></li>
+            <li class="nav-dropdown-item"><a href="/profil" class="nav-dropdown-link">Gambaran Umum Desa</a></li>
+            <li class="nav-dropdown-item"><a href="/idm" class="nav-dropdown-link">Status IDM Desa</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link">Data dan Informasi <i class="ti ti-chevron-down chevron"></i></a>
+          <ul class="nav-dropdown">
+            <li class="nav-dropdown-item"><a href="/penduduk" class="nav-dropdown-link">Data Penduduk</a></li>
+            <li class="nav-dropdown-item"><a href="/dashboard" class="nav-dropdown-link">Dashboard Statistik</a></li>
+            <li class="nav-dropdown-item"><a href="/apbdes" class="nav-dropdown-link">APBDesa</a></li>
+            <li class="nav-dropdown-item"><a href="/idm" class="nav-dropdown-link">Infografis IDM</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="/lembaga" class="nav-link">Lembaga <i class="ti ti-chevron-down chevron"></i></a>
+          <ul class="nav-dropdown">
+            <li class="nav-dropdown-item"><a href="/lembaga" class="nav-dropdown-link">BPD</a></li>
+            <li class="nav-dropdown-item"><a href="/lembaga" class="nav-dropdown-link">TP PKK Desa</a></li>
+            <li class="nav-dropdown-item"><a href="/lembaga" class="nav-dropdown-link">Karang Taruna</a></li>
+            <li class="nav-dropdown-item"><a href="/lembaga" class="nav-dropdown-link">LPMD</a></li>
+            <li class="nav-dropdown-item"><a href="/lembaga" class="nav-dropdown-link">Sat Linmas</a></li>
+            <li class="nav-dropdown-item"><a href="/bumdes" class="nav-dropdown-link">BUMDes Saluyu</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="/berita" class="nav-link">Berita dan Kegiatan</a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link">Layanan <i class="ti ti-chevron-down chevron"></i></a>
+          <ul class="nav-dropdown">
+            <li class="nav-dropdown-item"><a href="/surat" class="nav-dropdown-link">Surat Online (e-Surat)</a></li>
+            <li class="nav-dropdown-item"><a href="/bansos" class="nav-dropdown-link">Cek Bansos</a></li>
+            <li class="nav-dropdown-item"><a href="/pengaduan" class="nav-dropdown-link">Pengaduan Masyarakat</a></li>
+            <li class="nav-dropdown-item"><a href="/bank-sampah" class="nav-dropdown-link">Bank Sampah</a></li>
+            <li class="nav-dropdown-item"><a href="/musdes" class="nav-dropdown-link">Musyawarah Desa <span style="background:#7c3aed;color:white;font-size:0.6rem;padding:2px 6px;border-radius:10px;margin-left:5px">Baru</span></a></li>
+            <li class="nav-dropdown-item"><a href="/login" class="nav-dropdown-link">Login Admin</a></li>
+          </ul>
+        </li>
+        <!-- Utilities -->
+        <li class="nav-item" style="margin-left: 1rem; position: relative;">
+          <a href="#" class="nav-link" id="notifToggle"><i class="ti ti-bell icon"></i><span style="position:absolute; top:8px; right:10px; width:8px; height:8px; background:#ef4444; border-radius:50%"></span></a>
+          <div class="nav-dropdown" style="right: 0; left: auto; min-width: 280px; padding: 1rem;">
+            <div style="font-weight: 700; margin-bottom: 0.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Notifikasi (2)</div>
+            <div style="font-size: 0.8rem; margin-bottom: 0.5rem; color: var(--text-secondary)"><i class="ti ti-info-circle"></i> Pengaduan #PGD-123 sedang diproses.</div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary)"><i class="ti ti-check"></i> Surat #SRT-045 telah selesai.</div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" id="themeToggle" style="background:none; border:none;" title="Toggle Dark Mode"><i class="ti ti-moon icon"></i></button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== MOBILE DRAWER ========== -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <nav class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-header">
+      <img src="images/lambang.png?v=1.1" alt="Logo">
+      <div class="info">
+        <h3>DESA GUNUNGWANGI</h3>
+        <p>Kec. Argapura, Kab. Majalengka</p>
+      </div>
+    </div>
+    <ul class="mobile-nav-list">
+      <li class="mobile-nav-item"><a href="/" class="mobile-nav-link"><span><i class="ti ti-home" style="margin-right:0.5rem"></i> Beranda</span></a></li>
+      <li class="mobile-nav-item">
+        <a class="mobile-nav-link" data-toggle="mobileSubProfil"><span><i class="ti ti-building-community" style="margin-right:0.5rem"></i> Profil Desa</span><i class="ti ti-chevron-down chevron"></i></a>
+        <div class="mobile-subnav" id="mobileSubProfil"><a href="/profil">Profil Desa</a><a href="/idm">Status IDM</a></div>
+      </li>
+      <li class="mobile-nav-item">
+        <a class="mobile-nav-link" data-toggle="mobileSubData"><span><i class="ti ti-database" style="margin-right:0.5rem"></i> Data dan Informasi</span><i class="ti ti-chevron-down chevron"></i></a>
+        <div class="mobile-subnav" id="mobileSubData"><a href="/penduduk">Data Penduduk</a><a href="/dashboard">Dashboard Statistik</a><a href="/apbdes">APBDesa</a><a href="/idm">Infografis IDM</a></div>
+      </li>
+      <li class="mobile-nav-item">
+        <a href="/lembaga" class="mobile-nav-link"><span><i class="ti ti-users-group" style="margin-right:0.5rem"></i> Lembaga</span></a>
+      </li>
+      <li class="mobile-nav-item"><a href="/agenda" class="mobile-nav-link"><span><i class="ti ti-news" style="margin-right:0.5rem"></i> Berita & Agenda</span></a></li>
+      <li class="mobile-nav-item">
+        <a class="mobile-nav-link" data-toggle="mobileSubLayanan"><span><i class="ti ti-headset" style="margin-right:0.5rem"></i> Layanan</span><i class="ti ti-chevron-down chevron"></i></a>
+        <div class="mobile-subnav" id="mobileSubLayanan"><a href="/surat">Surat Online</a><a href="/bansos">Cek Bansos</a><a href="/pengaduan">Pengaduan</a><a href="/bank-sampah">Bank Sampah</a><a href="/musdes">Musyawarah Desa 🆕</a><a href="/login">Login Admin</a></div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <header class="hero" id="header">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-decoration hero-decoration-1"></div>
+    <div class="hero-decoration hero-decoration-2"></div>
+
+    <div class="hero-content">
+      <img src="images/lambang.png?v=1.1" alt="Logo Desa Gunungwangi" class="hero-logo">
+      <h1 class="hero-title hero-title-large" style="margin-bottom: 0.5rem;">
+        Desa Gunungwangi
+      </h1>
+      <div style="font-size: 1.5rem; color: #f8fafc; font-weight: 600; margin-bottom: 0.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.4);">
+        <span id="typingText">WEBSITE|</span>
+      </div>
+      <p class="hero-location hero-location-text">
+        Kec. Argapura Kab. Majalengka
+      </p>
+      <div class="hero-search" style="position: relative;">
+        <input type="text" placeholder="Cari informasi desa..." id="heroSearch" autocomplete="off">
+        <button type="button" aria-label="Cari" id="heroSearchBtn"><i class="ti ti-search"></i></button>
+        <!-- Search Dropdown -->
+        <div id="searchDropdown" style="display: none; position: absolute; top: 110%; left: 0; right: 0; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); max-height: 350px; overflow-y: auto; text-align: left; z-index: 100; border: 1px solid rgba(0,0,0,0.05); flex-direction: column;">
+          <!-- Results injected via JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Logic Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('heroSearch');
+      const searchBtn = document.getElementById('heroSearchBtn');
+      const searchDropdown = document.getElementById('searchDropdown');
+
+      // Local quick links to search
+      const quickLinks = [
+        { title: 'Profil Desa', url: '/profil', icon: 'ti-building-community', type: 'Halaman' },
+        { title: 'BUMDes Saluyu', url: '/bumdes', icon: 'ti-building-store', type: 'Layanan' },
+        { title: 'Data Penduduk', url: '/penduduk', icon: 'ti-users', type: 'Data' },
+        { title: 'Dashboard Statistik', url: '/dashboard', icon: 'ti-chart-bar', type: 'Data' },
+        { title: 'Layanan e-Surat', url: '/surat', icon: 'ti-mail', type: 'Layanan' },
+        { title: 'Pengaduan Masyarakat', url: '/pengaduan', icon: 'ti-message-report', type: 'Layanan' },
+        { title: 'Agenda & Kegiatan', url: '/agenda', icon: 'ti-calendar-event', type: 'Informasi' },
+        { title: 'Lembaga Desa', url: '/lembaga', icon: 'ti-users-group', type: 'Informasi' },
+        { title: 'Lapak Desa (UMKM)', url: '/lapak', icon: 'ti-shopping-bag', type: 'Layanan' }
+      ];
+
+      let debounceTimer;
+
+      const performSearch = async (query) => {
+        if (!query || query.length < 2) {
+          searchDropdown.style.display = 'none';
+          return;
+        }
+
+        searchDropdown.style.display = 'flex';
+        searchDropdown.innerHTML = '<div style="padding: 1.5rem; text-align: center; color: var(--text-secondary);"><i class="ti ti-loader" style="animation: spin 1s linear infinite; font-size: 1.5rem;"></i><div style="margin-top:0.5rem; font-size:0.9rem;">Mencari...</div></div>';
+
+        const q = query.toLowerCase();
+        let resultsHTML = '';
+
+        // 1. Search Quick Links
+        const matchedLinks = quickLinks.filter(item => item.title.toLowerCase().includes(q) || item.type.toLowerCase().includes(q));
+        if (matchedLinks.length > 0) {
+          resultsHTML += '<div style="padding: 0.75rem 1rem 0.25rem; font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px;">Menu & Layanan</div>';
+          matchedLinks.forEach(item => {
+            resultsHTML += `
+              <a href="${item.url}" style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; color: var(--text-primary); text-decoration: none; border-bottom: 1px solid #f1f5f9; transition: background 0.2s;">
+                <div style="width: 32px; height: 32px; border-radius: 8px; background: #e0f2fe; color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;"><i class="ti ${item.icon}"></i></div>
+                <div style="flex: 1;">
+                  <div style="font-weight: 600; font-size: 0.95rem;">${item.title}</div>
+                  <div style="font-size: 0.75rem; color: var(--text-secondary);">${item.type}</div>
+                </div>
+                <i class="ti ti-chevron-right" style="color: #cbd5e1;"></i>
+              </a>
+            `;
+          });
+        }
+
+        // 2. Search Berita/Agenda via API
+        try {
+          // Because we don't have a dedicated search endpoint, we fetch all and filter client-side for simplicity
+          const res = await fetch('/api/berita');
+          const data = await res.json();
+          const berita = data.data || [];
+          
+          const matchedBerita = berita.filter(b => b.judul.toLowerCase().includes(q) || (b.kategori && b.kategori.toLowerCase().includes(q)));
+          
+          if (matchedBerita.length > 0) {
+            resultsHTML += '<div style="padding: 1rem 1rem 0.25rem; font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px;">Berita & Pengumuman</div>';
+            matchedBerita.slice(0, 3).forEach(b => { // max 3 results
+              resultsHTML += `
+                <a href="/agenda" style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; color: var(--text-primary); text-decoration: none; border-bottom: 1px solid #f1f5f9; transition: background 0.2s;">
+                  <div style="width: 32px; height: 32px; border-radius: 8px; background: #fef3c7; color: #d97706; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;"><i class="ti ti-news"></i></div>
+                  <div style="flex: 1;">
+                    <div style="font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 250px;">${b.judul}</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);">${new Date(b.tanggal).toLocaleDateString('id-ID')} · ${b.kategori}</div>
+                  </div>
+                </a>
+              `;
+            });
+          }
+        } catch (e) {
+          console.error("Gagal mencari berita:", e);
+        }
+
+        if (resultsHTML === '') {
+          searchDropdown.innerHTML = '<div style="padding: 2rem 1rem; text-align: center; color: var(--text-secondary);"><i class="ti ti-file-search" style="font-size: 2.5rem; color: #cbd5e1; margin-bottom: 0.5rem; display: block;"></i>Tidak ditemukan hasil untuk "<strong>' + query + '</strong>"</div>';
+        } else {
+          searchDropdown.innerHTML = resultsHTML;
+        }
+      };
+
+      searchInput.addEventListener('input', (e) => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          performSearch(e.target.value.trim());
+        }, 300);
+      });
+
+      searchBtn.addEventListener('click', () => {
+        performSearch(searchInput.value.trim());
+      });
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) {
+          searchDropdown.style.display = 'none';
+        }
+      });
+      
+      searchInput.addEventListener('focus', () => {
+        if (searchInput.value.trim().length >= 2) {
+          searchDropdown.style.display = 'flex';
+        }
+      });
+    });
+  </script>
+
+  <!-- ========== SHORTCUT GRID ========== -->
+  <section class="shortcuts-section">
+    <div class="shortcuts-grid">
+      <a href="/peta" class="shortcut-card animate-on-scroll">
+        <div class="shortcut-icon"><i class="ti ti-map-2"></i></div>
+        <div class="shortcut-label">Peta Desa</div>
+      </a>
+      <a href="/hukum" class="shortcut-card animate-on-scroll">
+        <div class="shortcut-icon"><i class="ti ti-gavel"></i></div>
+        <div class="shortcut-label">Produk Hukum</div>
+      </a>
+      <a href="/info" class="shortcut-card animate-on-scroll">
+        <div class="shortcut-icon"><i class="ti ti-info-circle"></i></div>
+        <div class="shortcut-label">Info Publik</div>
+      </a>
+      <a href="/lapak" class="shortcut-card animate-on-scroll">
+        <div class="shortcut-icon"><i class="ti ti-shopping-bag"></i></div>
+        <div class="shortcut-label">Lapak Desa</div>
+      </a>
+      <a href="/arsip" class="shortcut-card animate-on-scroll">
+        <div class="shortcut-icon"><i class="ti ti-archive"></i></div>
+        <div class="shortcut-label">Arsip Desa</div>
+      </a>
+      <a href="/galeri" class="shortcut-card animate-on-scroll">
+        <div class="shortcut-icon"><i class="ti ti-photo"></i></div>
+        <div class="shortcut-label">Galeri</div>
+      </a>
+      <a href="/pengaduan" class="shortcut-card animate-on-scroll">
+        <div class="shortcut-icon"><i class="ti ti-message-report"></i></div>
+        <div class="shortcut-label">Pengaduan</div>
+      </a>
+      <a href="/bansos" class="shortcut-card animate-on-scroll" style="position:relative">
+        <div style="position:absolute;top:-5px;right:-5px;background:var(--danger);color:white;font-size:0.6rem;padding:2px 6px;border-radius:10px;font-weight:bold;z-index:10;">Baru</div>
+        <div class="shortcut-icon"><i class="ti ti-heart-handshake"></i></div>
+        <div class="shortcut-label">Cek Bansos</div>
+      </a>
+      <a href="/pembangunan" class="shortcut-card animate-on-scroll">
+        <div class="shortcut-icon"><i class="ti ti-hammer"></i></div>
+        <div class="shortcut-label">Pembangunan</div>
+      </a>
+      <a href="/idm" class="shortcut-card animate-on-scroll">
+        <div class="shortcut-icon"><i class="ti ti-chart-bar"></i></div>
+        <div class="shortcut-label">Status IDM</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <div class="main-content">
+    <!-- LEFT: Content Area -->
+    <div class="content-area">
+
+      <!-- Image Slider -->
+      <div class="slider-section animate-on-scroll">
+        <div class="slider-main">
+          <div class="slider-track">
+            <div class="slider-slide">
+              <img src="images/hero-bg.png" alt="Pemandangan Desa Gunungwangi">
+            </div>
+            <div class="slider-slide">
+              <img src="images/hero-bg.png" alt="Aktivitas Desa" style="filter: hue-rotate(30deg) brightness(1.1);">
+            </div>
+            <div class="slider-slide">
+              <img src="images/hero-bg.png" alt="Alam Desa Gunungwangi" style="filter: hue-rotate(-20deg) saturate(1.2);">
+            </div>
+          </div>
+          <div class="slider-arrows">
+            <button class="slider-arrow prev" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
+            <button class="slider-arrow next" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
+          </div>
+          <div class="slider-nav">
+            <button class="slider-dot active" aria-label="Slide 1"></button>
+            <button class="slider-dot" aria-label="Slide 2"></button>
+            <button class="slider-dot" aria-label="Slide 3"></button>
+          </div>
+        </div>
+        <div class="slider-info">
+          <img src="images/lambang.png?v=1.1" alt="Logo Majalengka" class="slider-info-logo">
+          <h3>Desa Gunungwangi</h3>
+          <p>Portal informasi resmi pemerintah Desa Gunungwangi, Kecamatan Argapura, Kabupaten Majalengka</p>
+          <a href="/profil" class="btn-more">Selengkapnya <i class="ti ti-chevron-right"></i></a>
+        </div>
+      </div>
+
+      <!-- Lacak Layanan Mandiri -->
+      <section id="lacak-layanan" class="animate-on-scroll" style="margin-bottom: 2rem; background: var(--bg-card); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+        <h2 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-heading); display: flex; align-items: center; gap: 0.5rem;">
+          <i class="ti ti-search" style="color: var(--primary);"></i> Lacak Layanan Mandiri
+        </h2>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">Cek status permohonan surat atau pengaduan Anda secara real-time. (Contoh Resi: SRT-2026-001 atau PGD-2026-001)</p>
+        
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem;">
+          <input type="text" id="trackInput" placeholder="Masukkan Nomor Resi..." style="flex: 1; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-page); color: var(--text-primary); font-family: var(--font-body);">
+          <button onclick="trackLayanan()" style="background: var(--primary); color: white; padding: 0 1.5rem; border: none; border-radius: var(--radius-md); font-weight: 600; cursor: pointer; transition: background 0.3s;"><i class="ti ti-arrow-right"></i></button>
+        </div>
+
+        <div id="trackResult" style="display: none; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem; background: var(--bg-page);">
+          <!-- Hasil tracking akan muncul di sini -->
+        </div>
+      </section>
+
+      <!-- Berita Desa -->
+      <section id="berita" class="animate-on-scroll">
+        <h2 class="section-heading">
+          <i class="ti ti-file-text icon"></i> Berita Desa
+        </h2>
+        <div class="berita-tabs">
+          <button class="berita-tab active">Terbaru <i class="ti ti-check check-icon"></i></button>
+          <button class="berita-tab">Berita Desa</button>
+          <button class="berita-tab">Kegiatan</button>
+          <button class="berita-tab">Pengumuman</button>
+        </div>
+
+        <div class="berita-list" id="beritaListContainer">
+          <!-- Data berita akan dimuat secara dinamis oleh JavaScript -->
+          <div style="text-align: center; width: 100%; padding: 2rem;">
+            <i class="ti ti-loader" style="animation: spin 1s linear infinite; font-size: 2rem; color: var(--primary);"></i>
+            <p style="margin-top: 1rem; color: var(--text-secondary);">Memuat berita...</p>
+          </div>
+        </div>
+        
+        <!-- Modal Baca Berita Dihapus, sekarang menggunakan halaman terpisah -->
+
+        <script>
+          document.addEventListener('DOMContentLoaded', () => {
+            let allBerita = [];
+            const loadBeritaPublik = async (kategori = '') => {
+              try {
+                const res = await fetch('/api/berita' + (kategori ? '?kategori=' + encodeURIComponent(kategori) : ''));
+                const json = await res.json();
+                if (json.status === 'success') {
+                  allBerita = json.data;
+                  renderBerita(allBerita);
+                }
+              } catch(err) {
+                document.getElementById('beritaListContainer').innerHTML = '<p style="text-align:center; color:red; width:100%;">Gagal memuat berita.</p>';
+              }
+            };
+
+            const renderBerita = (data) => {
+              const container = document.getElementById('beritaListContainer');
+              if (data.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:var(--text-secondary); width:100%; padding:2rem;">Belum ada berita untuk kategori ini.</p>';
+                return;
+              }
+              container.innerHTML = data.slice(0, 3).map(b => `
+                <article class="berita-card" style="cursor: pointer;" onclick="window.location.href='/berita?id=${b.id}'">
+                  <div class="berita-card-image">
+                    <img src="${b.gambar}" alt="${b.judul}" style="width:100%; height:100%; object-fit:cover;">
+                  </div>
+                  <div class="berita-card-content">
+                    <span class="berita-card-category">${b.kategori}</span>
+                    <h3 class="berita-card-title">${b.judul}</h3>
+                    <div class="berita-card-meta">
+                      <span><i class="ti ti-calendar"></i> ${b.tanggal}</span>
+                      <span><i class="ti ti-user"></i> ${b.penulis}</span>
+                      <span><i class="ti ti-eye"></i> ${b.views}</span>
+                    </div>
+                  </div>
+                </article>
+              `).join('');
+            };
+
+            // Modal logic removed.
+
+            // Handle tab clicks
+            const tabs = document.querySelectorAll('.berita-tab');
+            tabs.forEach(tab => {
+              tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                  t.classList.remove('active');
+                  const check = t.querySelector('.check-icon');
+                  if(check) check.remove();
+                });
+                tab.classList.add('active');
+                tab.innerHTML += ' <i class="ti ti-check check-icon"></i>';
+                
+                let cat = tab.innerText.replace('Terbaru', '').trim();
+                loadBeritaPublik(cat === '' ? '' : cat);
+              });
+            });
+
+            loadBeritaPublik();
+          });
+        </script>
+      </section>
+
+      <!-- Layanan Mandiri -->
+      <section class="layanan-section animate-on-scroll" id="layanan-mandiri">
+        <div class="layanan-illustration">
+          <!-- Self Service SVG Illustration -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 793 551.73" style="max-width:400px">
+            <ellipse cx="158" cy="539.73" rx="158" ry="12" fill="#e6e6e6"/>
+            <path d="M977.71,651.1H417.29A18.79,18.79,0,0,1,398.5,632.31q304.73-35.42,598,0A18.79,18.79,0,0,1,977.71,651.1Z" transform="translate(-203.5 -174.13)" fill="#2f2e41"/>
+            <path d="M996.5,633.41l-598-1.1,69.31-116.62.33-.55V258.13a23.75,23.75,0,0,1,23.75-23.75H899.79a23.75,23.75,0,0,1,23.76,23.75V516.91Z" transform="translate(-203.5 -174.13)" fill="#3f3d56"/>
+            <path d="M491.35,251a7.75,7.75,0,0,0-7.74,7.74V493a7.75,7.75,0,0,0,7.74,7.74H903.65a7.75,7.75,0,0,0,7.74-7.74V258.7a7.75,7.75,0,0,0-7.74-7.74Z" transform="translate(-203.5 -174.13)" fill="#f1f5f9"/>
+            <circle cx="492.34" cy="68" r="4.97" fill="#fff"/>
+            <path d="M651.7,593.62a3.32,3.32,0,0,0-3.2,2.45l-5.36,19.9a3.32,3.32,0,0,0,3.2,4.18h101.87a3.32,3.32,0,0,0,3.13-4.4l-6.89-19.9a3.32,3.32,0,0,0-3.13-2.23Z" transform="translate(-203.5 -174.13)" fill="#2f2e41"/>
+            <circle cx="707.33" cy="77.38" r="77.38" fill="#0891b2"/>
+            <path d="M942.89,285.22H878.78a4.43,4.43,0,0,1-4.42-4.42V242.11a4.43,4.43,0,0,1,4.42-4.42h64.11a4.43,4.43,0,0,1,4.42,4.42v38.69A4.43,4.43,0,0,1,942.89,285.22Z" transform="translate(-203.5 -174.13)" fill="none" stroke="#fff" stroke-width="2"/>
+            <path d="M930.73,242.11h-39.79V224.43c0-12.81,8.37-22.11,19.9-22.11s19.89,9.3,19.89,22.11Z" transform="translate(-203.5 -174.13)" fill="none" stroke="#fff" stroke-width="2"/>
+            <circle cx="707.33" cy="86.22" r="4.42" fill="#fff"/>
+            <rect x="287" cy="195" width="320" height="80" rx="6" fill="none" stroke="#e6e6e6" stroke-width="2"/>
+            <circle cx="310" cy="235" r="24" fill="#e6e6e6"/>
+            <rect x="350" y="218" width="190" height="8" rx="4" fill="#e6e6e6"/>
+            <rect x="350" y="238" width="120" height="8" rx="4" fill="#e6e6e6"/>
+          </svg>
+        </div>
+        <div class="layanan-form-wrapper">
+          <form class="layanan-form" onsubmit="event.preventDefault();">
+            <div class="layanan-form-header">
+              <h3><i class="ti ti-device-desktop" style="margin-right:0.5rem"></i> Layanan Mandiri</h3>
+            </div>
+            <svg class="layanan-form-wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 80">
+              <path d="M0,48L60,40C120,32,240,16,360,18.7C480,21,600,43,720,45.3C840,48,960,32,1020,24L1040,21L1040,0L0,0Z"></path>
+            </svg>
+            <div class="layanan-form-body">
+              <div class="layanan-notice">
+                <p><i class="ti ti-info-circle"></i> Hubungi operator desa untuk memperoleh PIN</p>
+              </div>
+              <div class="form-group">
+                <label for="nik">NIK / No. KTP</label>
+                <input type="text" id="nik" name="nik" maxlength="16" placeholder="Masukkan NIK Anda">
+              </div>
+              <div class="form-group">
+                <label for="pin">Kode PIN</label>
+                <input type="password" id="pin" name="pin" maxlength="6" placeholder="Masukkan PIN">
+              </div>
+              <button type="submit" class="btn-submit">
+                <i class="ti ti-login" style="margin-right:0.5rem"></i> Masuk
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT: Sidebar -->
+    <aside class="sidebar">
+
+      <!-- Sambutan Kepala Desa -->
+      <div class="sidebar-widget animate-on-scroll">
+        <div class="widget-header">
+          <i class="ti ti-user-star icon"></i>
+          <h3>Sambutan Kepala Desa</h3>
+        </div>
+        <div class="widget-body">
+          <img src="https://gunungwangi.desa.id/desa/upload/user_pict/syAb6_pamong_1785146045-1-166248.webp" alt="Kepala Desa" class="sambutan-photo">
+          <h4 class="sambutan-name">TATA WIHARTA</h4>
+          <p class="sambutan-title">Kepala Desa Gunungwangi</p>
+          <p class="sambutan-text">
+            Assalamu'alaikum Wr. Wb. Puji syukur kami panjatkan kehadirat Allah SWT atas segala rahmat dan karunia-Nya.
+            Website ini merupakan media informasi dan transparansi pemerintahan Desa Gunungwangi kepada seluruh masyarakat.
+            Semoga website ini dapat bermanfaat bagi seluruh warga dan pihak yang membutuhkan informasi tentang Desa Gunungwangi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Statistik Penduduk -->
+      <div class="sidebar-widget animate-on-scroll">
+        <div class="widget-header">
+          <i class="ti ti-chart-pie icon"></i>
+          <h3>Statistik Penduduk</h3>
+        </div>
+        <div class="widget-body">
+          <div class="stat-list">
+            <div class="stat-item">
+              <span class="stat-item-label"><i class="ti ti-users icon"></i> Total Penduduk</span>
+              <span class="stat-item-value" data-counter data-target="4876">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item-label"><i class="ti ti-man icon"></i> Laki-laki</span>
+              <span class="stat-item-value" data-counter data-target="2489">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item-label"><i class="ti ti-woman icon"></i> Perempuan</span>
+              <span class="stat-item-value" data-counter data-target="2387">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item-label"><i class="ti ti-home-2 icon"></i> Kepala Keluarga</span>
+              <span class="stat-item-value" data-counter data-target="1654">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jam & Jadwal Sholat -->
+      <div class="sidebar-widget animate-on-scroll">
+        <div class="widget-header">
+          <i class="ti ti-clock icon"></i>
+          <h3>Jam & Jadwal Sholat</h3>
+        </div>
+        <div class="widget-body">
+          <div style="text-align:center; margin-bottom: 1rem; padding: 1rem; background: var(--bg-page); border-radius: var(--radius-md);">
+            <div id="digitalClock" style="font-size: 2rem; font-weight: 800; font-family: var(--font-heading); color: var(--primary); letter-spacing: 0.1em;">00:00:00</div>
+            <div id="digitalDate" style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem;">Memuat...</div>
+          </div>
+          <div class="sholat-list">
+            <div class="sholat-item">
+              <span class="sholat-name">🕌 Subuh</span>
+              <span class="sholat-time" data-name="subuh">--:--</span>
+            </div>
+            <div class="sholat-item">
+              <span class="sholat-name">🕌 Dzuhur</span>
+              <span class="sholat-time" data-name="dzuhur">--:--</span>
+            </div>
+            <div class="sholat-item">
+              <span class="sholat-name">🕌 Ashar</span>
+              <span class="sholat-time" data-name="ashar">--:--</span>
+            </div>
+            <div class="sholat-item">
+              <span class="sholat-name">🕌 Maghrib</span>
+              <span class="sholat-time" data-name="maghrib">--:--</span>
+            </div>
+            <div class="sholat-item">
+              <span class="sholat-name">🕌 Isya</span>
+              <span class="sholat-time" data-name="isya">--:--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuaca Widget -->
+      <div class="sidebar-widget animate-on-scroll">
+        <div class="widget-header">
+          <i class="ti ti-sun icon"></i>
+          <h3>Cuaca Hari Ini</h3>
+        </div>
+        <div class="widget-body" style="text-align: center; background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: white; border-radius: var(--radius-md); padding: 1.5rem;">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem;"><i class="ti ti-cloud-rain"></i></div>
+          <div style="font-size: 2.5rem; font-weight: 800; font-family: var(--font-heading);">26°C</div>
+          <div style="font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem;">Hujan Ringan</div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.8rem; background: rgba(0,0,0,0.1); padding: 0.5rem; border-radius: var(--radius-sm);">
+            <div><i class="ti ti-droplet"></i> 82%</div>
+            <div><i class="ti ti-wind"></i> 12 km/h</div>
+          </div>
+          <div style="font-size: 0.75rem; margin-top: 0.5rem; opacity: 0.8;">Gunungwangi, Argapura</div>
+        </div>
+      </div>
+
+      <!-- Lokasi Kantor Desa -->
+      <div class="sidebar-widget animate-on-scroll">
+        <div class="widget-header">
+          <i class="ti ti-map-pin icon"></i>
+          <h3>Lokasi Kantor Desa</h3>
+        </div>
+        <div class="widget-body">
+          <iframe 
+            src="https://www.google.com/maps?q=-6.879353952273749,108.32290877942938&hl=id&z=16&t=k&output=embed" 
+            width="100%" 
+            height="250" 
+            style="border:0; border-radius:var(--radius-md); box-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1);" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <a href="https://www.openstreetmap.org/#map=15/-6.879353952273749/108.32290877942938" target="_blank" class="btn-map">
+            <i class="ti ti-external-link" style="margin-right:0.375rem"></i> Buka Peta
+          </a>
+          <table class="info-table" style="margin-top:0.75rem;">
+            <tr><td>Alamat</td><td>:</td><td>Jl. Raya Desa Gunungwangi, Kec. Argapura</td></tr>
+            <tr><td>Desa</td><td>:</td><td>Gunungwangi</td></tr>
+            <tr><td>Kecamatan</td><td>:</td><td>Argapura</td></tr>
+            <tr><td>Kabupaten</td><td>:</td><td>Majalengka</td></tr>
+            <tr><td>Kodepos</td><td>:</td><td>45462</td></tr>
+            <tr><td>Email</td><td>:</td><td>pemerintahdesa@gunungwangi.desa.id</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Jam Kerja -->
+      <div class="sidebar-widget animate-on-scroll">
+        <div class="widget-header">
+          <i class="ti ti-briefcase icon"></i>
+          <h3>Jam Kerja</h3>
+        </div>
+        <div class="widget-body">
+          <table class="jam-kerja-table">
+            <thead>
+              <tr>
+                <th>Hari</th>
+                <th>Mulai</th>
+                <th>Selesai</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Senin</td><td>08:00</td><td>16:00</td></tr>
+              <tr><td>Selasa</td><td>08:00</td><td>16:00</td></tr>
+              <tr><td>Rabu</td><td>08:00</td><td>16:00</td></tr>
+              <tr><td>Kamis</td><td>08:00</td><td>16:00</td></tr>
+              <tr><td>Jumat</td><td>08:00</td><td>16:00</td></tr>
+              <tr><td>Sabtu</td><td colspan="2"><span class="badge-libur">Libur</span></td></tr>
+              <tr><td>Minggu</td><td colspan="2"><span class="badge-libur">Libur</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- ========== APARATUR DESA ========== -->
+  <section class="aparatur-section animate-on-scroll">
+    <div class="aparatur-wrapper">
+      <div class="aparatur-ribbon">
+        <i class="ti ti-users" style="margin-right:0.5rem"></i> Aparatur
+      </div>
+      <div class="aparatur-grid">
+        <div class="aparatur-card">
+          <img src="https://gunungwangi.desa.id/desa/upload/user_pict/syAb6_pamong_1785146045-1-166248.webp" alt="TATA WIHARTA" class="aparatur-photo">
+          <div class="aparatur-name">TATA WIHARTA</div>
+          <div class="aparatur-position">Kepala Desa</div>
+          <div class="aparatur-nipd">NIPD: 19940805202308052013101</div>
+        </div>
+        <div class="aparatur-card">
+          <img src="https://gunungwangi.desa.id/desa/upload/user_pict/qFImk_pamong_1785146326-2-711244.webp" alt="EGI TEGUH NUGRAHA" class="aparatur-photo">
+          <div class="aparatur-name">EGI TEGUH NUGRAHA</div>
+          <div class="aparatur-position">Sekretaris Desa</div>
+          <div class="aparatur-nipd">NIPD: 19920615202012052013102</div>
+        </div>
+        <div class="aparatur-card">
+          <img src="https://gunungwangi.desa.id/desa/upload/user_pict/FImkv_pamong_1785148524-3-265787.webp" alt="MAMAH KARNAMAH" class="aparatur-photo">
+          <div class="aparatur-name">MAMAH KARNAMAH</div>
+          <div class="aparatur-position">Kaur TU dan Umum</div>
+          <div class="aparatur-nipd">NIPD: 19930420202204052013203</div>
+        </div>
+        <div class="aparatur-card">
+          <img src="https://gunungwangi.desa.id/desa/upload/user_pict/XDraB_pamong_1785150614-4-857582.webp" alt="MUWAHIDIN" class="aparatur-photo">
+          <div class="aparatur-name">MUWAHIDIN</div>
+          <div class="aparatur-position">Kaur Keuangan</div>
+          <div class="aparatur-nipd">NIPD: 19900615202308052013104</div>
+        </div>
+        <div class="aparatur-card">
+          <img src="https://gunungwangi.desa.id/desa/upload/user_pict/UVIO3_pamong_1785150641-5-497580.webp" alt="ERIK SUNANTO" class="aparatur-photo">
+          <div class="aparatur-name">ERIK SUNANTO</div>
+          <div class="aparatur-position">Kaur Perencanaan</div>
+          <div class="aparatur-nipd">NIPD: 19820703202012052013105</div>
+        </div>
+        <div class="aparatur-card">
+          <img src="https://gunungwangi.desa.id/desa/upload/user_pict/b6qFI_pamong_1785150827-6-722766.webp" alt="MUHAMAD EKA LESMANA" class="aparatur-photo">
+          <div class="aparatur-name">MUHAMAD EKA LESMANA</div>
+          <div class="aparatur-position">Kasi Pemerintahan</div>
+          <div class="aparatur-nipd">NIPD: 19970314202403052013112</div>
+        </div>
+        <div class="aparatur-card">
+          <img src="https://gunungwangi.desa.id/desa/upload/user_pict/msyAb_pamong_1785151010-7-539136.webp" alt="M IRVAN LIAUNASRIF R" class="aparatur-photo">
+          <div class="aparatur-name">M IRVAN LIAUNASRIF R</div>
+          <div class="aparatur-position">Kasi Kesejahteraan</div>
+          <div class="aparatur-nipd">NIPD: 19920125202309052013108</div>
+        </div>
+        <div class="aparatur-card">
+          <img src="https://gunungwangi.desa.id/desa/upload/user_pict/syAb6_pamong_1785146045-1-166248.webp" alt="KADUS" class="aparatur-photo" style="filter: grayscale(0.3);">
+          <div class="aparatur-name">KADUS WILAYAH</div>
+          <div class="aparatur-position">Kepala Dusun</div>
+          <div class="aparatur-nipd">NIPD: -</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <!-- Hubungi Kami -->
+      <div>
+        <h3 class="footer-heading">
+          <i class="ti ti-phone icon"></i> Hubungi Kami
+        </h3>
+        <div class="footer-brand">
+          <img src="images/lambang.png?v=1.1" alt="Logo Majalengka">
+          <div class="footer-brand-info">
+            <h3>Desa Gunungwangi</h3>
+            <p>Kec. Argapura, Kab. Majalengka</p>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Jalan Raya Desa Gunungwangi, Kecamatan Argapura,
+          Kabupaten Majalengka, Provinsi Jawa Barat, Indonesia, 45462.
+        </p>
+        <ul class="footer-contact">
+          <li><i class="ti ti-phone icon"></i> No. HP: 085294544063</li>
+          <li><i class="ti ti-mail icon"></i> Email: pemerintahdesa@gunungwangi.desa.id</li>
+        </ul>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="ti ti-brand-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="ti ti-brand-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>
+          <a href="#" aria-label="Telegram"><i class="ti ti-brand-telegram"></i></a>
+        </div>
+      </div>
+
+      <!-- Menu Cepat -->
+      <div>
+        <h3 class="footer-heading">
+          <i class="ti ti-list icon"></i> Menu Cepat
+        </h3>
+        <div class="footer-links">
+          <a href="/profil">Profil Desa</a>
+          <a href="/apbdes">APBDesa</a>
+          <a href="/hukum">Regulasi Desa</a>
+          <a href="/lapak">Potensi Desa</a>
+          <a href="/penduduk">Demografi</a>
+          <a href="/info">PPID</a>
+          <a href="/#berita">Berita Desa</a>
+          <a href="/surat">Layanan Mandiri</a>
+        </div>
+      </div>
+
+      <!-- Album Galeri -->
+      <div>
+        <h3 class="footer-heading">
+          <i class="ti ti-camera icon"></i> Album Galeri
+        </h3>
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+          <a href="/galeri"><img src="images/galeri/kebun-kopi.jpeg" alt="Kebun Kopi" style="width:100%; height:80px; object-fit:cover; border-radius:var(--radius-md); cursor:pointer; transition:var(--transition);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"></a>
+          <a href="/galeri"><img src="images/galeri/perkebunan-kopi.jpeg" alt="Perkebunan Kopi" style="width:100%; height:80px; object-fit:cover; border-radius:var(--radius-md); cursor:pointer; transition:var(--transition);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"></a>
+          <a href="/galeri"><img src="images/galeri/petani-sawah.jpeg" alt="Petani Sawah" style="width:100%; height:80px; object-fit:cover; border-radius:var(--radius-md); cursor:pointer; transition:var(--transition);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"></a>
+          <a href="/galeri"><img src="images/galeri/terasering-gunung.jpeg" alt="Terasering Gunung" style="width:100%; height:80px; object-fit:cover; border-radius:var(--radius-md); cursor:pointer; transition:var(--transition);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"></a>
+          <a href="/galeri"><img src="images/galeri/suasana-desa.jpeg" alt="Suasana Desa" style="width:100%; height:80px; object-fit:cover; border-radius:var(--radius-md); cursor:pointer; transition:var(--transition);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"></a>
+          <a href="/galeri" style="width:100%; height:80px; border-radius:var(--radius-md); background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; color:#fff; font-size:0.8rem; font-weight:600; text-decoration:none; transition:var(--transition);" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'"><i class="ti ti-plus" style="margin-right:4px"></i> Lihat Semua</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>Hak cipta &copy; 2026 - Pemerintah <a href="#">Desa Gunungwangi</a> | Sistem Informasi Desa</span>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+    <i class="ti ti-arrow-up"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+
+  <!-- PWA Script -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').then(reg => {
+          console.log('ServiceWorker registration successful with scope: ', reg.scope);
+        }, err => {
+          console.log('ServiceWorker registration failed: ', err);
+        });
+      });
+    }
+  </script>
+  <!-- Tracking Script -->
+  <script>
+    function trackLayanan() {
+      const kode = document.getElementById('trackInput').value.trim();
+      const resultDiv = document.getElementById('trackResult');
+      
+      if (!kode) {
+        alert("Masukkan nomor resi terlebih dahulu!");
+        return;
+      }
+      
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = '<div style="text-align:center; padding:1rem;"><i class="ti ti-loader" style="animation: spin 1s linear infinite; font-size: 1.5rem;"></i> Sedang mencari data...</div>';
+      
+      fetch('/api/track?kode=' + encodeURIComponent(kode))
+        .then(res => res.json())
+        .then(data => {
+          if (data.status === 'success') {
+            let html = `
+              <div style="display:flex; justify-content:space-between; margin-bottom:1rem; border-bottom:1px solid var(--border-color); padding-bottom:0.5rem;">
+                <div>
+                  <div style="font-weight:700; color:var(--text-heading);">${data.data.tipe}</div>
+                  <div style="font-size:0.85rem; color:var(--text-secondary);"><i class="ti ti-user"></i> ${data.data.pemohon}</div>
+                </div>
+                <div style="text-align:right;">
+                  <span style="background: var(--primary); color: white; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">${data.data.status}</span>
+                  <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:0.3rem;"><i class="ti ti-calendar"></i> ${data.data.tanggal}</div>
+                </div>
+              </div>
+              <div style="position:relative; padding-left:1.5rem; border-left:2px solid var(--border-color); margin-left:0.5rem;">
+            `;
+            
+            data.data.history.forEach((h, index) => {
+              const isLast = index === data.data.history.length - 1;
+              const dotColor = isLast ? 'var(--primary)' : 'var(--text-secondary)';
+              html += `
+                <div style="position:relative; margin-bottom: 1rem;">
+                  <div style="position:absolute; left:-1.85rem; top:0.2rem; width:10px; height:10px; border-radius:50%; background:${dotColor};"></div>
+                  <div style="font-size:0.8rem; font-weight:600; color:var(--text-secondary);">${h.waktu}</div>
+                  <div style="font-size:0.9rem; color:var(--text-primary);">${h.pesan}</div>
+                </div>
+              `;
+            });
+            html += '</div>';
+            resultDiv.innerHTML = html;
+          } else {
+            resultDiv.innerHTML = `<div style="text-align:center; padding:1rem; color:#ef4444;"><i class="ti ti-alert-circle" style="font-size:2rem; margin-bottom:0.5rem; display:block;"></i>${data.message}</div>`;
+          }
+        })
+        .catch(err => {
+          resultDiv.innerHTML = '<div style="color:#ef4444;">Terjadi kesalahan saat memuat data.</div>';
+        });
+    }
+  </script>
+  <style>
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    #chatbot button:hover { transform: scale(1.05); }
+  </style>
+
+  <!-- WhatsApp Widget Script -->
+  <script>
+    function toggleWA() {
+      const waWin = document.getElementById('waWindow');
+      waWin.style.display = waWin.style.display === 'none' || waWin.style.display === '' ? 'flex' : 'none';
+    }
+
+    function sendWA() {
+      const name = document.getElementById('waName').value.trim();
+      const message = document.getElementById('waMessage').value.trim();
+      
+      if (!name) {
+        alert('Mohon isi Nama Anda terlebih dahulu.');
+        return;
+      }
+      
+      if (!message) {
+        alert('Mohon isi Pesan Anda terlebih dahulu.');
+        return;
+      }
+
+      // Nomor WhatsApp tujuan (gunakan kode negara tanpa tanda +)
+      const waNumber = '6285294544063';
+      
+      // Format pesan
+      const waText = `Halo Desa Gunungwangi, saya ${name}.\n\n${message}`;
+      
+      // Buat link WA
+      const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
+      
+      // Buka tab baru
+      window.open(waLink, '_blank');
+      
+      // Tutup widget dan reset form
+      toggleWA();
+      document.getElementById('waName').value = '';
+      document.getElementById('waMessage').value = '';
+    }
+  </script>
+</body>
+</html>

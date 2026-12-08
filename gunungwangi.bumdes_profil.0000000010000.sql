@@ -1,0 +1,4 @@
+/*!40014 SET FOREIGN_KEY_CHECKS=0*/;
+/*!40101 SET NAMES binary*/;
+INSERT INTO `bumdes_profil` VALUES
+(5,'BUMDes Saluyu','AHU-04157.AH.01.33.TAHUN 2026','2026-01-15','Desa Gunungwangi, Kecamatan Argapura, Kabupaten Majalengka, Provinsi Jawa Barat','Mewujudkan BUMDes Saluyu sebagai pilar ekonomi desa yang mandiri, berdaya saing, dan mensejahterakan masyarakat Desa Gunungwangi.','[\"Mengembangkan potensi ekonomi lokal melalui pengelolaan usaha desa yang profesional dan transparan.\", \"Meningkatkan pendapatan asli desa dan kesejahteraan masyarakat.\", \"Membuka lapangan kerja bagi warga Desa Gunungwangi.\", \"Mengoptimalkan pemanfaatan sumber daya alam dan manusia desa.\", \"Menjalin kemitraan strategis dengan berbagai pihak untuk pengembangan usaha desa.\"]','NULL','Aktif','2026-09-08 22:59:19','2026-09-08 22:59:19');
