@@ -4,17 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#0f172a">
-  <title>Portal Mobile - Desa Digital Gunungwangi</title>
+  <title>Mobile App - Desa Digital Gunungwangi</title>
   <link rel="manifest" href="/manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css?v=3">
   <style>
     :root{--role-g1:#0f766e;--role-g2:#0891b2;--role-accent:#0891b2;--bg:#f1f5f9;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0}
-    *{margin:0;padding:0;box-sizing:border-box}
-    body{font-family:'Inter',sans-serif;background:#e2e8f0;color:var(--text);min-height:100vh;display:flex;justify-content:center}
-    .app-shell{width:100%;max-width:520px;min-height:100vh;background:var(--bg);position:relative;padding-bottom:78px;box-shadow:0 0 40px rgba(15,23,42,.18)}
-    /* Role Themes */
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{font-family:'Inter',sans-serif;background:#0f172a;color:var(--text);min-height:100vh;display:flex;justify-content:center}
+    .app-shell{width:100%;max-width:480px;min-height:100vh;background:var(--bg);position:relative;padding-bottom:80px;box-shadow:0 0 50px rgba(0,0,0,.45);overflow-x:hidden}
+
+    /* 6 Role Themes */
     body.role-warga{--role-g1:#0f766e;--role-g2:#0891b2;--role-accent:#0891b2}
     body.role-rt{--role-g1:#065f46;--role-g2:#10b981;--role-accent:#059669}
     body.role-rw{--role-g1:#3730a3;--role-g2:#7c3aed;--role-accent:#6d28d9}
@@ -22,114 +23,172 @@
     body.role-admin{--role-g1:#0f172a;--role-g2:#b45309;--role-accent:#d97706}
     body.role-warga_luar{--role-g1:#b45309;--role-g2:#ea580c;--role-accent:#ea580c}
 
-    .app-header{background:linear-gradient(135deg,var(--role-g1),var(--role-g2));color:#fff;padding:1.15rem 1.1rem 2.35rem;border-radius:0 0 1.5rem 1.5rem;position:relative}
-    .header-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.9rem}
-    .brand-mini{display:flex;align-items:center;gap:.55rem}
+    /* App Header (Beranda) */
+    .app-header{background:linear-gradient(135deg,var(--role-g1),var(--role-g2));color:#fff;padding:1.1rem 1.05rem 2.3rem;border-radius:0 0 1.6rem 1.6rem;position:relative}
+    .header-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.85rem}
+    .brand-mini{display:flex;align-items:center;gap:.5rem}
     .brand-mini img{width:34px;height:34px;background:rgba(255,255,255,.18);padding:3px;border-radius:50%;object-fit:contain}
-    .brand-mini span{font-family:'Poppins',sans-serif;font-weight:700;font-size:.9rem}
-    .header-actions{display:flex;gap:.45rem}
-    .icon-pill{background:rgba(255,255,255,.18);color:#fff;border:none;border-radius:999px;padding:.38rem .7rem;font-size:.74rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;cursor:pointer}
-    .user-banner{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
-    .role-badge{display:inline-flex;align-items:center;gap:.3rem;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);padding:.22rem .65rem;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;margin-bottom:.35rem}
-    .user-name{font-family:'Poppins',sans-serif;font-size:1.18rem;font-weight:800;line-height:1.25}
-    .user-sub{font-size:.78rem;opacity:.9;margin-top:.2rem}
+    .brand-mini .b-title{font-family:'Poppins',sans-serif;font-weight:800;font-size:.88rem;line-height:1.1}
+    .brand-mini .b-sub{font-size:.66rem;opacity:.85}
+    .header-actions{display:flex;gap:.38rem}
+    .icon-pill{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.35rem .65rem;font-size:.72rem;font-weight:700;display:inline-flex;align-items:center;gap:.28rem;cursor:pointer}
+    .role-badge{display:inline-flex;align-items:center;gap:.3rem;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:.2rem .6rem;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.35px;text-transform:uppercase;margin-bottom:.32rem}
+    .user-name{font-family:'Poppins',sans-serif;font-size:1.14rem;font-weight:800;line-height:1.22}
+    .user-sub{font-size:.76rem;opacity:.92;margin-top:.18rem}
 
-    .content{padding:0 1rem;margin-top:-1.45rem;position:relative;z-index:2}
-    .card{background:var(--card);border-radius:1rem;padding:1rem;box-shadow:0 4px 16px rgba(15,23,42,.06);border:1px solid var(--border);margin-bottom:.9rem}
-    .card-title{font-family:'Poppins',sans-serif;font-size:.92rem;font-weight:700;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:.45rem;margin-bottom:.75rem}
-    .card-title span{display:inline-flex;align-items:center;gap:.4rem}
+    /* Native Sub-View Top Bar */
+    .sub-header{display:none;position:sticky;top:0;z-index:40;background:linear-gradient(135deg,var(--role-g1),var(--role-g2));color:#fff;padding:.85rem 1rem;align-items:center;gap:.75rem;box-shadow:0 4px 14px rgba(15,23,42,.18)}
+    .sub-header.open{display:flex}
+    .sub-back-btn{width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.15rem;cursor:pointer;flex-shrink:0}
+    .sub-title-wrap{min-width:0;flex:1}
+    .sub-title{font-family:'Poppins',sans-serif;font-size:.98rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sub-subtitle{font-size:.7rem;opacity:.85}
+
+    .content{padding:0 .95rem;margin-top:-1.4rem;position:relative;z-index:2}
+    .content.in-module{margin-top:.9rem}
+    .card{background:var(--card);border-radius:1rem;padding:.95rem;box-shadow:0 4px 16px rgba(15,23,42,.06);border:1px solid var(--border);margin-bottom:.85rem}
+    .card-title{font-family:'Poppins',sans-serif;font-size:.88rem;font-weight:700;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:.45rem;margin-bottom:.7rem}
+    .card-title span{display:inline-flex;align-items:center;gap:.38rem}
     .card-title i{color:var(--role-accent)}
 
-    .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem;margin-bottom:.9rem}
+    .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-bottom:.85rem}
     .stat-grid.cols-3{grid-template-columns:repeat(3,1fr)}
-    .stat-tile{background:var(--card);border-radius:.9rem;padding:.85rem .7rem;text-align:center;box-shadow:0 4px 14px rgba(15,23,42,.05);border:1px solid var(--border)}
-    .stat-tile .num{font-family:'Poppins',sans-serif;font-size:1.25rem;font-weight:800;color:var(--role-accent)}
-    .stat-tile .lbl{font-size:.7rem;color:var(--muted);margin-top:.15rem}
+    .stat-tile{background:var(--card);border-radius:.9rem;padding:.8rem .6rem;text-align:center;box-shadow:0 4px 14px rgba(15,23,42,.05);border:1px solid var(--border)}
+    .stat-tile .num{font-family:'Poppins',sans-serif;font-size:1.18rem;font-weight:800;color:var(--role-accent)}
+    .stat-tile .lbl{font-size:.68rem;color:var(--muted);margin-top:.12rem}
 
-    .quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem}
-    .quick-item{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--text);padding:.55rem .25rem;border-radius:.75rem;background:#f8fafc;border:1px solid var(--border);cursor:pointer;transition:transform .15s}
-    .quick-item:active{transform:scale(.96)}
-    .quick-ico{width:38px;height:38px;border-radius:.65rem;background:linear-gradient(135deg,var(--role-g1),var(--role-g2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:.35rem}
-    .quick-lbl{font-size:.68rem;font-weight:600;line-height:1.2}
+    .quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+    .quick-item{display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--text);padding:.55rem .2rem;border-radius:.78rem;background:#f8fafc;border:1px solid var(--border);cursor:pointer;font-family:'Inter',sans-serif;transition:transform .12s}
+    .quick-item:active{transform:scale(.95)}
+    .quick-ico{width:38px;height:38px;border-radius:.7rem;background:linear-gradient(135deg,var(--role-g1),var(--role-g2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:.32rem}
+    .quick-lbl{font-size:.66rem;font-weight:700;line-height:1.18}
 
-    .list-item{padding:.75rem;border:1px solid var(--border);border-radius:.75rem;background:#f8fafc;margin-bottom:.55rem}
+    .list-item{padding:.72rem;border:1px solid var(--border);border-radius:.78rem;background:#f8fafc;margin-bottom:.52rem}
     .list-item:last-child{margin-bottom:0}
-    .list-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.3rem}
-    .list-title{font-weight:700;font-size:.84rem;color:var(--text)}
-    .list-sub{font-size:.75rem;color:var(--muted);line-height:1.4}
-    .badge{display:inline-block;padding:.18rem .5rem;border-radius:999px;font-size:.68rem;font-weight:700;white-space:nowrap}
+    .list-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.45rem;margin-bottom:.25rem}
+    .list-title{font-weight:700;font-size:.83rem;color:var(--text)}
+    .list-sub{font-size:.74rem;color:var(--muted);line-height:1.45}
+    .badge{display:inline-block;padding:.16rem .5rem;border-radius:999px;font-size:.66rem;font-weight:700;white-space:nowrap}
     .b-green{background:#dcfce7;color:#15803d}
     .b-amber{background:#fef3c7;color:#b45309}
     .b-blue{background:#dbeafe;color:#1d4ed8}
     .b-red{background:#fee2e2;color:#dc2626}
     .b-purple{background:#ede9fe;color:#6d28d9}
 
-    .form-field{margin-bottom:.7rem}
-    .form-field label{display:block;font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:.25rem;text-transform:uppercase}
-    .form-field input,.form-field select,.form-field textarea{width:100%;padding:.62rem .75rem;border:1.5px solid #cbd5e1;border-radius:.55rem;font-family:'Inter',sans-serif;font-size:.86rem;background:#fff}
-    .btn-primary{width:100%;padding:.72rem;border:none;border-radius:.65rem;background:linear-gradient(135deg,var(--role-g1),var(--role-g2));color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
-    .btn-sm{padding:.38rem .65rem;border-radius:.45rem;border:none;font-size:.74rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:.25rem;text-decoration:none}
+    .form-field{margin-bottom:.68rem}
+    .form-field label{display:block;font-size:.7rem;font-weight:700;color:var(--muted);margin-bottom:.24rem;text-transform:uppercase}
+    .form-field input,.form-field select,.form-field textarea{width:100%;padding:.6rem .72rem;border:1.5px solid #cbd5e1;border-radius:.58rem;font-family:'Inter',sans-serif;font-size:.85rem;background:#fff;color:var(--text)}
+    .btn-primary{width:100%;padding:.72rem;border:none;border-radius:.68rem;background:linear-gradient(135deg,var(--role-g1),var(--role-g2));color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:.86rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
+    .btn-sm{padding:.38rem .65rem;border-radius:.48rem;border:none;font-size:.73rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:.25rem;text-decoration:none}
     .btn-ok{background:#16a34a;color:#fff}
     .btn-info{background:#0284c7;color:#fff}
     .btn-warn{background:#d97706;color:#fff}
     .btn-danger{background:#dc2626;color:#fff}
     .btn-wa{background:#25D366;color:#fff}
-    .action-row{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.55rem}
+    .btn-dark{background:#0f172a;color:#fff}
+    .action-row{display:flex;gap:.38rem;flex-wrap:wrap;margin-top:.5rem}
 
-    .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;margin-top:.6rem}
-    .tl-step{text-align:center;font-size:.66rem;padding:.35rem .2rem;border-radius:.45rem;background:#e2e8f0;color:#64748b;font-weight:600}
+    .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:.32rem;margin-top:.55rem}
+    .tl-step{text-align:center;font-size:.64rem;padding:.32rem .18rem;border-radius:.45rem;background:#e2e8f0;color:#64748b;font-weight:700}
     .tl-step.done{background:#dcfce7;color:#15803d}
     .tl-step.active{background:var(--role-accent);color:#fff}
 
+    .progress-bar{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:.35rem}
+    .progress-fill{height:100%;background:linear-gradient(90deg,var(--role-g1),var(--role-g2));border-radius:999px}
+
+    .m-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.7rem;margin-bottom:.55rem}
+    .chip-row{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.65rem}
+    .chip{padding:.3rem .65rem;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:.72rem;font-weight:700;cursor:pointer;color:var(--text)}
+    .chip.active{background:var(--role-accent);color:#fff;border-color:var(--role-accent)}
+
     /* Chatbot Mobile Tab */
-    .chat-box{height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:.55rem;padding:.65rem;background:#f8fafc;border:1px solid var(--border);border-radius:.75rem;margin-bottom:.65rem;font-size:.82rem}
-    .bubble{max-width:88%;padding:.58rem .78rem;line-height:1.45;border-radius:.8rem}
+    .chat-box{height:310px;overflow-y:auto;display:flex;flex-direction:column;gap:.55rem;padding:.65rem;background:#f8fafc;border:1px solid var(--border);border-radius:.78rem;margin-bottom:.6rem;font-size:.82rem}
+    .bubble{max-width:88%;padding:.56rem .76rem;line-height:1.45;border-radius:.82rem}
     .bubble.bot{align-self:flex-start;background:#fff;border:1px solid var(--border)}
     .bubble.usr{align-self:flex-end;background:var(--role-accent);color:#fff}
-    .chip-row{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.55rem}
-    .chip{padding:.26rem .58rem;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:.72rem;font-weight:600;cursor:pointer}
-    .chat-input-row{display:flex;gap:.45rem}
-    .chat-input-row input{flex:1;padding:.6rem .75rem;border:1.5px solid #cbd5e1;border-radius:.6rem;font-size:.85rem}
-    .chat-input-row button{padding:0 1rem;border:none;border-radius:.6rem;background:var(--role-accent);color:#fff;cursor:pointer}
+    .chat-input-row{display:flex;gap:.42rem}
+    .chat-input-row input{flex:1;padding:.58rem .72rem;border:1.5px solid #cbd5e1;border-radius:.6rem;font-size:.84rem}
+    .chat-input-row button{padding:0 .95rem;border:none;border-radius:.6rem;background:var(--role-accent);color:#fff;cursor:pointer}
+
+    /* Switch-to-Website Feature Card */
+    .web-switch-card{background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff;border:none}
+    .web-switch-card .card-title,.web-switch-card .card-title i{color:#fff}
+    .web-switch-card p{font-size:.78rem;color:#cbd5e1;line-height:1.5;margin-bottom:.75rem}
+
+    /* Modal Konfirmasi Menuju Website */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.65);display:none;align-items:center;justify-content:center;z-index:120;padding:1rem}
+    .modal-backdrop.open{display:flex}
+    .modal-box{background:#fff;border-radius:1rem;padding:1.25rem;width:100%;max-width:360px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+    .modal-box h3{font-family:'Poppins',sans-serif;font-size:1rem;margin-bottom:.4rem}
+    .modal-box p{font-size:.82rem;color:var(--muted);line-height:1.5;margin-bottom:1rem}
+    .modal-actions{display:flex;gap:.5rem}
+    .modal-actions button{flex:1;padding:.65rem;border-radius:.6rem;border:none;font-weight:700;font-size:.82rem;cursor:pointer}
 
     /* Bottom Navigation */
-    .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#fff;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:.45rem .25rem .55rem;z-index:50;box-shadow:0 -4px 16px rgba(15,23,42,.08)}
-    .nav-tab{border:none;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:.18rem;font-size:.68rem;font-weight:700;cursor:pointer;padding:.2rem}
-    .nav-tab i{font-size:1.25rem}
+    .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:.42rem .2rem .52rem;z-index:50;box-shadow:0 -4px 18px rgba(15,23,42,.08)}
+    .nav-tab{border:none;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:.16rem;font-size:.66rem;font-weight:700;cursor:pointer;padding:.2rem}
+    .nav-tab i{font-size:1.22rem}
     .nav-tab.active{color:var(--role-accent)}
 
     .tab-pane{display:none}
     .tab-pane.active{display:block}
-    .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:.65rem 1.1rem;border-radius:999px;font-size:.82rem;font-weight:600;z-index:100;display:none;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+    .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:.6rem 1.05rem;border-radius:999px;font-size:.78rem;font-weight:600;z-index:130;display:none;max-width:90%;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.28)}
   </style>
 </head>
 <body class="role-warga">
   <div class="toast" id="toast"></div>
 
+  <!-- Modal Konfirmasi Menuju Website Resmi -->
+  <div class="modal-backdrop" id="webModal" onclick="if(event.target===this)closeWebModal()">
+    <div class="modal-box">
+      <h3><i class="ti ti-device-desktop" style="color:var(--role-accent)"></i> Menuju Website Resmi</h3>
+      <p>Anda sedang menggunakan <strong>Mobile App Desa Gunungwangi</strong>. Ingin membuka tampilan Website Resmi (versi penuh/desktop)?</p>
+      <div class="modal-actions">
+        <button type="button" style="background:#e2e8f0;color:#0f172a" onclick="closeWebModal()">Tetap di App</button>
+        <button type="button" style="background:var(--role-accent);color:#fff" onclick="goToWebsite(false)">Buka Website</button>
+      </div>
+      <button type="button" style="width:100%;margin-top:.5rem;padding:.55rem;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;border-radius:.6rem;font-size:.76rem;font-weight:700;cursor:pointer" onclick="goToWebsite(true)">
+        <i class="ti ti-external-link"></i> Buka Website di Tab Baru
+      </button>
+    </div>
+  </div>
+
   <div class="app-shell">
-    <!-- App Header -->
-    <header class="app-header">
+    <!-- Main App Header (tampil di 4 Tab utama) -->
+    <header class="app-header" id="mainHeader">
       <div class="header-top">
         <div class="brand-mini">
           <img src="/images/lambang.png?v=1.1" alt="Logo">
-          <span>Desa Gunungwangi</span>
+          <div>
+            <div class="b-title">Gunungwangi App</div>
+            <div class="b-sub">Mobile Desa Digital</div>
+          </div>
         </div>
         <div class="header-actions">
-          <a href="/" class="icon-pill"><i class="ti ti-device-desktop"></i> Web</a>
-          <button type="button" class="icon-pill" onclick="doLogout()"><i class="ti ti-logout"></i> Keluar</button>
+          <button type="button" class="icon-pill" onclick="openWebModal()"><i class="ti ti-device-desktop"></i> Ke Website</button>
+          <button type="button" class="icon-pill" onclick="doLogout()"><i class="ti ti-logout"></i></button>
         </div>
       </div>
-      <div class="user-banner">
-        <div>
-          <div class="role-badge" id="roleBadge"><i class="ti ti-user"></i> Memuat...</div>
-          <div class="user-name" id="userName">Memuat Akun...</div>
-          <div class="user-sub" id="userSub">Desa Digital Gunungwangi</div>
-        </div>
+      <div>
+        <div class="role-badge" id="roleBadge"><i class="ti ti-user"></i> Memuat...</div>
+        <div class="user-name" id="userName">Memuat Akun...</div>
+        <div class="user-sub" id="userSub">Desa Digital Gunungwangi</div>
       </div>
     </header>
 
-    <!-- Main Content Tabs -->
-    <main class="content">
+    <!-- Native Sub-View Header (tampil saat membuka modul di dalam Mobile App) -->
+    <header class="sub-header" id="subHeader">
+      <button type="button" class="sub-back-btn" onclick="goBackInApp()" aria-label="Kembali">
+        <i class="ti ti-arrow-left"></i>
+      </button>
+      <div class="sub-title-wrap">
+        <div class="sub-title" id="subHeaderTitle">Modul Mobile</div>
+        <div class="sub-subtitle" id="subHeaderSub">Mobile App Desa Gunungwangi</div>
+      </div>
+    </header>
+
+    <!-- Main App Body -->
+    <main class="content" id="mainContent">
       <!-- TAB 1: BERANDA ROLE -->
       <section class="tab-pane active" id="paneHome">
         <div id="roleHomeContainer">
@@ -137,7 +196,7 @@
         </div>
       </section>
 
-      <!-- TAB 2: LAYANAN / TUGAS SESUAI ROLE -->
+      <!-- TAB 2: LAYANAN / TUGAS ROLE -->
       <section class="tab-pane" id="paneWork">
         <div id="roleWorkContainer"></div>
       </section>
@@ -146,11 +205,11 @@
       <section class="tab-pane" id="paneChat">
         <div class="card">
           <div class="card-title">
-            <span><i class="ti ti-brand-whatsapp"></i> Chatbot &amp; WA Center Desa 24/7</span>
+            <span><i class="ti ti-brand-whatsapp"></i> Chatbot &amp; WA Center 24/7</span>
             <a class="btn-sm btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285294544063?text=Halo%20WA%20Center%20Desa%20Gunungwangi"><i class="ti ti-brand-whatsapp"></i> Petugas WA</a>
           </div>
           <div class="chat-box" id="mChatBox">
-            <div class="bubble bot">Halo! Saya <strong>Asisten Virtual Desa Digital Gunungwangi</strong>. Ketik pertanyaan, kode resi (<code>SRT--1</code>), atau 16 digit NIK untuk cek Bansos.</div>
+            <div class="bubble bot">Halo! Saya <strong>Asisten Virtual Mobile App Desa Gunungwangi</strong>. Ketik pertanyaan, kode resi (<code>SRT--1</code>), atau 16 digit NIK untuk cek Bansos.</div>
           </div>
           <div class="chip-row" id="mChatChips">
             <button type="button" class="chip" onclick="sendMobileChat('Syarat buat surat')">Syarat Surat</button>
@@ -166,34 +225,55 @@
         </div>
       </section>
 
-      <!-- TAB 4: PROFIL AKUN & AKSES -->
+      <!-- TAB 4: AKUN & FITUR MENUJU WEBSITE -->
       <section class="tab-pane" id="paneAccount">
         <div class="card" id="accountCard"></div>
+
         <div class="card">
-          <div class="card-title"><span><i class="ti ti-external-link"></i> Akses Halaman Desa Digital</span></div>
+          <div class="card-title"><span><i class="ti ti-category"></i> Semua Fitur Mobile App</span></div>
           <div class="quick-grid">
-            <a href="/" class="quick-item"><div class="quick-ico"><i class="ti ti-home"></i></div><div class="quick-lbl">Beranda Web</div></a>
-            <a href="/profil" class="quick-item"><div class="quick-ico"><i class="ti ti-building-community"></i></div><div class="quick-lbl">Profil Desa</div></a>
-            <a href="/potensi" class="quick-item"><div class="quick-ico"><i class="ti ti-leaf"></i></div><div class="quick-lbl">Potensi Desa</div></a>
-            <a href="/berita" class="quick-item"><div class="quick-ico"><i class="ti ti-news"></i></div><div class="quick-lbl">Berita</div></a>
+            <button type="button" class="quick-item" onclick="openModule('profil')"><div class="quick-ico"><i class="ti ti-building-community"></i></div><div class="quick-lbl">Profil Desa</div></button>
+            <button type="button" class="quick-item" onclick="openModule('potensi')"><div class="quick-ico"><i class="ti ti-leaf"></i></div><div class="quick-lbl">Potensi</div></button>
+            <button type="button" class="quick-item" onclick="openModule('berita')"><div class="quick-ico"><i class="ti ti-news"></i></div><div class="quick-lbl">Berita</div></button>
+            <button type="button" class="quick-item" onclick="openModule('statistik')"><div class="quick-ico"><i class="ti ti-chart-bar"></i></div><div class="quick-lbl">Statistik</div></button>
+            <button type="button" class="quick-item" onclick="openModule('bumdes')"><div class="quick-ico"><i class="ti ti-building-store"></i></div><div class="quick-lbl">BUMDes</div></button>
+            <button type="button" class="quick-item" onclick="openModule('lapak')"><div class="quick-ico"><i class="ti ti-shopping-bag"></i></div><div class="quick-lbl">Lapak UMKM</div></button>
+            <button type="button" class="quick-item" onclick="openModule('bansos')"><div class="quick-ico"><i class="ti ti-heart-handshake"></i></div><div class="quick-lbl">Bansos</div></button>
+            <button type="button" class="quick-item" onclick="openModule('bank-sampah')"><div class="quick-ico"><i class="ti ti-recycle"></i></div><div class="quick-lbl">Bank Sampah</div></button>
           </div>
         </div>
+
+        <!-- Fitur Khusus: Menuju Website Resmi -->
+        <div class="card web-switch-card">
+          <div class="card-title"><span><i class="ti ti-device-desktop"></i> Menuju Website Resmi Desa</span></div>
+          <p>Ingin melihat tampilan portal web lengkap (peta interaktif, tabel penuh, atau versi desktop)? Gunakan tombol di bawah untuk berpindah ke Website Resmi Desa Gunungwangi.</p>
+          <div class="action-row">
+            <button type="button" class="btn-sm btn-info" style="flex:1;justify-content:center;padding:.6rem" onclick="goToWebsite(false)"><i class="ti ti-device-desktop"></i> Buka Website Resmi</button>
+            <button type="button" class="btn-sm btn-ok" style="justify-content:center;padding:.6rem" onclick="goToWebsite(true)"><i class="ti ti-external-link"></i> Tab Baru</button>
+          </div>
+        </div>
+
         <button type="button" class="btn-primary" style="background:#dc2626" onclick="doLogout()"><i class="ti ti-logout"></i> Keluar / Ganti Akun</button>
+      </section>
+
+      <!-- SUB-VIEW CONTAINER (Semua fitur tampil native di dalam Mobile App!) -->
+      <section class="tab-pane" id="paneModule">
+        <div id="moduleContainer"></div>
       </section>
     </main>
 
     <!-- Bottom Navigation -->
     <nav class="bottom-nav">
-      <button type="button" class="nav-tab active" id="navHome" onclick="switchBottomTab('Home')">
+      <button type="button" class="nav-tab active" id="navHome" onclick="navigateTab('Home')">
         <i class="ti ti-home"></i><span>Beranda</span>
       </button>
-      <button type="button" class="nav-tab" id="navWork" onclick="switchBottomTab('Work')">
+      <button type="button" class="nav-tab" id="navWork" onclick="navigateTab('Work')">
         <i class="ti ti-clipboard-list"></i><span id="navWorkLabel">Layanan</span>
       </button>
-      <button type="button" class="nav-tab" id="navChat" onclick="switchBottomTab('Chat')">
+      <button type="button" class="nav-tab" id="navChat" onclick="navigateTab('Chat')">
         <i class="ti ti-message-dots"></i><span>Chatbot WA</span>
       </button>
-      <button type="button" class="nav-tab" id="navAccount" onclick="switchBottomTab('Account')">
+      <button type="button" class="nav-tab" id="navAccount" onclick="navigateTab('Account')">
         <i class="ti ti-user"></i><span>Akun</span>
       </button>
     </nav>
@@ -201,55 +281,150 @@
 
   <script>
     let portalData = null;
+    let currentTab = 'Home';
+    let currentModule = null;
+    let navStack = [{ view: 'tab', tab: 'Home' }];
 
     const ROLE_META = {
-      warga: { label: 'Warga Desa Gunungwangi', icon: 'ti-user', workTab: 'e-Surat & Aduan' },
-      rt: { label: 'Ketua RT', icon: 'ti-users', workTab: 'Warga & Surat RT' },
-      rw: { label: 'Ketua RW', icon: 'ti-users-group', workTab: 'Monitoring RW' },
-      perangkat: { label: 'Perangkat Desa', icon: 'ti-briefcase', workTab: 'Proses Layanan' },
-      admin: { label: 'Master Admin Desa', icon: 'ti-shield-check', workTab: 'Kelola & Akun' },
-      warga_luar: { label: 'Warga Luar (Pindah Masuk)', icon: 'ti-user-plus', workTab: 'Ajukan Pindah' }
+      warga: { label: 'Warga Desa Gunungwangi', icon: 'ti-user', workTab: 'e-Surat' },
+      rt: { label: 'Ketua RT', icon: 'ti-users', workTab: 'Warga RT' },
+      rw: { label: 'Ketua RW', icon: 'ti-users-group', workTab: 'Validasi RW' },
+      perangkat: { label: 'Perangkat Desa', icon: 'ti-briefcase', workTab: 'Layanan' },
+      admin: { label: 'Master Admin Desa', icon: 'ti-shield-check', workTab: 'Kelola Akun' },
+      warga_luar: { label: 'Warga Luar (Pindah)', icon: 'ti-user-plus', workTab: 'Pindah Masuk' }
+    };
+
+    const MODULE_TITLES = {
+      'surat-lacak': ['e-Surat & Lacak Resi', 'Pengajuan & pelacakan surat gratis Rp 0'],
+      'bansos': ['Cek Bantuan Sosial', 'Cek status penerima & program Bansos'],
+      'bank-sampah': ['Bank Sampah Desa', 'Statistik, kategori harga, & nasabah'],
+      'pengaduan': ['Pengaduan Masyarakat', 'Sampaikan & pantau laporan warga'],
+      'musdes': ['Musyawarah Desa Online', 'Diskusi & polling pembangunan desa'],
+      'potensi': ['Potensi Unggulan Desa', 'Kopi, terasering, UMKM, & lingkungan'],
+      'lapak': ['Lapak UMKM Desa', 'Direktori pelaku usaha warga ber-NIB'],
+      'profil': ['Profil & Info Desa', 'Identitas, batas wilayah, dusun & sarana'],
+      'berita': ['Berita & Agenda Desa', 'Kabar terbaru & jadwal kegiatan'],
+      'statistik': ['Statistik & APBDes', 'Demografi kependudukan & transparansi'],
+      'bumdes': ['BUMDes Saluyu', 'Profil, unit usaha & dokumen resmi'],
+      'penduduk-admin': ['Kelola Penduduk (SIAK)', 'Pencarian & tambah data penduduk'],
+      'berita-admin': ['Kelola Berita Desa', 'Terbitkan & kelola artikel berita']
     };
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 2800);
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2800);
     }
 
-    function switchBottomTab(name) {
-      ['Home', 'Work', 'Chat', 'Account'].forEach(k => {
-        document.getElementById('pane' + k).classList.toggle('active', k === name);
-        document.getElementById('nav' + k).classList.toggle('active', k === name);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function openWebModal() { document.getElementById('webModal').classList.add('open'); }
+    function closeWebModal() { document.getElementById('webModal').classList.remove('open'); }
+    function goToWebsite(newTab) {
+      closeWebModal();
+      if (newTab) window.open('/', '_blank');
+      else window.location.href = '/';
     }
+
+    // =====================================================
+    // SPA NAVIGATION + BACK BUTTON GUARD (Tetap di Mobile App!)
+    // =====================================================
+    function initHistoryGuard() {
+      history.replaceState({ appSentinel: true, view: 'tab', tab: 'Home' }, '', '#app-root');
+      history.pushState({ view: 'tab', tab: 'Home' }, '', '#app-home');
+    }
+
+    function applyViewState(state) {
+      if (!state || state.view === 'tab') {
+        const tab = (state && state.tab) || 'Home';
+        currentModule = null;
+        currentTab = tab;
+        document.getElementById('mainHeader').style.display = 'block';
+        document.getElementById('subHeader').classList.remove('open');
+        document.getElementById('mainContent').classList.remove('in-module');
+        ['Home', 'Work', 'Chat', 'Account', 'Module'].forEach(k => {
+          document.getElementById('pane' + k).classList.toggle('active', k === tab);
+        });
+        ['Home', 'Work', 'Chat', 'Account'].forEach(k => {
+          document.getElementById('nav' + k).classList.toggle('active', k === tab);
+        });
+        window.scrollTo({ top: 0 });
+      } else if (state.view === 'module') {
+        renderModuleView(state.module);
+      }
+    }
+
+    function navigateTab(tab) {
+      if (currentModule === null && currentTab === tab) return;
+      const next = { view: 'tab', tab };
+      navStack.push(next);
+      history.pushState(next, '', '#tab-' + tab.toLowerCase());
+      applyViewState(next);
+    }
+
+    function openModule(modName) {
+      const next = { view: 'module', module: modName, fromTab: currentTab };
+      navStack.push(next);
+      history.pushState(next, '', '#mod-' + modName);
+      applyViewState(next);
+    }
+
+    function goBackInApp() {
+      if (navStack.length > 1) {
+        navStack.pop();
+        const prev = navStack[navStack.length - 1];
+        applyViewState(prev);
+        history.replaceState(prev, '', prev.view === 'module' ? '#mod-' + prev.module : '#tab-' + prev.tab.toLowerCase());
+      } else {
+        applyViewState({ view: 'tab', tab: 'Home' });
+      }
+    }
+
+    window.addEventListener('popstate', (event) => {
+      const st = event.state;
+      // Jika pengguna menekan Back hingga mencapai sentinel root, JANGAN keluar ke website!
+      if (!st || st.appSentinel) {
+        if (currentModule !== null || currentTab !== 'Home') {
+          navStack = [{ view: 'tab', tab: 'Home' }];
+          applyViewState({ view: 'tab', tab: 'Home' });
+        } else {
+          showToast('Anda di Beranda Mobile App. Gunakan tombol "Ke Website" untuk versi web.');
+        }
+        history.pushState({ view: 'tab', tab: 'Home' }, '', '#app-home');
+        return;
+      }
+      if (navStack.length > 1) navStack.pop();
+      applyViewState(st);
+    });
 
     function badgeClass(status) {
       const s = String(status || '').toLowerCase();
-      if (s.includes('selesai') || s.includes('terdaftar') || s.includes('disetujui') || s.includes('sudah')) return 'b-green';
+      if (s.includes('selesai') || s.includes('terdaftar') || s.includes('disetujui') || s.includes('sudah') || s.includes('aktif')) return 'b-green';
       if (s.includes('ditolak')) return 'b-red';
       if (s.includes('proses')) return 'b-amber';
       return 'b-blue';
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     async function loadPortal() {
       try {
         const res = await fetch('/api/portal/me');
         if (res.status === 401 || res.status === 403) {
-          window.location.href = '/login';
+          window.location.replace('/login');
           return;
         }
         const json = await res.json();
         if (json.status !== 'success') {
-          window.location.href = '/login';
+          window.location.replace('/login');
           return;
         }
         portalData = json.data;
         renderPortal(portalData);
       } catch (e) {
-        document.getElementById('roleHomeContainer').innerHTML = '<div class="card" style="color:#dc2626">Gagal memuat portal. <a href="/login">Login ulang</a></div>';
+        document.getElementById('roleHomeContainer').innerHTML = '<div class="card" style="color:#dc2626">Gagal memuat portal mobile. <button class="btn-sm btn-info" onclick="location.reload()">Coba Lagi</button></div>';
       }
     }
 
@@ -266,9 +441,9 @@
       let subText = 'Desa Gunungwangi · Kec. Argapura';
       if (role === 'warga') subText = `NIK: ${u.nik || u.username} · RT ${u.rt || '-'} / RW ${u.rw || '-'}`;
       else if (role === 'rt') subText = `Wilayah RT ${u.rt || '010'} / RW ${u.rw || '005'} · ${u.dusun || 'Gunungwangi'}`;
-      else if (role === 'rw') subText = `Koordinator Wilayah RW ${u.rw || '005'} · ${u.dusun || 'Gunungwangi'}`;
-      else if (role === 'perangkat') subText = `Pelayanan & Administrasi Kantor Desa Gunungwangi`;
-      else if (role === 'admin') subText = `Kontrol Penuh Sistem & Manajemen Role Desa Digital`;
+      else if (role === 'rw') subText = `Koordinator RW ${u.rw || '005'} · ${u.dusun || 'Gunungwangi'}`;
+      else if (role === 'perangkat') subText = 'Layanan & Administrasi Kantor Desa';
+      else if (role === 'admin') subText = 'Akun Master · Kendali Penuh Desa Digital';
       else if (role === 'warga_luar') subText = `Asal: ${u.asal_daerah || 'Luar Desa'} · NIK: ${u.nik || u.username}`;
       document.getElementById('userSub').textContent = subText;
 
@@ -284,54 +459,53 @@
 
     function renderAccountCard(u, meta) {
       document.getElementById('accountCard').innerHTML = `
-        <div class="card-title"><span><i class="ti ti-id"></i> Kartu Akun Digital</span><span class="badge b-blue">${meta.label}</span></div>
-        <div class="list-item"><div class="list-sub">Nama Lengkap</div><div class="list-title">${u.nama || '-'}</div></div>
-        <div class="list-item"><div class="list-sub">Username / NIK</div><div class="list-title">${u.nik || u.username}</div></div>
-        ${u.tgl_lahir ? `<div class="list-item"><div class="list-sub">Tanggal Lahir</div><div class="list-title">${u.tgl_lahir}</div></div>` : ''}
-        ${u.rt || u.rw ? `<div class="list-item"><div class="list-sub">Wilayah RT / RW</div><div class="list-title">RT ${u.rt || '-'} / RW ${u.rw || '-'} ${u.dusun ? '· ' + u.dusun : ''}</div></div>` : ''}
-        ${u.asal_daerah ? `<div class="list-item"><div class="list-sub">Daerah Asal</div><div class="list-title">${u.asal_daerah}</div></div>` : ''}
+        <div class="card-title"><span><i class="ti ti-id"></i> Kartu Akun Mobile</span><span class="badge b-blue">${meta.label}</span></div>
+        <div class="list-item"><div class="list-sub">Nama Lengkap</div><div class="list-title">${esc(u.nama || '-')}</div></div>
+        <div class="list-item"><div class="list-sub">Username / NIK</div><div class="list-title">${esc(u.nik || u.username)}</div></div>
+        ${u.tgl_lahir ? `<div class="list-item"><div class="list-sub">Tanggal Lahir</div><div class="list-title">${esc(u.tgl_lahir)}</div></div>` : ''}
+        ${u.rt || u.rw ? `<div class="list-item"><div class="list-sub">Wilayah RT / RW</div><div class="list-title">RT ${esc(u.rt || '-')} / RW ${esc(u.rw || '-')} ${u.dusun ? '· ' + esc(u.dusun) : ''}</div></div>` : ''}
+        ${u.asal_daerah ? `<div class="list-item"><div class="list-sub">Daerah Asal</div><div class="list-title">${esc(u.asal_daerah)}</div></div>` : ''}
       `;
     }
 
-    // ==================== 1. TAMPILAN WARGA BIASA ====================
+    // ==================== 1. WARGA BIASA ====================
     function renderWarga(data) {
-      const u = data.user;
       const w = data.warga || { surat_saya: [], bansos_saya: [], bank_sampah: null };
       const saldoSampah = w.bank_sampah ? Number(w.bank_sampah.saldo_rp ?? w.bank_sampah.saldo ?? 0).toLocaleString('id-ID') : '0';
 
       document.getElementById('roleHomeContainer').innerHTML = `
         <div class="stat-grid cols-3">
           <div class="stat-tile"><div class="num">${w.surat_saya.length}</div><div class="lbl">Surat Saya</div></div>
-          <div class="stat-tile"><div class="num">${w.bansos_saya.length}</div><div class="lbl">Program Bansos</div></div>
-          <div class="stat-tile"><div class="num" style="font-size:1rem">Rp ${saldoSampah}</div><div class="lbl">Saldo Sampah</div></div>
+          <div class="stat-tile"><div class="num">${w.bansos_saya.length}</div><div class="lbl">Bansos Aktif</div></div>
+          <div class="stat-tile"><div class="num" style="font-size:.95rem">Rp ${saldoSampah}</div><div class="lbl">Bank Sampah</div></div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span><i class="ti ti-device-desktop"></i> Menu Cepat Warga</span></div>
+          <div class="card-title"><span><i class="ti ti-category"></i> Layanan Mobile Warga</span></div>
           <div class="quick-grid">
-            <button type="button" class="quick-item" onclick="switchBottomTab('Work')"><div class="quick-ico"><i class="ti ti-file-plus"></i></div><div class="quick-lbl">Buat Surat</div></button>
-            <a href="/bansos" class="quick-item"><div class="quick-ico"><i class="ti ti-heart-handshake"></i></div><div class="quick-lbl">Cek Bansos</div></a>
-            <a href="/bank-sampah" class="quick-item"><div class="quick-ico"><i class="ti ti-recycle"></i></div><div class="quick-lbl">Bank Sampah</div></a>
-            <a href="/pengaduan" class="quick-item"><div class="quick-ico"><i class="ti ti-message-report"></i></div><div class="quick-lbl">Pengaduan</div></a>
-            <a href="/musdes" class="quick-item"><div class="quick-ico"><i class="ti ti-messages"></i></div><div class="quick-lbl">Musdes</div></a>
-            <a href="/potensi" class="quick-item"><div class="quick-ico"><i class="ti ti-leaf"></i></div><div class="quick-lbl">Potensi</div></a>
-            <a href="/lapak" class="quick-item"><div class="quick-ico"><i class="ti ti-shopping-bag"></i></div><div class="quick-lbl">Lapak UMKM</div></a>
-            <button type="button" class="quick-item" onclick="switchBottomTab('Chat')"><div class="quick-ico"><i class="ti ti-brand-whatsapp"></i></div><div class="quick-lbl">Chatbot WA</div></button>
+            <button type="button" class="quick-item" onclick="openModule('surat-lacak')"><div class="quick-ico"><i class="ti ti-file-plus"></i></div><div class="quick-lbl">e-Surat</div></button>
+            <button type="button" class="quick-item" onclick="openModule('bansos')"><div class="quick-ico"><i class="ti ti-heart-handshake"></i></div><div class="quick-lbl">Cek Bansos</div></button>
+            <button type="button" class="quick-item" onclick="openModule('bank-sampah')"><div class="quick-ico"><i class="ti ti-recycle"></i></div><div class="quick-lbl">Bank Sampah</div></button>
+            <button type="button" class="quick-item" onclick="openModule('pengaduan')"><div class="quick-ico"><i class="ti ti-message-report"></i></div><div class="quick-lbl">Pengaduan</div></button>
+            <button type="button" class="quick-item" onclick="openModule('musdes')"><div class="quick-ico"><i class="ti ti-messages"></i></div><div class="quick-lbl">Musdes</div></button>
+            <button type="button" class="quick-item" onclick="openModule('potensi')"><div class="quick-ico"><i class="ti ti-leaf"></i></div><div class="quick-lbl">Potensi</div></button>
+            <button type="button" class="quick-item" onclick="openModule('lapak')"><div class="quick-ico"><i class="ti ti-shopping-bag"></i></div><div class="quick-lbl">UMKM</div></button>
+            <button type="button" class="quick-item" onclick="openModule('berita')"><div class="quick-ico"><i class="ti ti-news"></i></div><div class="quick-lbl">Berita</div></button>
           </div>
         </div>
 
         <div class="card">
           <div class="card-title"><span><i class="ti ti-heart-handshake"></i> Status Bansos Saya</span></div>
           ${w.bansos_saya.length
-            ? w.bansos_saya.map(b => `<div class="list-item"><div class="list-head"><div class="list-title">${b.singkatan} — ${b.nama_program}</div><span class="badge ${badgeClass(b.status_penyaluran)}">${b.status_penyaluran}</span></div><div class="list-sub">${b.besaran} · ${b.periode || 'Periode aktif'}</div></div>`).join('')
+            ? w.bansos_saya.map(b => `<div class="list-item"><div class="list-head"><div class="list-title">${esc(b.singkatan)} — ${esc(b.nama_program)}</div><span class="badge ${badgeClass(b.status_penyaluran)}">${esc(b.status_penyaluran)}</span></div><div class="list-sub">${esc(b.besaran)} · ${esc(b.periode || 'Periode aktif')}</div></div>`).join('')
             : '<div class="list-sub">NIK Anda tidak tercatat sebagai penerima bansos aktif saat ini.</div>'}
         </div>
 
         <div class="card">
-          <div class="card-title"><span><i class="ti ti-file-text"></i> Riwayat Surat Saya</span></div>
+          <div class="card-title"><span><i class="ti ti-file-text"></i> Riwayat Surat Saya</span><button class="btn-sm btn-info" onclick="openModule('surat-lacak')">Lacak Resi</button></div>
           ${w.surat_saya.length
-            ? w.surat_saya.map(s => `<div class="list-item"><div class="list-head"><div class="list-title">${s.id} · ${s.jenis}</div><span class="badge ${badgeClass(s.status)}">${s.status}</span></div><div class="list-sub">Tanggal: ${s.tanggal} · ${s.keperluan || 'Keperluan umum'}</div></div>`).join('')
-            : '<div class="list-sub">Belum ada pengajuan surat. Buka tab <strong>e-Surat &amp; Aduan</strong> untuk mengajukan surat gratis.</div>'}
+            ? w.surat_saya.map(s => `<div class="list-item"><div class="list-head"><div class="list-title">${esc(s.id)} · ${esc(s.jenis)}</div><span class="badge ${badgeClass(s.status)}">${esc(s.status)}</span></div><div class="list-sub">Tanggal: ${esc(s.tanggal)} · ${esc(s.keperluan || 'Keperluan umum')}</div></div>`).join('')
+            : '<div class="list-sub">Belum ada pengajuan surat. Tekan <strong>e-Surat</strong> untuk mengajukan surat gratis.</div>'}
         </div>
       `;
 
@@ -352,7 +526,7 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><span><i class="ti ti-message-report"></i> Kirim Pengaduan / Aspirasi Warga</span></div>
+          <div class="card-title"><span><i class="ti ti-message-report"></i> Kirim Pengaduan / Aspirasi</span></div>
           <form onsubmit="submitWargaAduan(event)">
             <div class="form-field"><label>Kategori</label>
               <select id="maKat"><option>Infrastruktur</option><option>Fasilitas Umum</option><option>Pelayanan</option><option>Lingkungan</option><option>Keamanan</option></select>
@@ -365,39 +539,49 @@
       `;
     }
 
-    // ==================== 2. TAMPILAN KETUA RT ====================
+    // ==================== 2. KETUA RT ====================
     function renderRT(data) {
       const r = data.rt;
       const st = r.statistik;
       document.getElementById('roleHomeContainer').innerHTML = `
         <div class="stat-grid">
-          <div class="stat-tile"><div class="num">${Number(st.total_jiwa || 0).toLocaleString('id-ID')}</div><div class="lbl">Warga RT ${r.wilayah.rt}</div></div>
+          <div class="stat-tile"><div class="num">${Number(st.total_jiwa || 0).toLocaleString('id-ID')}</div><div class="lbl">Warga RT ${esc(r.wilayah.rt)}</div></div>
           <div class="stat-tile"><div class="num">${Number(st.total_kk || 0).toLocaleString('id-ID')}</div><div class="lbl">Kepala Keluarga</div></div>
-          <div class="stat-tile"><div class="num">${st.laki || 0} / ${st.perempuan || 0}</div><div class="lbl">Laki-laki / Perempuan</div></div>
-          <div class="stat-tile"><div class="num">${r.pindah_masuk.length}</div><div class="lbl">Pendatang ke RT Ini</div></div>
+          <div class="stat-tile"><div class="num">${st.laki || 0} / ${st.perempuan || 0}</div><div class="lbl">Laki / Perempuan</div></div>
+          <div class="stat-tile"><div class="num">${r.pindah_masuk.length}</div><div class="lbl">Pendatang RT Ini</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-category"></i> Menu Ketua RT</span></div>
+          <div class="quick-grid">
+            <button type="button" class="quick-item" onclick="navigateTab('Work')"><div class="quick-ico"><i class="ti ti-users"></i></div><div class="quick-lbl">Warga RT</div></button>
+            <button type="button" class="quick-item" onclick="openModule('pengaduan')"><div class="quick-ico"><i class="ti ti-message-report"></i></div><div class="quick-lbl">Pengaduan</div></button>
+            <button type="button" class="quick-item" onclick="openModule('bansos')"><div class="quick-ico"><i class="ti ti-heart-handshake"></i></div><div class="quick-lbl">Bansos</div></button>
+            <button type="button" class="quick-item" onclick="openModule('musdes')"><div class="quick-ico"><i class="ti ti-messages"></i></div><div class="quick-lbl">Musdes</div></button>
+          </div>
         </div>
 
         <div class="card">
           <div class="card-title"><span><i class="ti ti-file-text"></i> Rekomendasi Surat Pengantar RT</span></div>
           ${r.surat_antrean.slice(0, 6).map(s => `
             <div class="list-item">
-              <div class="list-head"><div class="list-title">${s.id} · ${s.jenis}</div><span class="badge ${badgeClass(s.status)}">${s.status}</span></div>
-              <div class="list-sub">Pemohon: <strong>${s.pemohon}</strong> · ${s.tanggal}</div>
+              <div class="list-head"><div class="list-title">${esc(s.id)} · ${esc(s.jenis)}</div><span class="badge ${badgeClass(s.status)}">${esc(s.status)}</span></div>
+              <div class="list-sub">Pemohon: <strong>${esc(s.pemohon)}</strong> · ${esc(s.tanggal)}</div>
               <div class="action-row">
-                <button class="btn-sm btn-ok" onclick="updateSuratStatus('${s.id}','Disetujui RT')"><i class="ti ti-check"></i> Setujui Pengantar RT</button>
+                <button class="btn-sm btn-ok" onclick="updateSuratStatus('${esc(s.id)}','Disetujui RT')"><i class="ti ti-check"></i> Setujui Pengantar RT</button>
               </div>
             </div>
           `).join('') || '<div class="list-sub">Belum ada antrean surat.</div>'}
         </div>
 
         <div class="card">
-          <div class="card-title"><span><i class="ti ti-user-plus"></i> Verifikasi Pendatang RT ${r.wilayah.rt}</span></div>
+          <div class="card-title"><span><i class="ti ti-user-plus"></i> Verifikasi Pendatang RT ${esc(r.wilayah.rt)}</span></div>
           ${r.pindah_masuk.length ? r.pindah_masuk.map(p => `
             <div class="list-item">
-              <div class="list-head"><div class="list-title">${p.kode} · ${p.nama}</div><span class="badge ${badgeClass(p.status)}">${p.status}</span></div>
-              <div class="list-sub">Asal: ${p.asal_daerah} · Tujuan RT ${p.tujuan_rt}/RW ${p.tujuan_rw}</div>
+              <div class="list-head"><div class="list-title">${esc(p.kode)} · ${esc(p.nama)}</div><span class="badge ${badgeClass(p.status)}">${esc(p.status)}</span></div>
+              <div class="list-sub">Asal: ${esc(p.asal_daerah)} · Tujuan RT ${esc(p.tujuan_rt)}/RW ${esc(p.tujuan_rw)}</div>
               <div class="action-row">
-                <button class="btn-sm btn-ok" onclick="updatePindahStatus(${p.id},'Disetujui RT/RW','Disetujui Ketua RT ${r.wilayah.rt}')"><i class="ti ti-check"></i> Setujui RT</button>
+                <button class="btn-sm btn-ok" onclick="updatePindahStatus(${p.id},'Disetujui RT/RW','Disetujui Ketua RT ${esc(r.wilayah.rt)}')"><i class="ti ti-check"></i> Setujui RT</button>
               </div>
             </div>
           `).join('') : '<div class="list-sub">Belum ada pengajuan pindah masuk ke RT Anda.</div>'}
@@ -406,13 +590,13 @@
 
       document.getElementById('roleWorkContainer').innerHTML = `
         <div class="card">
-          <div class="card-title"><span><i class="ti ti-users"></i> Daftar Warga RT ${r.wilayah.rt} / RW ${r.wilayah.rw}</span></div>
+          <div class="card-title"><span><i class="ti ti-users"></i> Daftar Warga RT ${esc(r.wilayah.rt)} / RW ${esc(r.wilayah.rw)}</span></div>
           <div class="form-field"><input type="text" placeholder="Cari nama warga RT..." oninput="filterRtWarga(this.value)"></div>
           <div id="rtWargaList">
             ${r.warga_sample.map(w => `
-              <div class="list-item rt-warga-item" data-name="${(w.nama || '').toLowerCase()}">
-                <div class="list-head"><div class="list-title">${w.nama}</div><span class="badge b-blue">${w.jk || '-'} · ${w.shdk || 'Warga'}</span></div>
-                <div class="list-sub">NIK: ${w.nik} · Pekerjaan: ${w.pekerjaan || '-'}</div>
+              <div class="list-item rt-warga-item" data-name="${esc((w.nama || '').toLowerCase())}">
+                <div class="list-head"><div class="list-title">${esc(w.nama)}</div><span class="badge b-blue">${esc(w.jk || '-')} · ${esc(w.shdk || 'Warga')}</span></div>
+                <div class="list-sub">NIK: ${esc(w.nik)} · Pekerjaan: ${esc(w.pekerjaan || '-')}</div>
               </div>
             `).join('') || '<div class="list-sub">Data warga wilayah ini kosong.</div>'}
           </div>
@@ -427,34 +611,44 @@
       });
     }
 
-    // ==================== 3. TAMPILAN KETUA RW ====================
+    // ==================== 3. KETUA RW ====================
     function renderRW(data) {
       const rw = data.rw;
       document.getElementById('roleHomeContainer').innerHTML = `
         <div class="stat-grid cols-3">
           <div class="stat-tile"><div class="num">${rw.rekap_rt.length}</div><div class="lbl">Jumlah RT</div></div>
-          <div class="stat-tile"><div class="num">${rw.total_jiwa.toLocaleString('id-ID')}</div><div class="lbl">Total Jiwa RW</div></div>
-          <div class="stat-tile"><div class="num">${rw.total_kk.toLocaleString('id-ID')}</div><div class="lbl">Total KK RW</div></div>
+          <div class="stat-tile"><div class="num">${rw.total_jiwa.toLocaleString('id-ID')}</div><div class="lbl">Jiwa RW</div></div>
+          <div class="stat-tile"><div class="num">${rw.total_kk.toLocaleString('id-ID')}</div><div class="lbl">Total KK</div></div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span><i class="ti ti-users-group"></i> Rekap Penduduk per RT (RW ${rw.wilayah.rw})</span></div>
+          <div class="card-title"><span><i class="ti ti-category"></i> Menu Ketua RW</span></div>
+          <div class="quick-grid">
+            <button type="button" class="quick-item" onclick="navigateTab('Work')"><div class="quick-ico"><i class="ti ti-file-text"></i></div><div class="quick-lbl">Validasi Surat</div></button>
+            <button type="button" class="quick-item" onclick="openModule('pengaduan')"><div class="quick-ico"><i class="ti ti-message-report"></i></div><div class="quick-lbl">Pengaduan</div></button>
+            <button type="button" class="quick-item" onclick="openModule('statistik')"><div class="quick-ico"><i class="ti ti-chart-bar"></i></div><div class="quick-lbl">Statistik</div></button>
+            <button type="button" class="quick-item" onclick="openModule('musdes')"><div class="quick-ico"><i class="ti ti-messages"></i></div><div class="quick-lbl">Musdes</div></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-users-group"></i> Rekap Penduduk per RT (RW ${esc(rw.wilayah.rw)})</span></div>
           ${rw.rekap_rt.map(x => `
             <div class="list-item">
-              <div class="list-head"><div class="list-title">RT ${x.rt || '-'} / RW ${rw.wilayah.rw}</div><span class="badge b-purple">${x.total_jiwa} Jiwa</span></div>
+              <div class="list-head"><div class="list-title">RT ${esc(x.rt || '-')} / RW ${esc(rw.wilayah.rw)}</div><span class="badge b-purple">${x.total_jiwa} Jiwa</span></div>
               <div class="list-sub">Jumlah Kepala Keluarga: <strong>${x.total_kk} KK</strong></div>
             </div>
           `).join('') || '<div class="list-sub">Belum ada data RT pada RW ini.</div>'}
         </div>
 
         <div class="card">
-          <div class="card-title"><span><i class="ti ti-user-plus"></i> Verifikasi Pendatang Wilayah RW ${rw.wilayah.rw}</span></div>
+          <div class="card-title"><span><i class="ti ti-user-plus"></i> Verifikasi Pendatang RW ${esc(rw.wilayah.rw)}</span></div>
           ${rw.pindah_masuk.length ? rw.pindah_masuk.map(p => `
             <div class="list-item">
-              <div class="list-head"><div class="list-title">${p.kode} · ${p.nama}</div><span class="badge ${badgeClass(p.status)}">${p.status}</span></div>
-              <div class="list-sub">Asal: ${p.asal_daerah} → Tujuan RT ${p.tujuan_rt}/RW ${p.tujuan_rw}</div>
+              <div class="list-head"><div class="list-title">${esc(p.kode)} · ${esc(p.nama)}</div><span class="badge ${badgeClass(p.status)}">${esc(p.status)}</span></div>
+              <div class="list-sub">Asal: ${esc(p.asal_daerah)} → Tujuan RT ${esc(p.tujuan_rt)}/RW ${esc(p.tujuan_rw)}</div>
               <div class="action-row">
-                <button class="btn-sm btn-ok" onclick="updatePindahStatus(${p.id},'Disetujui RT/RW','Validasi selesai tingkat RW ${rw.wilayah.rw}')"><i class="ti ti-check"></i> Validasi RW</button>
+                <button class="btn-sm btn-ok" onclick="updatePindahStatus(${p.id},'Disetujui RT/RW','Validasi selesai tingkat RW ${esc(rw.wilayah.rw)}')"><i class="ti ti-check"></i> Validasi RW</button>
               </div>
             </div>
           `).join('') : '<div class="list-sub">Belum ada pengajuan pindah masuk ke RW Anda.</div>'}
@@ -466,45 +660,36 @@
           <div class="card-title"><span><i class="ti ti-file-text"></i> Validasi Surat Tingkat RW</span></div>
           ${rw.surat_antrean.slice(0, 10).map(s => `
             <div class="list-item">
-              <div class="list-head"><div class="list-title">${s.id} · ${s.jenis}</div><span class="badge ${badgeClass(s.status)}">${s.status}</span></div>
-              <div class="list-sub">Pemohon: ${s.pemohon} · ${s.tanggal}</div>
+              <div class="list-head"><div class="list-title">${esc(s.id)} · ${esc(s.jenis)}</div><span class="badge ${badgeClass(s.status)}">${esc(s.status)}</span></div>
+              <div class="list-sub">Pemohon: ${esc(s.pemohon)} · ${esc(s.tanggal)}</div>
               <div class="action-row">
-                <button class="btn-sm btn-ok" onclick="updateSuratStatus('${s.id}','Disetujui RW')"><i class="ti ti-check"></i> Setujui RW</button>
+                <button class="btn-sm btn-ok" onclick="updateSuratStatus('${esc(s.id)}','Disetujui RW')"><i class="ti ti-check"></i> Setujui RW</button>
               </div>
             </div>
           `).join('')}
         </div>
-
-        <div class="card">
-          <div class="card-title"><span><i class="ti ti-message-report"></i> Monitoring Pengaduan Warga</span></div>
-          ${rw.pengaduan.slice(0, 6).map(a => `
-            <div class="list-item">
-              <div class="list-head"><div class="list-title">${a.id} · ${a.subjek}</div><span class="badge ${badgeClass(a.status)}">${a.status}</span></div>
-              <div class="list-sub">${a.nama} (${a.kategori}) — ${a.isi}</div>
-            </div>
-          `).join('')}
-        </div>
+        ${renderStaffAduanCard(rw.pengaduan)}
       `;
     }
 
-    // ==================== 4. TAMPILAN PERANGKAT DESA ====================
+    // ==================== 4. PERANGKAT DESA ====================
     function renderPerangkat(data) {
       const s = data.staff;
       document.getElementById('roleHomeContainer').innerHTML = `
         <div class="stat-grid">
           <div class="stat-tile"><div class="num">${s.statistik.penduduk.toLocaleString('id-ID')}</div><div class="lbl">Total Penduduk</div></div>
           <div class="stat-tile"><div class="num">${s.statistik.surat}</div><div class="lbl">Antrean e-Surat</div></div>
-          <div class="stat-tile"><div class="num">${s.statistik.pengaduan}</div><div class="lbl">Pengaduan Masuk</div></div>
-          <div class="stat-tile"><div class="num">${s.statistik.pindah_masuk}</div><div class="lbl">Berkas Pindah Masuk</div></div>
+          <div class="stat-tile"><div class="num">${s.statistik.pengaduan}</div><div class="lbl">Pengaduan</div></div>
+          <div class="stat-tile"><div class="num">${s.statistik.pindah_masuk}</div><div class="lbl">Pindah Masuk</div></div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span><i class="ti ti-briefcase"></i> Pintasan Kerja Perangkat Desa</span></div>
+          <div class="card-title"><span><i class="ti ti-briefcase"></i> Modul Mobile Perangkat Desa</span></div>
           <div class="quick-grid">
-            <a href="/admin-penduduk" class="quick-item"><div class="quick-ico"><i class="ti ti-users"></i></div><div class="quick-lbl">Admin SIAK</div></a>
-            <a href="/surat" class="quick-item"><div class="quick-ico"><i class="ti ti-file-text"></i></div><div class="quick-lbl">Kelola Surat</div></a>
-            <a href="/bansos" class="quick-item"><div class="quick-ico"><i class="ti ti-heart-handshake"></i></div><div class="quick-lbl">Bansos</div></a>
-            <a href="/bank-sampah" class="quick-item"><div class="quick-ico"><i class="ti ti-recycle"></i></div><div class="quick-lbl">Bank Sampah</div></a>
+            <button type="button" class="quick-item" onclick="openModule('penduduk-admin')"><div class="quick-ico"><i class="ti ti-users"></i></div><div class="quick-lbl">Data SIAK</div></button>
+            <button type="button" class="quick-item" onclick="openModule('surat-lacak')"><div class="quick-ico"><i class="ti ti-file-text"></i></div><div class="quick-lbl">e-Surat</div></button>
+            <button type="button" class="quick-item" onclick="openModule('bansos')"><div class="quick-ico"><i class="ti ti-heart-handshake"></i></div><div class="quick-lbl">Bansos</div></button>
+            <button type="button" class="quick-item" onclick="openModule('bank-sampah')"><div class="quick-ico"><i class="ti ti-recycle"></i></div><div class="quick-lbl">Bank Sampah</div></button>
           </div>
         </div>
 
@@ -517,14 +702,14 @@
       `;
     }
 
-    // ==================== 5. TAMPILAN MASTER ADMIN ====================
+    // ==================== 5. MASTER ADMIN ====================
     function renderAdmin(data) {
       const s = data.staff;
       document.getElementById('roleHomeContainer').innerHTML = `
         <div class="stat-grid cols-3">
           <div class="stat-tile"><div class="num">${s.statistik.penduduk.toLocaleString('id-ID')}</div><div class="lbl">Penduduk</div></div>
           <div class="stat-tile"><div class="num">${s.statistik.kk.toLocaleString('id-ID')}</div><div class="lbl">Total KK</div></div>
-          <div class="stat-tile"><div class="num">${s.users.length}</div><div class="lbl">Akun Terdaftar</div></div>
+          <div class="stat-tile"><div class="num">${s.users.length}</div><div class="lbl">Akun Role</div></div>
           <div class="stat-tile"><div class="num">${s.statistik.surat}</div><div class="lbl">e-Surat</div></div>
           <div class="stat-tile"><div class="num">${s.statistik.pindah_masuk}</div><div class="lbl">Pindah Masuk</div></div>
           <div class="stat-tile"><div class="num">${s.statistik.umkm}</div><div class="lbl">UMKM</div></div>
@@ -533,10 +718,10 @@
         <div class="card">
           <div class="card-title"><span><i class="ti ti-shield-check"></i> Kontrol Eksekutif Master Admin</span></div>
           <div class="quick-grid">
-            <a href="/admin-berita" class="quick-item"><div class="quick-ico"><i class="ti ti-news"></i></div><div class="quick-lbl">Admin Berita</div></a>
-            <a href="/admin-penduduk" class="quick-item"><div class="quick-ico"><i class="ti ti-users"></i></div><div class="quick-lbl">Admin SIAK</div></a>
-            <a href="/dashboard" class="quick-item"><div class="quick-ico"><i class="ti ti-chart-bar"></i></div><div class="quick-lbl">Statistik</div></a>
-            <a href="/apbdes" class="quick-item"><div class="quick-ico"><i class="ti ti-report-money"></i></div><div class="quick-lbl">APBDes</div></a>
+            <button type="button" class="quick-item" onclick="openModule('berita-admin')"><div class="quick-ico"><i class="ti ti-news"></i></div><div class="quick-lbl">Kelola Berita</div></button>
+            <button type="button" class="quick-item" onclick="openModule('penduduk-admin')"><div class="quick-ico"><i class="ti ti-users"></i></div><div class="quick-lbl">Data SIAK</div></button>
+            <button type="button" class="quick-item" onclick="openModule('statistik')"><div class="quick-ico"><i class="ti ti-chart-bar"></i></div><div class="quick-lbl">Statistik</div></button>
+            <button type="button" class="quick-item" onclick="navigateTab('Work')"><div class="quick-ico"><i class="ti ti-user-plus"></i></div><div class="quick-lbl">Kelola Akun</div></button>
           </div>
         </div>
 
@@ -572,8 +757,8 @@
           <div class="card-title"><span><i class="ti ti-users-group"></i> Daftar Semua Akun Sistem (${s.users.length})</span></div>
           ${s.users.map(u => `
             <div class="list-item">
-              <div class="list-head"><div class="list-title">${u.nama}</div><span class="badge b-purple">${u.role.toUpperCase()}</span></div>
-              <div class="list-sub">Login: <strong>${u.username}</strong> ${u.rw ? `· RW ${u.rw}` : ''} ${u.rt ? `/ RT ${u.rt}` : ''} ${u.tgl_lahir ? `· Tgl Lahir: ${u.tgl_lahir}` : ''}</div>
+              <div class="list-head"><div class="list-title">${esc(u.nama)}</div><span class="badge b-purple">${esc(u.role.toUpperCase())}</span></div>
+              <div class="list-sub">Login: <strong>${esc(u.username)}</strong> ${u.rw ? `· RW ${esc(u.rw)}` : ''} ${u.rt ? `/ RT ${esc(u.rt)}` : ''} ${u.tgl_lahir ? `· Tgl Lahir: ${esc(u.tgl_lahir)}` : ''}</div>
             </div>
           `).join('')}
         </div>
@@ -588,12 +773,12 @@
           <div class="card-title"><span><i class="ti ti-file-text"></i> Antrean Transaksi e-Surat</span></div>
           ${list.length ? list.map(s => `
             <div class="list-item">
-              <div class="list-head"><div class="list-title">${s.id} · ${s.jenis}</div><span class="badge ${badgeClass(s.status)}">${s.status}</span></div>
-              <div class="list-sub">Pemohon: <strong>${s.pemohon}</strong> · ${s.tanggal}</div>
+              <div class="list-head"><div class="list-title">${esc(s.id)} · ${esc(s.jenis)}</div><span class="badge ${badgeClass(s.status)}">${esc(s.status)}</span></div>
+              <div class="list-sub">Pemohon: <strong>${esc(s.pemohon)}</strong> · ${esc(s.tanggal)}</div>
               <div class="action-row">
-                <button class="btn-sm btn-warn" onclick="updateSuratStatus('${s.id}','Diproses')">Proses</button>
-                <button class="btn-sm btn-ok" onclick="updateSuratStatus('${s.id}','Selesai')">Selesai</button>
-                <button class="btn-sm btn-danger" onclick="updateSuratStatus('${s.id}','Ditolak')">Tolak</button>
+                <button class="btn-sm btn-warn" onclick="updateSuratStatus('${esc(s.id)}','Diproses')">Proses</button>
+                <button class="btn-sm btn-ok" onclick="updateSuratStatus('${esc(s.id)}','Selesai')">Selesai</button>
+                <button class="btn-sm btn-danger" onclick="updateSuratStatus('${esc(s.id)}','Ditolak')">Tolak</button>
               </div>
             </div>
           `).join('') : '<div class="list-sub">Belum ada permohonan surat.</div>'}
@@ -607,8 +792,8 @@
           <div class="card-title"><span><i class="ti ti-user-plus"></i> Verifikasi Pindah Masuk Warga Luar</span></div>
           ${list.length ? list.map(p => `
             <div class="list-item">
-              <div class="list-head"><div class="list-title">${p.kode} · ${p.nama}</div><span class="badge ${badgeClass(p.status)}">${p.status}</span></div>
-              <div class="list-sub">NIK: ${p.nik} · Asal: ${p.asal_daerah}<br>Tujuan: ${p.tujuan_dusun || '-'} (RT ${p.tujuan_rt}/RW ${p.tujuan_rw}) · SKPWNI: ${p.no_skpwni || '-'}</div>
+              <div class="list-head"><div class="list-title">${esc(p.kode)} · ${esc(p.nama)}</div><span class="badge ${badgeClass(p.status)}">${esc(p.status)}</span></div>
+              <div class="list-sub">NIK: ${esc(p.nik)} · Asal: ${esc(p.asal_daerah)}<br>Tujuan: ${esc(p.tujuan_dusun || '-')} (RT ${esc(p.tujuan_rt)}/RW ${esc(p.tujuan_rw)}) · SKPWNI: ${esc(p.no_skpwni || '-')}</div>
               <div class="action-row">
                 <button class="btn-sm btn-info" onclick="updatePindahStatus(${p.id},'Diproses Desa','Sedang diverifikasi Perangkat Desa')">Proses Desa</button>
                 <button class="btn-sm btn-ok" onclick="updatePindahStatus(${p.id},'Disetujui & Terdaftar','Selamat datang di Desa Gunungwangi! Berkas disetujui.')">Setujui &amp; Daftar</button>
@@ -626,12 +811,12 @@
           <div class="card-title"><span><i class="ti ti-message-report"></i> Pengaduan Warga</span></div>
           ${list.slice(0, 8).map(a => `
             <div class="list-item">
-              <div class="list-head"><div class="list-title">${a.id} · ${a.subjek}</div><span class="badge ${badgeClass(a.status)}">${a.status}</span></div>
-              <div class="list-sub">${a.nama} · ${a.isi}</div>
-              ${a.balasan ? `<div class="list-sub" style="color:#15803d;margin-top:.3rem"><strong>Balasan:</strong> ${a.balasan}</div>` : ''}
+              <div class="list-head"><div class="list-title">${esc(a.id)} · ${esc(a.subjek)}</div><span class="badge ${badgeClass(a.status)}">${esc(a.status)}</span></div>
+              <div class="list-sub">${esc(a.nama)} · ${esc(a.isi)}</div>
+              ${a.balasan ? `<div class="list-sub" style="color:#15803d;margin-top:.25rem"><strong>Balasan:</strong> ${esc(a.balasan)}</div>` : ''}
               <div class="action-row">
-                <button class="btn-sm btn-warn" onclick="balasAduan('${a.id}','Diproses')">Tandai Diproses</button>
-                <button class="btn-sm btn-ok" onclick="balasAduan('${a.id}','Selesai')">Selesaikan &amp; Balas</button>
+                <button class="btn-sm btn-warn" onclick="balasAduan('${esc(a.id)}','Diproses')">Proses</button>
+                <button class="btn-sm btn-ok" onclick="balasAduan('${esc(a.id)}','Selesai')">Selesaikan &amp; Balas</button>
               </div>
             </div>
           `).join('') || '<div class="list-sub">Belum ada pengaduan.</div>'}
@@ -639,7 +824,7 @@
       `;
     }
 
-    // ==================== 6. TAMPILAN WARGA LUAR DESA (PINDAH MASUK) ====================
+    // ==================== 6. WARGA LUAR DESA ====================
     function renderWargaLuar(data) {
       const list = data.warga_luar?.permohonan_saya || [];
       const latest = list[0];
@@ -650,40 +835,40 @@
 
       document.getElementById('roleHomeContainer').innerHTML = `
         <div class="card" style="background:linear-gradient(135deg,#fff7ed,#ffedd5);border-color:#fdba74">
-          <div class="card-title"><span><i class="ti ti-home-2"></i> Selamat Datang Calon Warga Gunungwangi!</span></div>
-          <p class="list-sub" style="color:#9a3412">Portal khusus <strong>Warga Luar Desa</strong> yang ingin mengajukan perpindahan domisili / kependudukan masuk ke Desa Gunungwangi, Kec. Argapura, Kab. Majalengka.</p>
+          <div class="card-title"><span><i class="ti ti-home-2"></i> Selamat Datang Calon Warga!</span></div>
+          <p class="list-sub" style="color:#9a3412">Portal Mobile khusus <strong>Warga Luar Desa</strong> yang ingin pindah domisili ke Desa Gunungwangi, Kec. Argapura, Kab. Majalengka.</p>
           <div class="action-row">
-            <button type="button" class="btn-sm btn-warn" onclick="switchBottomTab('Work')"><i class="ti ti-file-plus"></i> Ajukan Pindah Masuk</button>
-            <a href="/profil" class="btn-sm btn-info"><i class="ti ti-building-community"></i> Kenali Desa</a>
-            <a href="/potensi" class="btn-sm btn-ok"><i class="ti ti-leaf"></i> Potensi Desa</a>
+            <button type="button" class="btn-sm btn-warn" onclick="navigateTab('Work')"><i class="ti ti-file-plus"></i> Ajukan Pindah</button>
+            <button type="button" class="btn-sm btn-info" onclick="openModule('profil')"><i class="ti ti-building-community"></i> Profil Desa</button>
+            <button type="button" class="btn-sm btn-ok" onclick="openModule('potensi')"><i class="ti ti-leaf"></i> Potensi</button>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span><i class="ti ti-history"></i> Progres Pengajuan Pindah Masuk Saya</span></div>
+          <div class="card-title"><span><i class="ti ti-history"></i> Progres Pindah Masuk Saya</span></div>
           ${list.length ? list.map(p => `
             <div class="list-item">
-              <div class="list-head"><div class="list-title">${p.kode} · Tujuan RT ${p.tujuan_rt}/RW ${p.tujuan_rw}</div><span class="badge ${badgeClass(p.status)}">${p.status}</span></div>
-              <div class="list-sub">Asal: ${p.asal_daerah} · Dusun Tujuan: ${p.tujuan_dusun || '-'}</div>
-              ${p.catatan_petugas ? `<div class="list-sub" style="color:#0e7490;margin-top:.25rem"><strong>Catatan Petugas:</strong> ${p.catatan_petugas}</div>` : ''}
+              <div class="list-head"><div class="list-title">${esc(p.kode)} · Tujuan RT ${esc(p.tujuan_rt)}/RW ${esc(p.tujuan_rw)}</div><span class="badge ${badgeClass(p.status)}">${esc(p.status)}</span></div>
+              <div class="list-sub">Asal: ${esc(p.asal_daerah)} · Dusun: ${esc(p.tujuan_dusun || '-')}</div>
+              ${p.catatan_petugas ? `<div class="list-sub" style="color:#0e7490;margin-top:.25rem"><strong>Catatan Petugas:</strong> ${esc(p.catatan_petugas)}</div>` : ''}
               <div class="timeline">
                 <div class="tl-step ${stepIdx >= 1 ? 'done' : ''}">1. Diajukan</div>
-                <div class="tl-step ${stepIdx >= 2 ? 'done' : ''}">2. RT / RW</div>
+                <div class="tl-step ${stepIdx >= 2 ? 'done' : ''}">2. RT/RW</div>
                 <div class="tl-step ${stepIdx >= 3 ? 'done' : ''}">3. Desa</div>
                 <div class="tl-step ${stepIdx >= 4 ? 'active' : ''}">4. Terdaftar</div>
               </div>
             </div>
-          `).join('') : '<div class="list-sub">Anda belum mengirim formulir pindah masuk. Klik tombol <strong>Ajukan Pindah Masuk</strong> untuk memulai.</div>'}
+          `).join('') : '<div class="list-sub">Anda belum mengirim formulir pindah masuk. Tekan tombol <strong>Ajukan Pindah</strong> untuk memulai.</div>'}
         </div>
       `;
 
       const u = data.user;
       document.getElementById('roleWorkContainer').innerHTML = `
         <div class="card">
-          <div class="card-title"><span><i class="ti ti-file-plus"></i> Formulir Permohonan Pindah Masuk Desa</span></div>
+          <div class="card-title"><span><i class="ti ti-file-plus"></i> Formulir Pindah Masuk Desa</span></div>
           <form onsubmit="submitPindahMasuk(event)">
-            <div class="form-field"><label>Daerah Asal *</label><input type="text" id="pmAsal" value="${u.asal_daerah || ''}" required></div>
-            <div class="form-field"><label>Dusun / Blok Tujuan di Gunungwangi *</label>
+            <div class="form-field"><label>Daerah Asal *</label><input type="text" id="pmAsal" value="${esc(u.asal_daerah || '')}" required></div>
+            <div class="form-field"><label>Dusun / Blok Tujuan *</label>
               <select id="pmDusun" required>
                 <option value="Blok Manis">Blok Manis (RW 001)</option>
                 <option value="Blok Pahing">Blok Pahing (RW 002)</option>
@@ -697,59 +882,507 @@
               <div class="form-field"><label>Tujuan RW</label><input type="text" id="pmRw" value="005" required></div>
               <div class="form-field"><label>Tujuan RT</label><input type="text" id="pmRt" value="010" required></div>
             </div>
-            <div class="form-field"><label>Nomor SKPWNI / Surat Pindah Asal</label><input type="text" id="pmSkpwni" placeholder="Contoh: SKPWNI/3209/2026/0012 (jika sudah ada)"></div>
-            <div class="form-field"><label>Jumlah Anggota Keluarga Ikut Pindah</label><input type="number" id="pmPengikut" min="0" value="0"></div>
-            <div class="form-field"><label>Alasan Pindah *</label><textarea id="pmAlasan" rows="2" placeholder="Contoh: Pekerjaan / Ikut Keluarga / Menetap" required></textarea></div>
-            <button type="submit" class="btn-primary"><i class="ti ti-send"></i> Kirim Permohonan Pindah Masuk</button>
+            <div class="form-field"><label>Nomor SKPWNI / Surat Pindah</label><input type="text" id="pmSkpwni" placeholder="Jika sudah memiliki SKPWNI"></div>
+            <div class="form-field"><label>Jumlah Pengikut Keluarga</label><input type="number" id="pmPengikut" min="0" value="0"></div>
+            <div class="form-field"><label>Alasan Pindah *</label><textarea id="pmAlasan" rows="2" placeholder="Pekerjaan / Ikut Keluarga / Menetap" required></textarea></div>
+            <button type="submit" class="btn-primary"><i class="ti ti-send"></i> Kirim Permohonan Pindah</button>
           </form>
         </div>
       `;
     }
 
-    // ==================== ACTIONS ====================
+    // =====================================================
+    // NATIVE MOBILE MODULES (Tampil 100% di dalam Mobile App)
+    // =====================================================
+    async function renderModuleView(modName) {
+      currentModule = modName;
+      const [title, sub] = MODULE_TITLES[modName] || ['Fitur Desa', 'Mobile App Desa Gunungwangi'];
+      document.getElementById('mainHeader').style.display = 'none';
+      document.getElementById('subHeader').classList.add('open');
+      document.getElementById('subHeaderTitle').textContent = title;
+      document.getElementById('subHeaderSub').textContent = sub;
+      document.getElementById('mainContent').classList.add('in-module');
+
+      ['Home', 'Work', 'Chat', 'Account'].forEach(k => document.getElementById('pane' + k).classList.remove('active'));
+      document.getElementById('paneModule').classList.add('active');
+      const box = document.getElementById('moduleContainer');
+      box.innerHTML = '<div class="card" style="text-align:center;padding:2rem;color:var(--muted)">Memuat modul mobile...</div>';
+      window.scrollTo({ top: 0 });
+
+      try {
+        if (modName === 'surat-lacak') await loadModSurat(box);
+        else if (modName === 'bansos') await loadModBansos(box);
+        else if (modName === 'bank-sampah') await loadModBankSampah(box);
+        else if (modName === 'pengaduan') await loadModPengaduan(box);
+        else if (modName === 'musdes') await loadModMusdes(box);
+        else if (modName === 'potensi') await loadModPotensi(box);
+        else if (modName === 'lapak') await loadModLapak(box);
+        else if (modName === 'profil') await loadModProfil(box);
+        else if (modName === 'berita') await loadModBerita(box);
+        else if (modName === 'statistik') await loadModStatistik(box);
+        else if (modName === 'bumdes') await loadModBumdes(box);
+        else if (modName === 'penduduk-admin') await loadModPendudukAdmin(box);
+        else if (modName === 'berita-admin') await loadModBeritaAdmin(box);
+      } catch (e) {
+        box.innerHTML = '<div class="card" style="color:#dc2626">Gagal memuat data modul. Silakan coba lagi.</div>';
+      }
+    }
+
+    async function loadModSurat(box) {
+      const sum = await fetch('/api/layanan/summary').then(r => r.json());
+      const u = portalData?.user || {};
+      const katalog = sum.data?.katalog_surat || [];
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-file-search"></i> Lacak Resi Surat</span></div>
+          <div class="chat-input-row">
+            <input type="text" id="modTrackCode" placeholder="Kode resi (contoh: SRT--1)" onkeydown="if(event.key==='Enter')modCekResi()">
+            <button type="button" onclick="modCekResi()"><i class="ti ti-search"></i></button>
+          </div>
+          <div id="modTrackRes" style="margin-top:.65rem"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-file-plus"></i> Ajukan e-Surat (Gratis Rp 0)</span></div>
+          <form onsubmit="submitModSurat(event)">
+            <div class="form-field"><label>Jenis Surat</label>
+              <select id="msJenis" required>${katalog.map(k => `<option value="${esc(k.jenis)}">${esc(k.jenis)} (${esc(k.estimasi)})</option>`).join('')}</select>
+            </div>
+            <div class="form-field"><label>Nama Pemohon</label><input type="text" id="msPemohon" value="${esc(u.nama || '')}" required></div>
+            <div class="form-field"><label>NIK (16 Digit)</label><input type="text" id="msNik" maxlength="16" value="${esc(u.nik || '')}" required></div>
+            <div class="form-field"><label>Keperluan</label><textarea id="msKeperluan" rows="2" placeholder="Tuliskan keperluan surat..." required></textarea></div>
+            <button type="submit" class="btn-primary"><i class="ti ti-send"></i> Kirim Pengajuan</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-info-circle"></i> Syarat &amp; Estimasi Layanan</span></div>
+          ${katalog.map(k => `<div class="list-item"><div class="list-head"><div class="list-title">${esc(k.jenis)}</div><span class="badge b-green">${esc(k.biaya)}</span></div><div class="list-sub">Estimasi: ${esc(k.estimasi)} · Syarat: ${esc(k.syarat.join(', '))}</div></div>`).join('')}
+        </div>
+      `;
+    }
+
+    async function modCekResi() {
+      const code = document.getElementById('modTrackCode').value.trim();
+      const out = document.getElementById('modTrackRes');
+      if (!code) return;
+      const d = await fetch('/api/track?kode=' + encodeURIComponent(code)).then(r => r.json());
+      if (d.status === 'success') {
+        out.innerHTML = `<div class="list-item"><div class="list-head"><div class="list-title">${esc(d.data.tipe)}</div><span class="badge ${badgeClass(d.data.status)}">${esc(d.data.status)}</span></div><div class="list-sub">Pemohon: ${esc(d.data.pemohon)} · Tanggal: ${esc(d.data.tanggal)}</div></div>`;
+      } else {
+        out.innerHTML = `<div class="list-sub" style="color:#dc2626">${esc(d.message)}</div>`;
+      }
+    }
+
+    async function submitModSurat(e) {
+      e.preventDefault();
+      const nik = document.getElementById('msNik').value.trim();
+      if (!/^\d{16}$/.test(nik)) { showToast('NIK harus 16 digit angka'); return; }
+      const d = await fetch('/api/surat', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jenis: document.getElementById('msJenis').value, pemohon: document.getElementById('msPemohon').value.trim(), nik, keperluan: document.getElementById('msKeperluan').value.trim() })
+      }).then(r => r.json());
+      showToast(d.status === 'success' ? `Berhasil! Nomor Resi: ${d.data.id}` : d.message);
+      if (d.status === 'success') { await loadPortal(); goBackInApp(); }
+    }
+
+    async function loadModBansos(box) {
+      const [pRes, sRes] = await Promise.all([fetch('/api/bansos/programs').then(r => r.json()), fetch('/api/bansos/stats').then(r => r.json())]);
+      const u = portalData?.user || {};
+      const progs = pRes.data || [];
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-search"></i> Cek Penerima Bansos (16 Digit NIK)</span></div>
+          <div class="chat-input-row">
+            <input type="text" id="modBansosNik" maxlength="16" value="${esc(u.nik || '')}" placeholder="Masukkan 16 digit NIK...">
+            <button type="button" onclick="modCekBansos()"><i class="ti ti-search"></i></button>
+          </div>
+          <div id="modBansosOut" style="margin-top:.65rem"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-heart-handshake"></i> Program Bansos Aktif (${progs.length})</span></div>
+          ${progs.map(p => `<div class="list-item"><div class="list-head"><div class="list-title">${esc(p.singkatan)} — ${esc(p.nama_program)}</div><span class="badge b-green">${p.total_penerima || 0} KPM</span></div><div class="list-sub">${esc(p.besaran)} · ${esc(p.periode || '')}</div></div>`).join('')}
+        </div>
+      `;
+      if (u.nik && /^\d{16}$/.test(u.nik)) modCekBansos();
+    }
+
+    async function modCekBansos() {
+      const nik = document.getElementById('modBansosNik').value.trim();
+      const out = document.getElementById('modBansosOut');
+      const d = await fetch('/api/bansos/cek?nik=' + encodeURIComponent(nik)).then(r => r.json());
+      if (d.status === 'success' && d.found && d.data?.bantuan?.length) {
+        out.innerHTML = d.data.bantuan.map(b => `<div class="list-item"><div class="list-head"><div class="list-title">${esc(b.singkatan || b.nama_program)}</div><span class="badge ${badgeClass(b.status_penyaluran)}">${esc(b.status_penyaluran)}</span></div><div class="list-sub">Penerima: ${esc(d.data.nama)} · ${esc(b.besaran || '')}</div></div>`).join('');
+      } else {
+        out.innerHTML = `<div class="list-sub">${esc(d.message || 'NIK tidak terdaftar sebagai penerima Bansos aktif.')}</div>`;
+      }
+    }
+
+    async function loadModBankSampah(box) {
+      const [st, kat] = await Promise.all([fetch('/api/bank-sampah/stats').then(r => r.json()), fetch('/api/bank-sampah/kategori').then(r => r.json())]);
+      const d = st.data || {};
+      const listKat = kat.data || [];
+      box.innerHTML = `
+        <div class="stat-grid">
+          <div class="stat-tile"><div class="num">${Number(d.total_nasabah || 0).toLocaleString('id-ID')}</div><div class="lbl">Total Nasabah</div></div>
+          <div class="stat-tile"><div class="num">Rp ${Number(d.total_saldo_rp || 0).toLocaleString('id-ID')}</div><div class="lbl">Total Saldo</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-recycle"></i> Daftar Kategori &amp; Harga Sampah</span></div>
+          ${listKat.map(k => `<div class="list-item"><div class="list-head"><div class="list-title">${esc(k.nama_kategori || k.nama)}</div><span class="badge b-green">Rp ${Number(k.harga_per_kg || 0).toLocaleString('id-ID')}/kg</span></div><div class="list-sub">${esc(k.deskripsi || 'Sampah terpilah sesuai Perdes No. 03/2026')}</div></div>`).join('')}
+        </div>
+      `;
+    }
+
+    async function loadModPengaduan(box) {
+      const res = await fetch('/api/pengaduan').then(r => r.json());
+      const list = res.data || [];
+      const u = portalData?.user || {};
+      const canReply = ['admin', 'perangkat', 'operator', 'rt', 'rw'].includes(portalData?.effective_role);
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-pencil"></i> Buat Pengaduan Baru</span></div>
+          <form onsubmit="submitModAduan(event)">
+            <div class="form-field"><label>Kategori</label><select id="mpaKat"><option>Infrastruktur</option><option>Fasilitas Umum</option><option>Pelayanan</option><option>Lingkungan</option><option>Keamanan</option></select></div>
+            <div class="form-field"><label>Subjek</label><input type="text" id="mpaSub" required placeholder="Judul pengaduan"></div>
+            <div class="form-field"><label>Isi Laporan</label><textarea id="mpaIsi" rows="2" required placeholder="Detail lokasi & keluhan..."></textarea></div>
+            <button type="submit" class="btn-primary"><i class="ti ti-send"></i> Kirim Pengaduan</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-message-report"></i> Daftar Pengaduan (${list.length})</span></div>
+          ${list.slice(0, 12).map(a => `
+            <div class="list-item">
+              <div class="list-head"><div class="list-title">${esc(a.id)} · ${esc(a.subjek)}</div><span class="badge ${badgeClass(a.status)}">${esc(a.status)}</span></div>
+              <div class="list-sub">${esc(a.nama)} (${esc(a.kategori)}) · ${esc(a.tanggal)}<br>${esc(a.isi)}</div>
+              ${a.balasan ? `<div class="list-sub" style="color:#15803d;margin-top:.25rem"><strong>Balasan:</strong> ${esc(a.balasan)}</div>` : ''}
+              ${canReply ? `<div class="action-row"><button class="btn-sm btn-warn" onclick="balasAduan('${esc(a.id)}','Diproses')">Proses</button><button class="btn-sm btn-ok" onclick="balasAduan('${esc(a.id)}','Selesai')">Selesai &amp; Balas</button></div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    async function submitModAduan(e) {
+      e.preventDefault();
+      const u = portalData?.user || {};
+      const d = await fetch('/api/pengaduan', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nama: u.nama || 'Warga', kategori: document.getElementById('mpaKat').value, subjek: document.getElementById('mpaSub').value.trim(), isi: document.getElementById('mpaIsi').value.trim() })
+      }).then(r => r.json());
+      showToast(d.status === 'success' ? `Tiket pengaduan: ${d.data.id}` : d.message);
+      if (d.status === 'success') loadModPengaduan(document.getElementById('moduleContainer'));
+    }
+
+    async function loadModMusdes(box) {
+      const res = await fetch('/api/musdes').then(r => r.json());
+      const topics = res.data || [];
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-messages"></i> Topik Musyawarah Desa (${topics.length})</span></div>
+          ${topics.map(t => `
+            <div class="list-item">
+              <div class="list-head"><div class="list-title">${esc(t.judul)}</div><span class="badge ${badgeClass(t.status)}">${esc(t.status)}</span></div>
+              <div class="list-sub">${esc((t.deskripsi || '').slice(0, 140))}...</div>
+              <div class="action-row">
+                <button class="btn-sm btn-info" onclick="openMusdesDetail(${t.id})"><i class="ti ti-messages"></i> Diskusi &amp; Polling (${t.jumlah_komentar || 0})</button>
+              </div>
+            </div>
+          `).join('') || '<div class="list-sub">Belum ada topik musyawarah.</div>'}
+        </div>
+        <div id="musdesDetailBox"></div>
+      `;
+    }
+
+    async function openMusdesDetail(id) {
+      const d = await fetch('/api/musdes/' + id).then(r => r.json());
+      if (d.status !== 'success') return;
+      const t = d.data;
+      const detailEl = document.getElementById('musdesDetailBox');
+      const polls = (t.polling || []).map(p => {
+        const opsi = Array.isArray(p.opsi) ? p.opsi : [];
+        return `<div class="list-item">
+          <div class="list-title" style="margin-bottom:.35rem"><i class="ti ti-chart-bar"></i> ${esc(p.judul)} (${p.total_votes || 0} suara)</div>
+          <div class="action-row">${opsi.map((o, idx) => `<button class="btn-sm btn-info" onclick="voteMusdes(${p.id},${idx},${id})">${esc(o.label || o)} (${o.votes || 0})</button>`).join('')}</div>
+        </div>`;
+      }).join('');
+      const komen = (t.komentar || []).map(k => `<div class="list-item"><div class="list-head"><div class="list-title">${esc(k.nama)}</div><span class="badge b-blue">${esc(k.role_penulis)}</span></div><div class="list-sub">${esc(k.isi)}</div></div>`).join('');
+      detailEl.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-messages"></i> ${esc(t.judul)}</span></div>
+          <p class="list-sub" style="margin-bottom:.75rem">${esc(t.deskripsi)}</p>
+          ${polls}
+          <form onsubmit="postMusdesComment(event, ${id})" style="margin:.65rem 0">
+            <div class="chat-input-row">
+              <input type="text" id="mcText" placeholder="Tulis aspirasi / komentar Anda..." required>
+              <button type="submit"><i class="ti ti-send"></i></button>
+            </div>
+          </form>
+          ${komen || '<div class="list-sub">Belum ada komentar.</div>'}
+        </div>
+      `;
+      detailEl.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function voteMusdes(pollingId, opsiIdx, topikId) {
+      const d = await fetch(`/api/musdes/polling/${pollingId}/vote`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ opsi_index: opsiIdx })
+      }).then(r => r.json());
+      showToast(d.message || 'Suara dicatat');
+      openMusdesDetail(topikId);
+    }
+
+    async function postMusdesComment(e, topikId) {
+      e.preventDefault();
+      const isi = document.getElementById('mcText').value.trim();
+      const d = await fetch(`/api/musdes/${topikId}/komentar`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ isi })
+      }).then(r => r.json());
+      showToast(d.message || 'Komentar terkirim');
+      openMusdesDetail(topikId);
+    }
+
+    async function loadModPotensi(box) {
+      const res = await fetch('/api/potensi').then(r => r.json());
+      const items = res.data?.potensi || [];
+      window.__mobPotensi = items;
+      box.innerHTML = `
+        <div class="chip-row">
+          ${['Semua', 'Pertanian & Kopi', 'Wisata Alam', 'UMKM & BUMDes', 'Lingkungan'].map((k, i) => `<button class="chip ${i === 0 ? 'active' : ''}" onclick="filterMobPotensi('${k}', this)">${k}</button>`).join('')}
+        </div>
+        <div id="mobPotensiList"></div>
+      `;
+      filterMobPotensi('Semua');
+    }
+
+    function filterMobPotensi(kat, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const list = (window.__mobPotensi || []).filter(p => kat === 'Semua' || p.kategori === kat);
+      document.getElementById('mobPotensiList').innerHTML = list.map(p => `
+        <div class="card">
+          <img class="m-img" src="${esc(p.gambar)}" alt="${esc(p.judul)}" loading="lazy">
+          <span class="badge b-green" style="margin-bottom:.35rem">${esc(p.kategori)}</span>
+          <div class="list-title" style="font-size:.92rem;margin-bottom:.25rem">${esc(p.judul)}</div>
+          <div class="list-sub" style="margin-bottom:.5rem"><i class="ti ti-map-pin"></i> ${esc(p.lokasi)}</div>
+          <p class="list-sub" style="margin-bottom:.6rem">${esc(p.ringkasan)}</p>
+          <div class="action-row">
+            <span class="badge b-blue">${esc(p.highlight)}</span>
+            <a class="btn-sm btn-wa" target="_blank" rel="noopener" href="https://wa.me/6285294544063?text=${encodeURIComponent('Halo WA Center Desa Gunungwangi, saya tertarik dengan potensi: ' + p.judul)}"><i class="ti ti-brand-whatsapp"></i> Tanya WA</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function loadModLapak(box) {
+      const res = await fetch('/api/lapak').then(r => r.json());
+      const items = res.data || [];
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-shopping-bag"></i> Pelaku UMKM Desa (${items.length})</span></div>
+          <div class="form-field"><input type="text" placeholder="Cari nama usaha atau pemilik..." oninput="filterMobLapak(this.value)"></div>
+          <div id="mobLapakList">
+            ${items.map(u => `
+              <div class="list-item mob-lapak-item" data-q="${esc(((u.nama_pemilik || '') + ' ' + (u.jenis_usaha || '')).toLowerCase())}">
+                <div class="list-head"><div class="list-title">${esc(u.jenis_usaha || u.nama || 'UMKM Desa')}</div><span class="badge b-green">${u.nib ? 'NIB' : 'UMKM'}</span></div>
+                <div class="list-sub">Pemilik: <strong>${esc(u.nama_pemilik || u.penjual || '-')}</strong>${u.nib ? ` · NIB: ${esc(u.nib)}` : ''}</div>
+              </div>
+            `).join('') || '<div class="list-sub">Belum ada data UMKM.</div>'}
+          </div>
+        </div>
+      `;
+    }
+    function filterMobLapak(q) {
+      const t = q.toLowerCase();
+      document.querySelectorAll('.mob-lapak-item').forEach(el => { el.style.display = el.dataset.q.includes(t) ? 'block' : 'none'; });
+    }
+
+    async function loadModProfil(box) {
+      const res = await fetch('/api/profil-desa').then(r => r.json());
+      const d = res.data;
+      box.innerHTML = `
+        <div class="stat-grid cols-3">
+          <div class="stat-tile"><div class="num">${Number(d.demografi_live.penduduk || 0).toLocaleString('id-ID')}</div><div class="lbl">Penduduk</div></div>
+          <div class="stat-tile"><div class="num">${Number(d.demografi_live.kk || 0).toLocaleString('id-ID')}</div><div class="lbl">Total KK</div></div>
+          <div class="stat-tile"><div class="num">6 / 24</div><div class="lbl">RW / RT</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-info-circle"></i> Identitas &amp; Batas Wilayah</span></div>
+          <div class="list-item"><div class="list-sub">Kepala Desa</div><div class="list-title">${esc(d.identitas.kepala_desa)}</div></div>
+          <div class="list-item"><div class="list-sub">Wilayah &amp; Ketinggian</div><div class="list-title">${esc(d.identitas.luas_wilayah)} · ${esc(d.identitas.ketinggian)} (${esc(d.identitas.suhu_rata)})</div></div>
+          <div class="list-item"><div class="list-sub">Batas Utara / Selatan</div><div class="list-title">${esc(d.batas_wilayah.utara)} / ${esc(d.batas_wilayah.selatan)}</div></div>
+          <div class="list-item"><div class="list-sub">Batas Timur / Barat</div><div class="list-title">${esc(d.batas_wilayah.timur)} / ${esc(d.batas_wilayah.barat)}</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-map-2"></i> Pembagian Dusun / Blok</span></div>
+          ${(d.pembagian_wilayah || []).map(w => `<div class="list-item"><div class="list-head"><div class="list-title">${esc(w.nama)}</div><span class="badge b-blue">${esc(w.rw)}</span></div><div class="list-sub">${esc(w.fokus)}</div></div>`).join('')}
+        </div>
+      `;
+    }
+
+    async function loadModBerita(box) {
+      const [bRes, aRes] = await Promise.all([fetch('/api/berita').then(r => r.json()), fetch('/api/agenda').then(r => r.json())]);
+      const berita = bRes.data || [];
+      const agenda = (aRes.data || []).slice(0, 8);
+      window.__mobBerita = berita;
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-news"></i> Berita Desa Terbaru</span></div>
+          ${berita.map(b => `
+            <div class="list-item" style="cursor:pointer" onclick="readMobBerita(${b.id})">
+              <div class="list-head"><div class="list-title">${esc(b.judul)}</div><span class="badge b-blue">${esc(b.kategori || 'Berita')}</span></div>
+              <div class="list-sub">${esc(b.tanggal)} · Ketuk untuk baca lengkap</div>
+            </div>
+          `).join('') || '<div class="list-sub">Belum ada berita.</div>'}
+        </div>
+        <div id="mobBeritaReader"></div>
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-calendar"></i> Agenda Kegiatan Desa</span></div>
+          ${agenda.map(a => `<div class="list-item"><div class="list-head"><div class="list-title">${esc(a.judul)}</div><span class="badge b-amber">${esc(a.tanggal)}</span></div><div class="list-sub">${esc(a.lokasi)} · ${esc(a.waktu)}</div></div>`).join('')}
+        </div>
+      `;
+    }
+
+    function readMobBerita(id) {
+      const b = (window.__mobBerita || []).find(x => x.id === id);
+      if (!b) return;
+      const el = document.getElementById('mobBeritaReader');
+      el.innerHTML = `<div class="card"><div class="card-title"><span><i class="ti ti-file-text"></i> ${esc(b.judul)}</span></div><div class="list-sub" style="margin-bottom:.6rem">${esc(b.tanggal)} · Penulis: ${esc(b.penulis || 'Admin')}</div><div style="font-size:.83rem;line-height:1.65;color:var(--text)">${b.konten || ''}</div></div>`;
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function loadModStatistik(box) {
+      const [pRes, apbRes] = await Promise.all([fetch('/api/penduduk/stats').then(r => r.json()), fetch('/api/apbdes').then(r => r.json())]);
+      const p = pRes.data || {};
+      const apb = apbRes.data || {};
+      box.innerHTML = `
+        <div class="stat-grid cols-3">
+          <div class="stat-tile"><div class="num">${Number(p.total || 0).toLocaleString('id-ID')}</div><div class="lbl">Total Jiwa</div></div>
+          <div class="stat-tile"><div class="num">${Number(p.laki_laki || 0).toLocaleString('id-ID')}</div><div class="lbl">Laki-laki</div></div>
+          <div class="stat-tile"><div class="num">${Number(p.perempuan || 0).toLocaleString('id-ID')}</div><div class="lbl">Perempuan</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-report-money"></i> Transparansi APBDes ${esc(apb.tahun || 2026)}</span></div>
+          ${(apb.belanja || []).map(b => {
+            const pct = b.anggaran ? Math.round((b.realisasi / b.anggaran) * 100) : 0;
+            return `<div class="list-item"><div class="list-head"><div class="list-title">${esc(b.bidang)}</div><span class="badge b-green">${pct}%</span></div><div class="list-sub">Realisasi Rp ${Number(b.realisasi || 0).toLocaleString('id-ID')} / Rp ${Number(b.anggaran || 0).toLocaleString('id-ID')}</div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    async function loadModBumdes(box) {
+      const res = await fetch('/api/bumdes').then(r => r.json());
+      const b = res.data;
+      if (!b) { box.innerHTML = '<div class="card">Data BUMDes belum tersedia.</div>'; return; }
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-building-store"></i> ${esc(b.nama)}</span><span class="badge b-green">${esc(b.status)}</span></div>
+          <div class="list-sub" style="margin-bottom:.5rem">No. AHU: <strong>${esc(b.nomor_ahu || '-')}</strong></div>
+          <p class="list-sub">${esc(b.visi || '')}</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-briefcase"></i> Unit Usaha BUMDes</span></div>
+          ${(b.unit_usaha || []).map(u => `<div class="list-item"><div class="list-title">${esc(u.nama_unit || u.nama)}</div><div class="list-sub">${esc(u.deskripsi || u.kategori || '')}</div></div>`).join('') || '<div class="list-sub">Belum ada unit usaha terdaftar.</div>'}
+        </div>
+      `;
+    }
+
+    async function loadModPendudukAdmin(box) {
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-search"></i> Cari Data Penduduk (SIAK)</span></div>
+          <div class="chat-input-row">
+            <input type="text" id="mobSiakQ" placeholder="Cari nama atau NIK..." onkeydown="if(event.key==='Enter')searchMobSiak()">
+            <button type="button" onclick="searchMobSiak()"><i class="ti ti-search"></i></button>
+          </div>
+          <div id="mobSiakList" style="margin-top:.7rem"></div>
+        </div>
+      `;
+      await searchMobSiak();
+    }
+
+    async function searchMobSiak() {
+      const q = document.getElementById('mobSiakQ')?.value.trim() || '';
+      const d = await fetch('/api/penduduk?limit=20&search=' + encodeURIComponent(q)).then(r => r.json());
+      const rows = d.data || [];
+      document.getElementById('mobSiakList').innerHTML = rows.map(w => `
+        <div class="list-item">
+          <div class="list-head"><div class="list-title">${esc(w.nama || w['COL 2'])}</div><span class="badge b-blue">${esc(w.jk || w['COL 3'] || '-')}</span></div>
+          <div class="list-sub">NIK: ${esc(w.nik || w['COL 1'])} · RT ${esc(w.rt || w['COL 25'] || '-')}/RW ${esc(w.rw || w['COL 24'] || '-')}</div>
+        </div>
+      `).join('') || '<div class="list-sub">Data tidak ditemukan.</div>';
+    }
+
+    async function loadModBeritaAdmin(box) {
+      const res = await fetch('/api/berita').then(r => r.json());
+      const list = res.data || [];
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-plus"></i> Terbitkan Berita Baru</span></div>
+          <form onsubmit="submitModBerita(event)">
+            <div class="form-field"><label>Judul Berita</label><input type="text" id="mbJudul" required placeholder="Judul berita desa..."></div>
+            <div class="form-field"><label>Kategori</label><select id="mbKat"><option>Berita Desa</option><option>Kegiatan</option><option>Pengumuman</option></select></div>
+            <div class="form-field"><label>Isi Berita</label><textarea id="mbKonten" rows="3" required placeholder="Tulis isi berita..."></textarea></div>
+            <button type="submit" class="btn-primary"><i class="ti ti-send"></i> Publikasikan Berita</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-title"><span><i class="ti ti-news"></i> Kelola Berita (${list.length})</span></div>
+          ${list.map(b => `<div class="list-item"><div class="list-head"><div class="list-title">${esc(b.judul)}</div><button class="btn-sm btn-danger" onclick="delModBerita(${b.id})"><i class="ti ti-trash"></i></button></div><div class="list-sub">${esc(b.tanggal)} · ${esc(b.kategori)}</div></div>`).join('')}
+        </div>
+      `;
+    }
+
+    async function submitModBerita(e) {
+      e.preventDefault();
+      const d = await fetch('/api/berita', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ judul: document.getElementById('mbJudul').value.trim(), kategori: document.getElementById('mbKat').value, konten: document.getElementById('mbKonten').value.trim() })
+      }).then(r => r.json());
+      showToast(d.message || 'Berita dipublikasikan');
+      if (d.status === 'success') loadModBeritaAdmin(document.getElementById('moduleContainer'));
+    }
+
+    async function delModBerita(id) {
+      if (!confirm('Hapus berita ini?')) return;
+      const d = await fetch('/api/berita/' + id, { method: 'DELETE' }).then(r => r.json());
+      showToast(d.message || 'Berita dihapus');
+      loadModBeritaAdmin(document.getElementById('moduleContainer'));
+    }
+
+    // ==================== ROLE ACTIONS ====================
     async function submitWargaSurat(e) {
       e.preventDefault();
       const u = portalData.user;
-      const res = await fetch('/api/surat', {
+      const d = await fetch('/api/surat', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          jenis: document.getElementById('mwJenis').value,
-          pemohon: u.nama,
-          nik: u.nik || u.username,
-          keperluan: document.getElementById('mwKeperluan').value.trim()
-        })
-      });
-      const d = await res.json();
+        body: JSON.stringify({ jenis: document.getElementById('mwJenis').value, pemohon: u.nama, nik: u.nik || u.username, keperluan: document.getElementById('mwKeperluan').value.trim() })
+      }).then(r => r.json());
       if (d.status === 'success') {
         showToast(`Surat berhasil diajukan! Resi: ${d.data.id}`);
         e.target.reset();
         await loadPortal();
-        switchBottomTab('Home');
+        navigateTab('Home');
       } else showToast(d.message || 'Gagal mengajukan surat');
     }
 
     async function submitWargaAduan(e) {
       e.preventDefault();
       const u = portalData.user;
-      const res = await fetch('/api/pengaduan', {
+      const d = await fetch('/api/pengaduan', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          nama: u.nama,
-          kategori: document.getElementById('maKat').value,
-          subjek: document.getElementById('maSubjek').value.trim(),
-          isi: document.getElementById('maIsi').value.trim()
-        })
-      });
-      const d = await res.json();
-      if (d.status === 'success') {
-        showToast(`Pengaduan dikirim! Tiket: ${d.data.id}`);
-        e.target.reset();
-      } else showToast(d.message || 'Gagal mengirim pengaduan');
+        body: JSON.stringify({ nama: u.nama, kategori: document.getElementById('maKat').value, subjek: document.getElementById('maSubjek').value.trim(), isi: document.getElementById('maIsi').value.trim() })
+      }).then(r => r.json());
+      if (d.status === 'success') { showToast(`Pengaduan dikirim! Tiket: ${d.data.id}`); e.target.reset(); }
+      else showToast(d.message || 'Gagal mengirim pengaduan');
     }
 
     async function submitPindahMasuk(e) {
       e.preventDefault();
-      const res = await fetch('/api/pindah-masuk', {
+      const d = await fetch('/api/pindah-masuk', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           asal_daerah: document.getElementById('pmAsal').value.trim(),
@@ -760,52 +1393,49 @@
           jumlah_pengikut: document.getElementById('pmPengikut').value,
           alasan: document.getElementById('pmAlasan').value.trim()
         })
-      });
-      const d = await res.json();
+      }).then(r => r.json());
       if (d.status === 'success') {
         showToast(`Permohonan dikirim! Kode: ${d.data.kode}`);
         e.target.reset();
         await loadPortal();
-        switchBottomTab('Home');
+        navigateTab('Home');
       } else showToast(d.message || 'Gagal mengirim permohonan');
     }
 
     async function updateSuratStatus(id, status) {
-      const res = await fetch(`/api/surat/${encodeURIComponent(id)}/status`, {
+      const d = await fetch(`/api/surat/${encodeURIComponent(id)}/status`, {
         method: 'PUT', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status })
-      });
-      const d = await res.json();
+      }).then(r => r.json());
       showToast(d.message || 'Status diperbarui');
       await loadPortal();
     }
 
     async function updatePindahStatus(id, status, catatan) {
-      const res = await fetch(`/api/pindah-masuk/${id}/status`, {
+      const d = await fetch(`/api/pindah-masuk/${id}/status`, {
         method: 'PUT', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status, catatan_petugas: catatan })
-      });
-      const d = await res.json();
+      }).then(r => r.json());
       showToast(d.message || 'Status pindah masuk diperbarui');
       await loadPortal();
     }
 
     async function balasAduan(id, status) {
-      const balasan = prompt(`Masukkan balasan petugas untuk ${id} (opsional):`, status === 'Selesai' ? 'Laporan telah ditindaklanjuti oleh Pemerintah Desa Gunungwangi.' : 'Laporan sedang diproses oleh tim terkait.');
+      const balasan = prompt(`Masukkan balasan petugas untuk ${id}:`, status === 'Selesai' ? 'Laporan telah ditindaklanjuti Pemerintah Desa Gunungwangi.' : 'Laporan sedang diproses tim desa.');
       if (balasan === null) return;
-      const res = await fetch(`/api/pengaduan/${encodeURIComponent(id)}/status`, {
+      const d = await fetch(`/api/pengaduan/${encodeURIComponent(id)}/status`, {
         method: 'PUT', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status, balasan })
-      });
-      const d = await res.json();
+      }).then(r => r.json());
       showToast(d.message || 'Pengaduan diperbarui');
       await loadPortal();
+      if (currentModule === 'pengaduan') loadModPengaduan(document.getElementById('moduleContainer'));
     }
 
     async function submitCreateAccount(e) {
       e.preventDefault();
       const pass = document.getElementById('nuPass').value.trim();
-      const res = await fetch('/api/admin/users', {
+      const d = await fetch('/api/admin/users', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           role: document.getElementById('nuRole').value,
@@ -817,14 +1447,18 @@
           rw: document.getElementById('nuRw').value.trim(),
           rt: document.getElementById('nuRt').value.trim()
         })
-      });
-      const d = await res.json();
+      }).then(r => r.json());
       showToast(d.message || 'Selesai');
-      if (d.status === 'success') {
-        e.target.reset();
-        await loadPortal();
-      }
+      if (d.status === 'success') { e.target.reset(); await loadPortal(); }
     }
+
+    // Mapping link chatbot agar tetap membuka modul di dalam Mobile App!
+    const CHAT_ROUTE_TO_MOD = {
+      '/surat': 'surat-lacak', '/bansos': 'bansos', '/bank-sampah': 'bank-sampah',
+      '/pengaduan': 'pengaduan', '/musdes': 'musdes', '/potensi': 'potensi',
+      '/lapak': 'lapak', '/profil': 'profil', '/berita': 'berita',
+      '/dashboard': 'statistik', '/penduduk': 'statistik', '/bumdes': 'bumdes'
+    };
 
     async function sendMobileChat(preset) {
       const input = document.getElementById('mChatInput');
@@ -843,18 +1477,21 @@
       box.scrollTop = box.scrollHeight;
 
       try {
-        const res = await fetch('/api/chatbot', {
+        const j = await fetch('/api/chatbot', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ message: msg })
-        });
-        const j = await res.json();
+        }).then(r => r.json());
         if (j.status === 'success') {
-          const html = String(j.data.reply || '')
-            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          const html = esc(j.data.reply || '')
             .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
             .replace(/`(.*?)`/g, '<code>$1</code>')
             .replace(/\n/g, '<br>');
-          const links = (j.data.links || []).map(l => `<a class="btn-sm ${l.external ? 'btn-wa' : 'btn-info'}" style="margin-top:.4rem;margin-right:.35rem" href="${l.url}" ${l.external ? 'target="_blank" rel="noopener"' : ''}>${l.label}</a>`).join('');
+          const links = (j.data.links || []).map(l => {
+            if (l.external) return `<a class="btn-sm btn-wa" style="margin-top:.4rem;margin-right:.35rem" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`;
+            const mod = CHAT_ROUTE_TO_MOD[l.url];
+            if (mod) return `<button type="button" class="btn-sm btn-info" style="margin-top:.4rem;margin-right:.35rem" onclick="openModule('${mod}')">${esc(l.label)}</button>`;
+            return '';
+          }).join('');
           bEl.innerHTML = html + (links ? `<div>${links}</div>` : '');
         } else bEl.textContent = j.message || 'Gagal memproses pesan.';
       } catch {
@@ -865,9 +1502,10 @@
 
     async function doLogout() {
       await fetch('/api/logout', { method: 'POST' });
-      window.location.href = '/login';
+      window.location.replace('/login');
     }
 
+    initHistoryGuard();
     loadPortal();
   </script>
 </body>
