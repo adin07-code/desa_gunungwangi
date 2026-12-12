@@ -36,7 +36,15 @@
     table.dataTable.no-footer { border-bottom: 1px solid var(--border-color); }
     table.dataTable thead th { border-bottom: 2px solid var(--border-color); font-family: var(--font-heading); font-weight: 600; color: var(--text-heading); background: var(--bg-page); }
     table.dataTable tbody td { border-bottom: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-primary); padding: 0.75rem; }
-    
+    @media (max-width: 768px) {
+      .admin-bar { padding: 0.75rem 1rem; flex-wrap: wrap; gap: 0.65rem; }
+      .admin-bar .links { flex-wrap: wrap; gap: 0.45rem; }
+      .admin-container { margin: 1.25rem auto; }
+      .admin-header { flex-wrap: wrap; gap: 0.75rem; }
+      .admin-header h1 { font-size: 1.25rem; }
+      .card { padding: 1rem; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .dataTables_wrapper .dataTables_filter input { font-size: 16px; width: 100%; margin-left: 0 !important; margin-top: 0.35rem; }
+    }
   </style>
 </head>
 <body>
@@ -89,6 +97,7 @@
     $(document).ready(function() {
       // Inisialisasi DataTables
       $('#tabelPenduduk').DataTable({
+        "scrollX": true,
         "processing": true,
         "serverSide": false,
         "ajax": {

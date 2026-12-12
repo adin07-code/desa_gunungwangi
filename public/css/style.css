@@ -223,6 +223,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Mobile Menu */
+.navbar-brand {
+  display: none;
+}
+
 .mobile-menu-btn {
   display: none;
   background: none;
@@ -231,6 +235,10 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 1.5rem;
   cursor: pointer;
   padding: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
 }
 
 .mobile-overlay {
@@ -1761,6 +1769,60 @@ th { background: var(--bg-page); font-weight: 600; }
 
 
 /* Topbar Nav specific for Dashboard */
-.topbar-nav { display: flex; gap: 1rem; }
+.topbar-nav { display: flex; gap: 1rem; flex-wrap: wrap; }
 .topbar-nav a { color: rgba(255,255,255,0.8); font-size: 0.875rem; padding: 0.4rem 0.75rem; border-radius: var(--radius-sm); transition: var(--transition); text-decoration: none; }
 .topbar-nav a:hover, .topbar-nav a.active { background: rgba(255,255,255,0.15); color: white; }
+
+/* Mobile Global UI/UX Hardening */
+@media (max-width: 768px) {
+  .navbar-inner {
+    min-height: 56px;
+    padding: 0.35rem 0.85rem;
+  }
+  .hero-logo {
+    width: 96px;
+  }
+  .hero-title-large {
+    font-size: 1.65rem;
+    letter-spacing: 0.5px;
+  }
+  .hero-location-text {
+    font-size: 0.92rem;
+    margin-bottom: 1.35rem;
+  }
+  .hero-search input {
+    font-size: 16px;
+  }
+  .topbar {
+    padding: 0.75rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .page-hero {
+    padding: 2.25rem 1rem 4rem;
+  }
+  .page-hero h1 {
+    font-size: 1.45rem;
+  }
+  .card {
+    padding: 1rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table th, table td {
+    padding: 0.65rem 0.7rem;
+    font-size: 0.85rem;
+  }
+  .wa-widget-wrap {
+    right: 0.9rem !important;
+    bottom: 4.75rem !important;
+  }
+  .wa-widget-wrap #waWindow {
+    width: calc(100vw - 1.8rem) !important;
+    max-width: 355px !important;
+  }
+  .scroll-top {
+    right: 0.9rem;
+    bottom: 1rem;
+  }
+}

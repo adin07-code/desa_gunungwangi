@@ -332,6 +332,24 @@
     .book-content::-webkit-scrollbar { width: 6px; }
     .book-content::-webkit-scrollbar-track { background: transparent; }
     .book-content::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+    @media (max-width: 768px) {
+      .topbar { padding: 0.85rem 1rem; }
+      .hero-section { padding: 2rem 1rem; }
+      .hero-section h1 { font-size: 1.6rem; flex-wrap: wrap; }
+      .hero-section p { font-size: 0.94rem; }
+      .container { padding: 0 1rem; margin: 1.25rem auto; }
+      .filter-card { padding: 1rem; gap: 0.75rem; }
+      .search-box { min-width: 0; width: 100%; }
+      .search-box input, .filter-select { width: 100%; min-width: 0; font-size: 16px; min-height: 44px; }
+      .table-card { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      table { min-width: 640px; }
+      th, td { padding: 0.75rem 0.85rem; font-size: 0.86rem; }
+      .book-container { height: 92dvh; margin: 0 0.5rem; }
+      .book-header { padding: 1rem 1rem 1rem 2rem; }
+      .book-header h3 { font-size: 1rem; }
+      .book-content { padding: 1.25rem 1.25rem 1.25rem 2.25rem !important; font-size: 0.98rem; line-height: 1.65; text-align: left; }
+    }
   </style>
 </head>
 <body>
