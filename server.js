@@ -10,7 +10,8 @@ const path = require('path');
 const session = require('express-session');
 require('dotenv').config();
 
-const { testConnection } = require('./db');
+const { execFile } = require('child_process');
+const { pool, testConnection } = require('./db');
 const { ensurePortalSchema } = require('./scripts/portal-schema');
 const apiRoutes = require('./routes/api');
 const viewRoutes = require('./routes/views');
@@ -114,6 +115,23 @@ app.listen(PORT, async () => {
   console.log(`📦  Database: ${process.env.DB_NAME}`);
   console.log('    ------------------------------------------');
   await testConnection();
+  try {
+    const [tbl] = await pool.query("SHOW TABLES LIKE 'berita'");
+    if (tbl.length === 0) {
+      console.log('📦 Tabel utama belum ada — menjalankan setup-cloud-db.js otomatis...');
+      await new Promise((resolve) => {
+        execFile(process.execPath, [path.join(__dirname, 'scripts', 'setup-cloud-db.js')], { env: process.env }, (err, stdout, stderr) => {
+          if (stdout) console.log(stdout);
+          if (stderr) console.error(stderr);
+          if (err) console.error('⚠️  Auto-setup DB selesai dengan catatan:', err.message);
+          else console.log('✅ Auto-setup database Desa Gunungwangi selesai!');
+          resolve();
+        });
+      });
+    }
+  } catch (err) {
+    console.error('⚠️  Cek inisialisasi DB dilewati:', err.message);
+  }
   try {
     await ensurePortalSchema();
     console.log('✅ Skema Portal Mobile Multi-Role siap.');
