@@ -1403,7 +1403,7 @@ router.post('/musdes/polling/:id/vote', requireAuth, async (req, res) => {
 // =====================================================
 
 const WA_CENTER_INFO = {
-  nomor: '628222055247',
+  nomor: '6282220555247',
   display: '0822-2055-5247',
   jam_layanan: 'Senin–Kamis 08.00–15.00 WIB | Jumat 08.00–11.30 WIB',
   chatbot_aktif: '24 Jam / 7 Hari (Otomatis)'
