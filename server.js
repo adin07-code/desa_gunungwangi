@@ -13,6 +13,7 @@ require('dotenv').config();
 const { execFile } = require('child_process');
 const { pool, testConnection } = require('./db');
 const { ensurePortalSchema } = require('./scripts/portal-schema');
+const { ensureDummyDemoData } = require('./scripts/ensure-dummy-demo');
 const apiRoutes = require('./routes/api');
 const viewRoutes = require('./routes/views');
 
@@ -148,6 +149,11 @@ app.listen(PORT, async () => {
     console.log('✅ Skema Portal Mobile Multi-Role siap.');
   } catch (err) {
     console.error('⚠️  Migrasi skema portal dilewati:', err.message);
+  }
+  try {
+    await ensureDummyDemoData(pool);
+  } catch (err) {
+    console.error('⚠️  Sanitasi data dummy dilewati:', err.message);
   }
   console.log('    ==========================================');
   console.log('');

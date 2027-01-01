@@ -85,14 +85,14 @@
             <label>NIK (16 Digit) / Kode RT-RW</label>
             <div class="input-wrap">
               <i class="ti ti-id"></i>
-              <input type="text" id="wargaNik" placeholder="Contoh: 3210041507890061 atau rt010 / rw005" required autocomplete="username">
+              <input type="text" id="wargaNik" placeholder="Contoh: 3210000000000001 atau rt010 / rw005" required autocomplete="username">
             </div>
           </div>
           <div class="form-group">
             <label>Password (Tanggal Lahir)</label>
             <div class="input-wrap">
               <i class="ti ti-calendar"></i>
-              <input type="text" id="wargaDob" placeholder="DD/MM/YYYY (contoh: 15/07/1989)" required>
+              <input type="text" id="wargaDob" placeholder="DD/MM/YYYY (contoh: 14/05/1988)" required>
             </div>
             <div class="helper-text">Atau pilih cepat dari kalender: <input type="date" id="wargaDobPicker" onchange="syncDate('wargaDobPicker','wargaDob')" style="border:1px solid #cbd5e1;border-radius:4px;padding:1px 4px;font-size:.74rem"></div>
           </div>
@@ -102,7 +102,7 @@
         <div class="demo-box">
           <div class="demo-title"><i class="ti ti-key"></i> Coba Cepat Akun Uji (Klik untuk isi):</div>
           <div class="demo-chips">
-            <button type="button" class="demo-chip" onclick="fillWarga('3210041507890061','15/07/1989')">Warga Biasa</button>
+            <button type="button" class="demo-chip" onclick="fillWarga('3210000000000001','14/05/1988')">Warga Biasa (Demo)</button>
             <button type="button" class="demo-chip" onclick="fillWarga('rt010','01/01/1980')">Ketua RT 010</button>
             <button type="button" class="demo-chip" onclick="fillWarga('rw005','01/01/1975')">Ketua RW 005</button>
           </div>

@@ -4,11 +4,11 @@ const { matchBirthDate, normalizeBirthDate } = require('../../scripts/portal-sch
 
 describe('PORTAL MOBILE & MULTI-ROLE AUTH TESTS', () => {
   test('PM-DOB-01: Format tanggal lahir fleksibel (DD/MM/YYYY, YYYY-MM-DD, DDMMYYYY, DD-MM-YYYY)', () => {
-    expect(normalizeBirthDate('15/07/1989')).toBe('15071989');
-    expect(matchBirthDate('1989-07-15', '15/07/1989')).toBe(true);
-    expect(matchBirthDate('15071989', '15/07/1989')).toBe(true);
-    expect(matchBirthDate('15-07-1989', '15/07/1989')).toBe(true);
-    expect(matchBirthDate('16/07/1989', '15/07/1989')).toBe(false);
+    expect(normalizeBirthDate('14/05/1988')).toBe('14051988');
+    expect(matchBirthDate('1988-05-14', '14/05/1988')).toBe(true);
+    expect(matchBirthDate('14051988', '14/05/1988')).toBe(true);
+    expect(matchBirthDate('14-05-1988', '14/05/1988')).toBe(true);
+    expect(matchBirthDate('15/05/1988', '14/05/1988')).toBe(false);
   });
 
   test('PM-PAGE-01: GET /mobile → 200 + HTML', async () => {
@@ -26,7 +26,7 @@ describe('PORTAL MOBILE & MULTI-ROLE AUTH TESTS', () => {
 
   test('PM-ROLE-01: Warga Biasa login pakai NIK + Tanggal Lahir → akses portal warga', async () => {
     const agent = request.agent(createTestApp());
-    const login = await agent.post('/api/login').send({ username: '3210041507890061', password: '1989-07-15' });
+    const login = await agent.post('/api/login').send({ username: '3210000000000001', password: '1988-05-14' });
     expect(login.status).toBe(200);
     expect(login.body.user.role).toBe('warga');
 

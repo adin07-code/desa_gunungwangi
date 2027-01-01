@@ -377,10 +377,10 @@ router.get('/penduduk/stats', async (req, res) => {
     const [pendidikanResult] = await pool.query(`SELECT \`COL 11\` AS pendidikan, COUNT(*) AS jumlah FROM siak_gunungwangi ${hf} GROUP BY \`COL 11\` ORDER BY jumlah DESC`);
     res.json({ status: 'success', total_penduduk: totalResult[0].total, jenis_kelamin: jkResult, agama: agamaResult, status_perkawinan: statusResult, pekerjaan: pekerjaanResult, rt_rw: rtRwResult, shdk: shdkResult, pendidikan: pendidikanResult });
   } catch (err) {
-    res.status(500).json({ 
-        status: "error", 
-        message: "Gagal mengambil statistik penduduk",
-        db_error: err.message // Tambahkan baris ini agar sistem database "buka suara"
+    console.error('Error stats penduduk:', err);
+    res.status(500).json({
+      status: 'error',
+      message: 'Gagal mengambil statistik penduduk'
     });
   }
 });
@@ -404,7 +404,7 @@ router.put('/penduduk/:nik', requireOperatorOrAdmin, async (req, res) => {
 
 router.delete('/penduduk/:nik', requireAdmin, async (req, res) => {
   try {
-    const [result] = await pool.query('DELETE FROM siak_gunungwangi WHERE COL 1 = ?', [req.params.nik]);
+    const [result] = await pool.query('DELETE FROM siak_gunungwangi WHERE `COL 1` = ?', [req.params.nik]);
     if (result.affectedRows === 0) return res.status(404).json({ status: 'error', message: 'Data tidak ditemukan.' });
     res.json({ status: 'success', message: 'Data berhasil dihapus.' });
   } catch (error) { res.status(500).json({ status: 'error', message: 'Gagal menghapus data' }); }
@@ -481,7 +481,7 @@ router.post('/login', loginLimiter, async (req, res) => {
       }
       return res.status(401).json({
         status: 'error',
-        message: 'Tanggal lahir tidak sesuai dengan data SIAK Desa. Gunakan format DD/MM/YYYY (contoh: 15/07/1989).'
+        message: 'Tanggal lahir tidak sesuai dengan data SIAK Desa. Gunakan format DD/MM/YYYY (contoh: 14/05/1988).'
       });
     }
 
