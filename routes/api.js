@@ -178,24 +178,24 @@ router.get('/track', async (req, res) => {
   } catch (error) { res.status(500).json({ status: 'error', message: 'Gagal melacak resi' }); }
 });
 
-router.get('/test-db', async (req, res) => {
-  try { const [rows] = await pool.query('SELECT 1 + 1 AS result'); res.json({ status: 'success', message: `Koneksi ke database "${process.env.DB_NAME}" berhasil!`, data: rows[0] }); }
-  catch (error) { res.status(500).json({ status: 'error', message: 'Gagal terhubung ke database', error: error.message }); }
+router.get('/test-db', requireAdmin, async (req, res) => {
+  try { const [rows] = await pool.query('SELECT 1 + 1 AS result'); res.json({ status: 'success', message: 'Koneksi database aktif.', data: rows[0] }); }
+  catch (error) { console.error('test-db error:', error); res.status(500).json({ status: 'error', message: 'Gagal terhubung ke database' }); }
 });
 
-router.get('/tables', async (req, res) => {
-  try { const [rows] = await pool.query('SHOW TABLES'); const tables = rows.map(row => Object.values(row)[0]); res.json({ status: 'success', database: process.env.DB_NAME, total_tables: tables.length, tables }); }
-  catch (error) { res.status(500).json({ status: 'error', message: 'Gagal mengambil daftar tabel', error: error.message }); }
+router.get('/tables', requireAdmin, async (req, res) => {
+  try { const [rows] = await pool.query('SHOW TABLES'); const tables = rows.map(row => Object.values(row)[0]); res.json({ status: 'success', total_tables: tables.length, tables }); }
+  catch (error) { console.error('tables error:', error); res.status(500).json({ status: 'error', message: 'Gagal mengambil daftar tabel' }); }
 });
 
-router.get('/tables/:tableName', async (req, res) => {
+router.get('/tables/:tableName', requireAdmin, async (req, res) => {
   try { const { tableName } = req.params; const [columns] = await pool.query('DESCRIBE ??', [tableName]); const [countResult] = await pool.query('SELECT COUNT(*) AS total FROM ??', [tableName]); res.json({ status: 'success', table: tableName, total_rows: countResult[0].total, columns }); }
-  catch (error) { res.status(500).json({ status: 'error', message: 'Gagal mengambil struktur tabel', error: error.message }); }
+  catch (error) { console.error('table detail error:', error); res.status(500).json({ status: 'error', message: 'Gagal mengambil struktur tabel' }); }
 });
 
-router.get('/penduduk', async (req, res) => {
+router.get('/penduduk', requireOperatorOrAdmin, async (req, res) => {
   try {
-    const page = parseInt(req.query.page) || 1; const limit = parseInt(req.query.limit) || 20; const offset = (page - 1) * limit;
+    const page = Math.max(1, parseInt(req.query.page) || 1); const limit = Math.min(500, Math.max(1, parseInt(req.query.limit) || 20)); const offset = (page - 1) * limit;
     const search = req.query.search || ''; const jk = req.query.jk || ''; const agama = req.query.agama || ''; const status = req.query.status || '';
     let whereClause = "WHERE `COL 1` NOT LIKE '%NIK%'"; const params = [];
     if (search) { whereClause += " AND (`COL 2` LIKE ? OR `COL 1` LIKE ?)"; params.push(`%${search}%`, `%${search}%`); }
@@ -208,23 +208,14 @@ router.get('/penduduk', async (req, res) => {
     const dataQuery = `SELECT \`COL 1\` AS nik, \`COL 2\` AS nama, \`COL 3\` AS jk, \`COL 4\` AS tempat_lahir, \`COL 5\` AS tgl_lahir, \`COL 7\` AS agama, \`COL 8\` AS status, \`COL 9\` AS shdk, \`COL 11\` AS pendidikan, \`COL 12\` AS pekerjaan, \`COL 13\` AS nama_ibu, \`COL 14\` AS nama_ayah, \`COL 15\` AS no_kk, \`COL 17\` AS alamat, \`COL 24\` AS rw, \`COL 25\` AS rt FROM siak_gunungwangi ${whereClause} LIMIT ? OFFSET ?`;
     let [rows] = await pool.query(dataQuery, [...params, limit, offset]);
 
-    const isStaff = req.session && req.session.user && (req.session.user.role === 'admin' || req.session.user.role === 'operator');
-    if (!isStaff) { rows = rows.map(row => { if (row.nik && row.nik.length === 16) { row.nik = row.nik.substring(0, 6) + '******' + row.nik.substring(12); } return row; }); }
-
     res.json({ status: 'success', data: rows, pagination: { current_page: page, total_pages: totalPages, total_rows: totalRows, per_page: limit, showing_from: offset + 1, showing_to: Math.min(offset + limit, totalRows) } });
   } catch (error) {
     console.error("Error Detail:", error);
-    
-    // Tambahkan baris ini sementara untuk debugging
-    res.status(500).json({ 
-        pesan: "Gagal memuat data", 
-        error_code: error.code,
-        error_message: error.message 
-    });
+    res.status(500).json({ status: 'error', message: 'Gagal memuat data penduduk' });
   }
 });
 
-router.get('/penduduk/export', async (req, res) => {
+router.get('/penduduk/export', requireOperatorOrAdmin, async (req, res) => {
   try {
     const hf = "WHERE `COL 1` NOT LIKE '%NIK%'";
     const dataQuery = `SELECT \`COL 1\` AS nik, \`COL 2\` AS nama, \`COL 3\` AS jk, \`COL 4\` AS tempat_lahir, \`COL 5\` AS tgl_lahir, \`COL 7\` AS agama, \`COL 8\` AS status, \`COL 9\` AS shdk, \`COL 11\` AS pendidikan, \`COL 12\` AS pekerjaan, \`COL 13\` AS nama_ibu, \`COL 14\` AS nama_ayah, \`COL 15\` AS no_kk, \`COL 17\` AS alamat, \`COL 24\` AS rw, \`COL 25\` AS rt FROM siak_gunungwangi ${hf}`;
@@ -299,7 +290,7 @@ router.get('/penduduk/export', async (req, res) => {
   }
 });
 
-router.get('/penduduk/export/csv', async (req, res) => {
+router.get('/penduduk/export/csv', requireOperatorOrAdmin, async (req, res) => {
   try {
     const hf = "WHERE `COL 1` NOT LIKE '%NIK%'";
     const dataQuery = `SELECT \`COL 1\` AS nik, \`COL 2\` AS nama, \`COL 3\` AS jk, \`COL 4\` AS tempat_lahir, \`COL 5\` AS tgl_lahir, \`COL 7\` AS agama, \`COL 8\` AS status, \`COL 9\` AS shdk, \`COL 11\` AS pendidikan, \`COL 12\` AS pekerjaan, \`COL 13\` AS nama_ibu, \`COL 14\` AS nama_ayah, \`COL 15\` AS no_kk, \`COL 17\` AS alamat, \`COL 24\` AS rw, \`COL 25\` AS rt FROM siak_gunungwangi ${hf}`;

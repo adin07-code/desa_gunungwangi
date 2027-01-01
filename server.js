@@ -55,11 +55,21 @@ if (process.env.NODE_ENV !== 'production') {
 // Middleware
 // =====================================================
 app.use(helmet({
-  contentSecurityPolicy: false // Disabled for now to not break existing inline scripts/styles in dummy views
+  contentSecurityPolicy: false // Disabled for now to not break existing inline scripts/styles in views
 }));
-app.use(cors());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'https://desa-gunungwangi.adinnugraha.site,http://localhost:3000')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(null, false);
+  },
+  credentials: true
+}));
+app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
 // Session middleware for auth
 app.use(session({
@@ -69,6 +79,7 @@ app.use(session({
   cookie: {
     httpOnly: true,
     sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
     maxAge: 24 * 60 * 60 * 1000 // 24 hours
   }
 }));
